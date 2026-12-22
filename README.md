@@ -4,6 +4,7 @@ Interactive showcase pages for my projects. Each folder in `sites/` is a self-co
 
 | Site | Live | Project |
 |---|---|---|
+| ego-vision | https://ego.harshil-sri.in | [Code and reports](https://github.com/harshil-sri/ego-vision) |
 | BackDown | https://backdown.harshil-sri.in | [Code and data](https://github.com/harshil-sri/BackDown) |
 
 More are on the way.
