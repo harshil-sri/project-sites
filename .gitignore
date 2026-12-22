@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.env*
+.private/
+design-round/
+shots/
+*.log
+__pycache__/
+.venv/
