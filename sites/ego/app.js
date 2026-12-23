@@ -46,85 +46,107 @@ function follow(clock, other) {
 }
 
 /* ---------- 1: the view and the glasses ---------- */
-const stage = $('stage'), drawn = $('drawn'), real = $('real'), gl = $('gl'), lens = $('lens'), lin = $('lin'), grab = $('grab'), hint = $('hint');
+const stage = $('stage'), drawn = $('drawn'), real = $('real'), lens = $('lens'), grab = $('grab'), hint = $('hint');
 const wear = $('wear'), sound = $('sound'), pause = $('pause'), cap = $('cap'), prog = $('prog');
-const g = { W: 0, H: 0, bw: 0, bh: 0, w0: 0, x: 0, y: 0, s: 1, tx: 0, ty: 0, ts: 1, on: false, touched: false, drag: null };
-const wide = () => g.bw * g.ts, tall = () => g.bh * g.ts;
-function lensPath(w) { // the two lens openings of the 520 x 232 frame, at width w
-  const k = w / 520, one = x => { const X = x * k, Y = 13 * k, w = 214 * k, h = 206 * k, r = 70 * k; return `M${X + r} ${Y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`; };
-  return `path("${one(22)}${one(284)}")`;
-}
+const [halo, solid] = $('frame').children;
+const mix = (a, b, t) => a + (b - a) * t;
+// x, y: the middle of the glasses in px. tx, ty: where they are heading. w: their width. p: 0 held out in front, 1 worn.
+const g = { W: 0, H: 0, w: 0, x: 0, y: 0, tx: 0, ty: 0, p: 0, on: false, moved: false, drag: null };
+const HOME = () => small ? [.47, .5] : g.H < 450 ? [.515, .46] : [.5, .47]; // the hands stay inside the lenses here for the whole loop and most of the minute
+const round = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+const openings = (x, y, k) => [29, 291].map(u => [x + u * k, y + 20 * k, 200 * k, 192 * k, 63 * k]); // of the 520 x 232 frame, at scale k
 function fit() {
-  const cx = g.W ? (g.tx + wide() / 2) / g.W : .4, cy = g.H ? (g.ty + tall() / 2) / g.H : .5;
+  const cx = g.W ? g.tx / g.W : 0, cy = g.H ? g.ty / g.H : 0;
   g.W = stage.clientWidth; g.H = stage.clientHeight;
-  // Laid out at its largest size and scaled down, so it stays sharp when it grows.
-  g.bw = Math.min(g.W * .98, 1180, (g.H - (small ? 90 : 60)) * 520 / 232); g.bh = g.bw * 232 / 520;
-  g.w0 = clamp(g.W * .41, Math.min(262, g.W * .68), 640) / g.bw;
-  gl.style.width = g.bw + 'px'; gl.style.height = g.bh + 'px';
-  lens.style.clipPath = lensPath(g.bw);
-  lin.style.width = g.W + 'px'; lin.style.height = g.H + 'px';
-  g.ts = g.on ? 1 : g.w0; g.s = g.ts;
-  aim(cx * g.W - wide() / 2, cy * g.H - tall() / 2); g.x = g.tx; g.y = g.ty; place();
+  g.w = Math.min(g.W * (small ? .93 : .8), g.H * .655 * 520 / 232, 960);
+  // show the hands, not the empty table: they sit near the middle of the frame, lower when the window is short
+  const seenPart = g.H / (g.W * 9 / 16); stage.style.setProperty('--oy', seenPart < .99 ? clamp(((seenPart < .6 ? .55 : .47) - seenPart / 2) / (1 - seenPart) * 100, 0, 100) + '%' : '50%');
+  if (g.moved) aim(cx * g.W, cy * g.H); else home();
+  if (arriving) g.tx = -g.w * .6;
+  g.x = g.tx; g.y = g.ty; place();
 }
+let arriving = !still;
+function home() { const [x, y] = HOME(); aim(x * g.W, y * g.H); }
 function aim(x, y) { // keep at least a lens inside the picture
-  g.tx = clamp(x, -wide() * .4, g.W - wide() * .6); g.ty = clamp(y, -tall() * .15, g.H - tall() * .85);
+  const h = g.w * 232 / 520; g.tx = clamp(x, g.w * .1, g.W - g.w * .1); g.ty = clamp(y, h * .35, g.H - h * .35);
 }
+function box(el, x, y, w, h, r) { el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('width', w); el.setAttribute('height', h); el.setAttribute('rx', r); }
 function place() {
-  gl.style.transform = `translate3d(${g.x}px,${g.y}px,0) scale(${g.s})`;
-  lin.style.transform = `scale(${1 / g.s}) translate3d(${-g.x}px,${-g.y}px,0)`;
-  hint.style.transform = `translate(-50%,-6px) scale(${1 / g.s})`; hint.style.transformOrigin = '50% 100%';
+  const k = g.w / 520, h = 232 * k, X = g.x - g.w / 2, Y = g.y - h / 2, p = g.p;
+  // Worn, both eyes see one picture: the two openings grow past the edges and merge, and only the rim is left in the corners.
+  const vw = Math.min(g.W * 1.03, 1120), V = [(g.W - vw) / 2, -g.H * .05, vw, g.H * 1.1, Math.min(g.H * .46, vw * .3)];
+  const rim = mix(14 * k, small ? 60 : 54, p), O = openings(X, Y, k).map((o, i) => {
+    const q = p * p, a = [mix(o[0], V[0], i ? q : p), mix(o[1], V[1], p), 0, mix(o[3], V[3], p), Math.max(0, mix(o[4], V[4], p))];
+    a[2] = mix(o[0] + o[2], V[0] + V[2], i ? p : q) - a[0]; a[4] = Math.min(a[4], a[2] / 2, a[3] / 2); return a;
+  });
+  lens.style.clipPath = `path("${O.map(o => round(...o)).join('')}")`;
+  const L = O[0][0] - rim, R = O[1][0] + O[1][2] + rim, ay = mix(Y + 62 * k, g.H * .2, p), arm = mix(11 * k, 400, p * p), th = mix(18 * k, 46, p);
+  const wire = `M${O[0][0] + O[0][4] * .3} ${ay}H${L - arm}M${O[1][0] + O[1][2] - O[1][4] * .3} ${ay}H${R + arm}M${X + 238 * k} ${Y + 104 * k - p * g.H}q${22 * k} ${-34 * k} ${44 * k} 0`;
+  for (const [set, more] of [[halo, 6 * k], [solid, 0]]) {
+    const [path, a, b] = set.children; path.setAttribute('d', wire); path.setAttribute('stroke-width', th + more * 2);
+    [a, b].forEach((el, i) => { const o = O[i], e = rim + more; box(el, o[0] - e, o[1] - e, o[2] + 2 * e, o[3] + 2 * e, o[4] + e); });
+  }
+  if (g.on) { grab.style.transform = 'none'; grab.style.width = g.W + 'px'; grab.style.height = g.H + 'px'; }
+  else { grab.style.width = g.w + 'px'; grab.style.height = h + 'px'; grab.style.transform = `translate(${X}px,${Y}px)`; }
+  hint.style.transform = `translate(${g.x}px,${Y - 8}px) translate(-50%,-100%)`;
 }
-let last = performance.now();
+let last = performance.now(), drawnP = 0;
 frames.add(() => {
   const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (Math.abs(g.tx - g.x) + Math.abs(g.ty - g.y) < .1 && Math.abs(g.ts - g.s) < .0005) return;
+  if (Math.abs(g.tx - g.x) + Math.abs(g.ty - g.y) < .1 && g.p === drawnP) return;
   const k = still ? 1 : 1 - Math.exp(-dt * (g.drag ? 28 : 9));
-  g.x += (g.tx - g.x) * k; g.y += (g.ty - g.y) * k; g.s += (g.ts - g.s) * k; place();
+  g.x += (g.tx - g.x) * k; g.y += (g.ty - g.y) * k; drawnP = g.p; place();
 });
-const lead = window.gsap && !still ? gsap.timeline({ paused: true }) : null;
-function touched() { if (!g.touched) { g.touched = true; lead?.kill(); hint.style.opacity = 0; } }
+let used = false;
+function touched() { if (!used) { used = true; hint.style.opacity = 0; } }
 function setWear(on) {
-  touched();
-  const cx = g.tx + wide() / 2, cy = g.ty + tall() / 2;
-  if (on) g.back = [cx / g.W, cy / g.H];
-  g.on = on; g.ts = on ? 1 : g.w0;
-  if (on) aim((g.W - g.bw) / 2, Math.max(small ? 12 : 6, (g.H - g.bh) / 2 - (small ? 36 : 24)));
-  else aim(g.back[0] * g.W - wide() / 2, g.back[1] * g.H - tall() / 2);
-  wear.textContent = on ? 'Take them off' : 'Put them on'; wear.setAttribute('aria-pressed', on);
+  touched(); g.on = on; g.drag = null; grab.classList.toggle('on', on);
+  if (still) { g.p = on ? 1 : 0; } else gsap.to(g, on ? { p: 1, duration: .95, ease: 'back.out(1.1)', overwrite: true } : { p: 0, duration: .7, ease: 'power3.inOut', overwrite: true });
+  place(); wear.textContent = on ? 'Take them off' : 'Put them on'; wear.setAttribute('aria-pressed', on);
 }
 wear.onclick = () => setWear(!g.on);
 grab.addEventListener('pointerdown', e => {
-  if (e.button) return;
+  if (e.button || g.on) return;
   grab.setPointerCapture(e.pointerId);
-  g.drag = { x: e.clientX - g.tx, y: e.clientY - g.ty, sx: e.clientX, sy: e.clientY, moved: false, vx: 0, vy: 0, t: e.timeStamp, lx: e.clientX, ly: e.clientY };
+  g.drag = { x: e.clientX - g.tx, y: e.clientY - g.ty, sx: e.clientX, sy: e.clientY, from: [g.tx, g.ty, g.moved], moved: false, vx: 0, vy: 0, t: e.timeStamp, lx: e.clientX, ly: e.clientY };
 });
 grab.addEventListener('pointermove', e => {
   const d = g.drag; if (!d) return;
-  if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 5 && !d.moved) { d.moved = true; touched(); }
+  if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 5 && !d.moved) { d.moved = g.moved = true; touched(); }
   if (!d.moved) return;
   const dt = Math.max(1, e.timeStamp - d.t); d.vx = .6 * d.vx + .4 * (e.clientX - d.lx) / dt; d.vy = .6 * d.vy + .4 * (e.clientY - d.ly) / dt; d.t = e.timeStamp; d.lx = e.clientX; d.ly = e.clientY;
   aim(e.clientX - d.x, e.clientY - d.y);
 });
+let dragEnd = 0;
 const drop = e => {
   const d = g.drag; if (!d) return; g.drag = null;
-  if (d.moved) { if (!still && e.timeStamp - d.t < 60) aim(g.tx + d.vx * 110, g.ty + d.vy * 110); } else if (e.type === 'pointerup') setWear(!g.on);
+  if (d.moved) { dragEnd = performance.now(); if (!still && e.timeStamp - d.t < 60) aim(g.tx + d.vx * 110, g.ty + d.vy * 110); }
 };
-grab.addEventListener('pointerup', drop); grab.addEventListener('pointercancel', drop);
-grab.addEventListener('click', e => { if (e.detail === 0) setWear(!g.on); }); // keyboard
+grab.addEventListener('pointerup', drop);
+grab.addEventListener('pointercancel', () => { // the browser took the swipe to scroll the page, so the glasses go back
+  const d = g.drag; if (!d) return; g.drag = null;
+  if (d.moved) { const [x, y, moved] = d.from; g.moved = moved; if (moved) aim(x, y); else home(); }
+});
+grab.addEventListener('click', () => { if (performance.now() - dragEnd > 80) setWear(!g.on); }); // a tap, or Enter
 grab.addEventListener('keydown', e => {
-  const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!m) return;
-  e.preventDefault(); touched(); const q = e.shiftKey ? 90 : 36; aim(g.tx + m[0] * q, g.ty + m[1] * q);
+  const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!m || g.on) return;
+  e.preventDefault(); touched(); g.moved = true; const q = e.shiftKey ? 90 : 36; aim(g.tx + m[0] * q, g.ty + m[1] * q);
 });
 
 let data = null, mode = 'loop', wants = !still, holding = false;
 const heroSync = follow(real, drawn);
 const lineAt = t => data?.instructor.find(l => t >= l.start && t < l.end + .7 && !data.instructor.some(m => m !== l && t >= m.start && m.start > l.start));
-function setCap(el, text, ai) { if (el.dataset.t === (text || '')) return; el.dataset.t = text || ''; el.hidden = !text; el.textContent = text || ''; el.classList.toggle('txt', !!ai); }
+function setCap(el, text, ai) {
+  if (el.dataset.t === (text || '')) return; el.dataset.t = text || ''; el.hidden = !text; el.classList.toggle('txt', !!ai); el.style.width = '';
+  const line = document.createElement('span'); line.textContent = text || ''; el.replaceChildren(line);
+  if (text) { const c = getComputedStyle(el); el.style.width = Math.ceil(line.getBoundingClientRect().width + parseFloat(c.paddingLeft) + parseFloat(c.paddingRight)) + 1 + 'px'; } // the box fits the wrapped words
+}
+function label(t) { sound.querySelector('span').textContent = t; sound.classList.toggle('mute', t === 'Unmute'); }
 function setSrc(v, src, poster, loop) { v.poster = poster; v.loop = loop; v.src = src; v.preload = 'auto'; }
 function loopMode(play) {
   mode = 'loop'; holding = false; real.muted = true;
   setSrc(real, SRC.loopReal, '/media/hero-poster.jpg', true); setSrc(drawn, SRC.loopDrawn, '/media/hero-drawn-poster.webp', true);
-  sound.querySelector('span').textContent = 'Play with sound'; prog.style.transform = 'scaleX(0)';
+  label('Play with sound'); prog.style.transform = 'scaleX(0)';
   if (play) { go(real); go(drawn); }
 }
 sound.onclick = () => {
@@ -133,10 +155,10 @@ sound.onclick = () => {
     setSrc(real, SRC.real, '/media/poster.jpg', false); setSrc(drawn, SRC.drawn, '/media/poster-drawn.webp', false);
     real.muted = false; real.volume = 1;
     go(real); go(drawn); holding = performance.now(); // sound is unlocked here, then both wait for the drawing to load
-    sound.querySelector('span').textContent = 'Sound off'; stopGame();
-  } else { real.muted = !real.muted; sound.querySelector('span').textContent = real.muted ? 'Sound on' : 'Sound off'; }
+    label('Mute'); stopGame(); if (!g.moved) home();
+  } else { real.muted = !real.muted; label(real.muted ? 'Unmute' : 'Mute'); }
 };
-pause.onclick = () => { wants = real.paused; if (wants) { if (!real.src) loopMode(true); else if (seen) go(real); } else real.pause(); };
+pause.onclick = () => { wants = real.paused; paused = !wants; if (wants) { if (!real.src) loopMode(true); else if (seen) go(real); } else real.pause(); };
 real.addEventListener('ended', () => { loopMode(seen); say.textContent = 'The minute is over.'; });
 const syncPause = () => { stage.classList.toggle('pause-on', real.paused); pause.setAttribute('aria-label', real.paused ? 'Play the video' : 'Pause the video'); };
 real.addEventListener('play', syncPause); real.addEventListener('pause', () => { if (!holding) syncPause(); });
@@ -152,10 +174,10 @@ frames.add(() => {
   setCap(cap, l && (mode === 'minute' || !real.paused) ? l.text : '');
   if (mode === 'minute') prog.style.transform = `scaleX(${real.currentTime / (real.duration || 60)})`;
 });
-let seen = false;
-new IntersectionObserver(([e]) => {
-  seen = e.isIntersecting;
-  if (seen) { if (wants) { if (!real.src) loopMode(true); else go(real); } } else { real.pause(); drawn.pause(); }
+let seen = false, paused = false; // paused: by the visitor
+new IntersectionObserver(l => {
+  const e = l.at(-1); seen = e.isIntersecting; hand();
+  if (seen) { if (wants) { if (!real.src) loopMode(true); else go(real); } } else { real.pause(); if (!lent) drawn.pause(); }
 }, { threshold: .15 }).observe(stage);
 
 /* ---------- 2: when would you speak? ---------- */
@@ -164,14 +186,19 @@ let game = 'idle', mine = [];
 const NS = 'http://www.w3.org/2000/svg', LEN = 60;
 const pc = t => (t / LEN * 100).toFixed(3) + '%';
 function rect(svg, a, b, cls, y, h, r) { const e = document.createElementNS(NS, 'rect'); for (const [k, v] of Object.entries({ x: pc(a), width: pc(b - a), y, height: h, rx: r, class: cls })) e.setAttribute(k, v); svg.append(e); return e; }
-function bub(svg, t, cls) { // a speech mark whose tail points at the moment
-  const s = document.createElementNS(NS, 'svg'); s.setAttribute('x', pc(t)); s.setAttribute('overflow', 'visible');
-  const q = document.createElementNS(NS, 'g'), p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M0 34V11q0-5 5-5h11q5 0 5 5v8q0 5-5 5H9z'); p.setAttribute('class', 'bub ' + cls); q.append(p); s.append(q); svg.append(s); return q;
+function marks(svg, ts, cls) { // speech marks whose tails point at the moment. Close ones face apart, so every one can be counted.
+  const w = svg.clientWidth || 1, k = w < 420 ? .66 : 1, f = scene.faces(ts.map(t => t / LEN * w), 22 * k);
+  svg.replaceChildren(...ts.map((t, i) => {
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('x', pc(t)); s.setAttribute('overflow', 'visible');
+    const q = document.createElementNS(NS, 'g'), p = document.createElementNS(NS, 'path'); p.setAttribute('d', f[i].lift ? 'M0 46V4q0-4 4-4h13q4 0 4 4v9q0 4-4 4H3z' : 'M0 46V24q0-4 4-4h13q4 0 4 4v10q0 4-4 4H8z');
+    p.setAttribute('class', 'bub ' + cls); p.setAttribute('transform', `translate(0 46) scale(${f[i].dir * k} ${k}) translate(0 -46)`); q.append(p); s.append(q); return s;
+  }));
+  return svg.lastChild?.firstChild;
 }
+function drawRows() { marks($('r-you'), mine, 'me'); marks($('r-ins'), data.instructor.map(l => l.start), 'ins'); marks($('r-pro'), data.proassist.map(l => l.start), 'ai'); }
 function buildRows() {
-  for (const s of data.segments) if (s.state !== 'idle') rect($('r-hands'), s.start, s.end, 'sg' + (s.state === 'fine' ? ' fine' : ''), 8, 24, 5);
-  for (const l of data.instructor) bub($('r-ins'), l.start, 'ins');
-  for (const l of data.proassist) bub($('r-pro'), l.start, 'ai');
+  for (const s of data.segments) if (s.state !== 'idle') rect($('r-hands'), s.start, s.end, 'sg' + (s.state === 'fine' ? ' fine' : ''), 12, 26, 5);
+  drawRows(); let was = 0; new ResizeObserver(() => { const w = rows.clientWidth; if (w !== was) { was = w; drawRows(); } }).observe(rows);
   const all = [...data.instructor.map(l => [l.start, 'Instructor', l.text]), ...data.proassist.map(l => [l.start, 'ProAssist', l.text])].sort((a, b) => a[0] - b[0]);
   for (const r of all) { const li = document.createElement('li'); r.forEach((v, i) => { const s = document.createElement('span'); s.textContent = i ? v : v.toFixed(1) + ' s'; li.append(s); }); $('lines').append(li); }
 }
@@ -181,11 +208,18 @@ function start() {
   if (game !== 'held') { mine = []; $('r-you').replaceChildren(); if (!gd.src) { gd.src = SRC.drawn; } gd.currentTime = 0; }
   gr.pause(); gr.hidden = true; setCap(gcap, ''); try_.classList.add('wait'); rows.setAttribute('aria-label', 'Timeline of the minute, filling with your marks');
   game = 'on'; go(gd); speakt.textContent = 'Speak'; skip.textContent = 'Stop and compare';
-  keys.innerHTML = 'or press <kbd>Space</kbd>'; gline.style.opacity = 1; remeasure();
+  keys.innerHTML = 'or press <kbd>Space</kbd>'; gline.style.opacity = 1; remeasure(); frame();
 }
+function frame() { // bring the picture, the track under it and the button into one view
+  const deck = $('deck').getBoundingClientRect(), low = Math.max(deck.bottom, $('side').getBoundingClientRect().bottom), head = $('try-h').getBoundingClientRect().top, room = innerHeight - 32;
+  if (deck.top >= 8 && low <= innerHeight - 8) return;
+  glide(scrollY + (low - head <= room ? head - Math.min(40, (innerHeight - low + head) / 2) : Math.max(low + 16 - innerHeight, Math.min(deck.top - 16, low + 16 - innerHeight))));
+}
+let gliding = 0;
+function glide(y) { gliding = performance.now() + 900; if (lenis) { lenis.resize(); lenis.scrollTo(y, { duration: .6 }); } else scrollTo({ top: y, behavior: 'instant' }); }
 function mark() {
   const t = gd.currentTime; if (mine.length && t - mine[mine.length - 1] < .35) return;
-  mine.push(t); const b = bub($('r-you'), t, 'me');
+  mine.push(t); const b = marks($('r-you'), mine, 'me');
   if (!still) { gsap.from(b, { scale: 0, y: 14, transformOrigin: '0% 100%', duration: .35, ease: 'back.out(3)' }); speak.classList.add('hitme'); setTimeout(() => speak.classList.remove('hitme'), 110); }
 }
 speak.onclick = () => game === 'on' ? mark() : start();
@@ -200,17 +234,19 @@ document.querySelector('.lines').addEventListener('toggle', remeasure);
 const word = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 function reveal() {
   const watched = game === 'on' || game === 'held' ? gd.currentTime : 0; game = 'done'; gd.pause(); gline.style.opacity = 0;
-  try_.classList.remove('wait'); speak.hidden = keys.hidden = skip.hidden = true; result.hidden = false;
+  try_.classList.remove('wait'); drawRows(); speak.hidden = keys.hidden = skip.hidden = true; result.hidden = false;
   const inFine = t => data.segments.some(s => s.state === 'fine' && t >= s.start && t < s.end), fine = mine.filter(inFine).length;
   const near = mine.filter(t => data.instructor.some(l => Math.abs(l.start - t) <= 1.5)).length;
-  const h = mine.length ? `You spoke ${word(mine.length, 'time', 'times')}, ${fine ? word(fine, 'time', 'times') + ' while a part was going in' : 'never while a part was going in'}` : 'The instructor spoke 8 times';
-  const p = mine.length ? `${near ? word(near, 'mark', 'marks') + ' landed within a second and a half of the instructor.' : 'None of your marks landed within a second and a half of the instructor.'}${watched && watched < 58 ? ` You stopped at ${Math.round(watched)} s.` : ''} The instructor spoke 8 times and ProAssist 6.` : 'ProAssist, the AI assistant, spoke 6 times.';
-  result.innerHTML = `<h3></h3><p></p><p>Going by the sound, neither the instructor nor the ProAssist run shown started a line while a part was going in. That is about 16 of these 60 seconds, so one minute proves little. The next part uses all the recordings.</p><p class="go"><button class="big" id="again" type="button">Watch it with the voice</button><button class="btn" id="redo" type="button">${mine.length ? 'Try again' : 'Try it yourself'}</button></p>`;
-  result.children[0].textContent = h; result.children[1].textContent = p; $('again').onclick = replay; $('redo').onclick = () => { result.hidden = true; speak.hidden = keys.hidden = skip.hidden = false; game = 'idle'; start(); };
+  const early = watched && watched < 58, secs = Math.max(1, Math.round(watched));
+  const busy = Math.round(data.segments.reduce((n, s) => n + (s.state === 'fine' ? Math.max(0, Math.min(s.end, watched) - s.start) : 0), 0)); // seconds with a part going in, out of what was watched
+  const h = early ? `${mine.length ? `You spoke ${word(mine.length, 'time', 'times')} in` : 'You stayed quiet for'} ${word(secs, 'second', 'seconds')}. A part was going in for about ${busy} of those seconds.` : mine.length ? `You spoke ${word(mine.length, 'time', 'times')}, ${fine ? word(fine, 'time', 'times') + ' while a part was going in' : 'never while a part was going in'}` : 'The instructor spoke 8 times';
+  const p = early ? `${fine ? `${word(fine, 'mark', 'marks')} landed in that time. ` : ''}Watch the whole minute to compare. The instructor spoke 8 times in it and ProAssist 6.` : mine.length ? `${near ? word(near, 'mark', 'marks') + ' landed within a second and a half of the instructor.' : 'None of your marks landed within a second and a half of the instructor.'} The instructor spoke 8 times and ProAssist 6.` : 'ProAssist, the AI assistant, spoke 6 times.';
+  result.innerHTML = `<h3></h3><p></p><p>Going by the sound, neither the instructor nor the ProAssist run shown started a line while a part was going in. That is about 16 of these 60 seconds, so one minute proves little. The next part uses all the recordings.</p><p class="go">${early ? '<button class="big" id="redo" type="button">Keep going</button><button class="btn" id="again" type="button">Watch it with the voice</button>' : `<button class="big" id="again" type="button">Watch it with the voice</button><button class="btn" id="redo" type="button">${mine.length ? 'Try again' : 'Try it yourself'}</button>`}</p>`;
+  result.children[0].textContent = h; result.children[1].textContent = p; $('again').onclick = replay; $('redo').onclick = () => { result.hidden = true; speak.hidden = keys.hidden = skip.hidden = false; game = early ? 'held' : 'idle'; start(); };
   rows.setAttribute('aria-label', `Timeline of the minute. ${h}. Every instructor and ProAssist line is listed below.`); result.focus({ preventScroll: true });
   remeasure();
   const low = rows.getBoundingClientRect().bottom + 16 - innerHeight; // bring all four rows into view before they fill
-  if (low > 0) { if (lenis) { lenis.resize(); lenis.scrollTo(scrollY + low, { duration: .6 }); } else scrollTo({ top: scrollY + low, behavior: 'instant' }); }
+  if (low > 0) glide(scrollY + low);
   if (!still) gsap.timeline({ delay: low > 0 ? .4 : 0 }).from('#r-hands rect', { scaleX: 0, transformOrigin: '0% 50%', duration: .35, stagger: .03, ease: 'power2.out' }).from('#r-ins g', { scale: 0, y: 12, transformOrigin: '0% 100%', duration: .4, stagger: .06, ease: 'back.out(2.4)' }, '-=.2').from('#r-pro g', { scale: 0, y: 12, transformOrigin: '0% 100%', duration: .4, stagger: .06, ease: 'back.out(2.4)' }, '-=.2');
 }
 skip.onclick = reveal; gd.addEventListener('ended', reveal);
@@ -218,6 +254,7 @@ function replay() {
   const b = $('again');
   if (game === 'replay' && !gr.paused) { gr.pause(); b.textContent = 'Keep watching'; return; }
   real.pause(); if (mode === 'minute') wants = false; if (!gr.src) gr.src = SRC.real; gr.hidden = false; gr.muted = false; gr.volume = 1; if (game !== 'replay' || gr.ended) gr.currentTime = 0;
+  const deck = $('deck').getBoundingClientRect(); if (deck.top < 0 && $('screen').getBoundingClientRect().bottom < innerHeight * .6) glide(scrollY + deck.top - 16);
   game = 'replay'; go(gr); b.textContent = 'Pause'; gline.style.opacity = 1;
 }
 gr.addEventListener('ended', () => { const b = $('again'); if (b) b.textContent = 'Watch it again'; gline.style.opacity = 0; setCap(gcap, ''); });
@@ -231,33 +268,86 @@ frames.add(() => {
     if (!still) document.querySelectorAll('#r-ins g').forEach((p, i) => { const on = Math.abs(t - data.instructor[i].start) < .2; if (on && !lit.has(i)) { lit.add(i); gsap.fromTo(p, { y: -10 }, { y: 0, duration: .5, ease: 'bounce.out', onComplete: () => lit.delete(i) }); } });
   }
 });
-new IntersectionObserver(([e]) => { if (!e.isIntersecting) { stopGame(); if (game === 'replay') { const b = $('again'); if (b && !gr.ended) b.textContent = 'Keep watching'; } } }).observe($('screen'));
+let shown = false;
+function away() { // nothing plays once the picture has left the screen. A scroll that the page makes itself is checked when it ends.
+  const wait = gliding - performance.now(); if (shown) return; if (wait > 0) { setTimeout(away, wait + 50); return; }
+  stopGame(); if (game === 'replay') { const b = $('again'); if (b && !gr.ended) b.textContent = 'Keep watching'; }
+}
+new IntersectionObserver(l => { shown = l.at(-1).isIntersecting; away(); }).observe($('screen'));
 
 /* ---------- 3: from one minute to the whole study ---------- */
-const cv = $('cv'), steps = [...document.querySelectorAll('.steps li')], st = { ...scene.START };
-function paint() { scene.draw(cv, st); }
+const cv = $('cv'), steps = [...document.querySelectorAll('.steps li')], st = { ...scene.START }, pin = $('pin'), thread = $('thread'), slot = $('slot'), specs = $('specs');
+const stacked = matchMedia('(max-width: 1000px)');
+let area = null, room = null; // where the picture and the example glasses go
+function lay() {
+  const W = pin.clientWidth, H = pin.clientHeight, q = specs.getBoundingClientRect(), o = pin.getBoundingClientRect(), pic = parseFloat(getComputedStyle($('study')).getPropertyValue('--pic')) / 100;
+  room = { W, H, s: { x: specs.offsetLeft + slot.offsetLeft, y: specs.offsetTop + slot.offsetTop, w: specs.offsetWidth } };
+  area = stacked.matches ? { x: 0, w: W, h: H * pic, ft: room.s.y + specs.offsetHeight + 16 } : { x: W * .38, w: W * .62, h: H };
+}
+function show(R, clip, zoom = 1) { // put the 16:9 video over the box R, cropped to it
+  const { W } = room, bh = W * 9 / 16, s = Math.max(R.w / W, R.h / bh) * zoom, x = R.x + (R.w - W * s) / 2, y = R.y + (R.h - bh * s) / 2;
+  thread.style.transform = `translate(${x}px,${y}px) scale(${s})`; thread.style.clipPath = clip((R.x - x) / s, (R.y - y) / s, s);
+}
+function paint() {
+  if (!room) lay();
+  scene.draw(cv, st, area); const { W, H, s } = room, a = st.v > 0 ? 1 : 1 - clamp((st.s - .45) / .3, 0, 1);
+  if (a > 0) { // the drawn video fills the screen, then shrinks into its own place in the minute
+    const b = scene.bar(area), t = 1 - st.v, e = t * t * (3 - 2 * t), F = [0, 0, W, stacked.matches ? Math.min(H * .62, W * 1.1) : H], T = [b.x + b.w * 4 / 6, b.y, b.w / 6, b.h], [x, y, w, h] = F.map((f, i) => mix(f, T[i], e)), r = 22 * Math.min(1, e * 5) * (1 - e);
+    thread.style.opacity = a; show({ x, y, w, h }, (l, u, k) => `inset(${u}px ${W - l - w / k}px ${W * 9 / 16 - u - h / k}px ${l}px round ${r / k}px)`);
+    const c = cv.getContext('2d'), d = cv.width / W; c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = a; c.fillStyle = '#161611'; c.beginPath(); c.roundRect(x - 5, y - 5, w + 10, h + 10, r + 5); c.fill(); c.globalAlpha = 1;
+  } else if (st.f > 0) { // later it comes back inside the glasses, next to the orange field
+    const z = mix(.7, 1, st.f), k = s.w / 520 * z, x = s.x + s.w * (1 - z) / 2, h = s.w * 232 / 520, y = s.y + h * (1 - z) / 2;
+    thread.style.opacity = clamp(st.f * 2, 0, 1); show({ x: x + 26 * k, y: y + 17 * k, w: 468 * k, h: 198 * k }, (l, u, c) => `path("${openings(l - 26 * k / c, u - 17 * k / c, k / c).map(o => round(...o)).join('')}")`, small ? 1.3 : 1.12);
+    specs.style.transform = `scale(${z})`;
+  } else thread.style.opacity = 0;
+  slot.style.opacity = clamp(st.f * 2, 0, 1); slot.style.visibility = st.f > .01 ? 'visible' : 'hidden';
+}
+/* There is one drawn video on the page. The hero lends it to this scene, so nothing is loaded twice. */
+let lent = false, clipOn = true;
+const FROM = 3.9, TO = 9.05; // the part of the loop where, by the dataset's labels, a part is going in the whole time
+function lend(on) {
+  if (still || lent === on || (on && seen)) return; lent = on;
+  if (on) { if (!drawn.src) loopMode(false); thread.append(drawn); clipOn = !paused; syncClip(); } else { drawn.pause(); drawn.playbackRate = 1; stage.prepend(drawn); }
+}
+const cpause = $('cpause');
+function syncClip() { cpause.classList.toggle('pause-on', !clipOn); cpause.setAttribute('aria-label', clipOn ? 'Pause the example' : 'Play the example'); }
+cpause.onclick = () => { clipOn = !clipOn; if (clipOn) go(drawn); else drawn.pause(); syncClip(); };
+frames.add(() => {
+  if (!lent || drawn.readyState < 1 || drawn.seeking) return;
+  const at = mode === 'minute' ? LOOP_AT : 0, t = drawn.currentTime - at; if (t < FROM - .1 || t > TO) drawn.currentTime = at + FROM;
+});
+let near = false;
+function hand() { // the two observers can report in either order, so both end here
+  if (still) return; if (seen) return lend(false); if (near) lend(true); if (!lent) return;
+  if (!near || !clipOn) drawn.pause(); else if (drawn.paused) go(drawn);
+}
+if (!still) new IntersectionObserver(l => { near = l.at(-1).isIntersecting; hand(); }, { rootMargin: '10% 0px' }).observe($('study'));
 function study() {
   scene.setReal({ fine: data.segments.filter(s => s.state === 'fine').map(s => [s.start / LEN, (s.end - s.start) / LEN]), other: data.segments.filter(s => !['fine', 'idle'].includes(s.state)).map(s => [s.start / LEN, (s.end - s.start) / LEN]), said: data.instructor.map(l => l.start / LEN) });
+  const strip = new Image(); strip.src = '/media/minute-strip.webp';
   if (still) { // every step gets its own finished picture
     const all = steps.map(li => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); li.prepend(c); return [c, { ...scene.START, ...scene.DONE[li.dataset.k] }]; });
-    const f = () => all.forEach(([c, s]) => scene.draw(c, s)); f(); addEventListener('resize', f); document.fonts.ready.then(f); return;
+    const f = () => all.forEach(([c, s]) => scene.draw(c, s)); f(); addEventListener('resize', f); document.fonts.ready.then(f); strip.onload = () => { scene.setStrip(strip); f(); }; return;
   }
+  strip.onload = () => { scene.setStrip(strip); paint(); };
+  Object.assign(st, { v: 1, s: 0, c: 0, f: 0 }); const OFF = 1.5; // the video shrinks into the minute first, then the steps begin
   const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: () => { paint(); words(tl.time()); }, scrollTrigger: { trigger: '#study', start: 'top top', end: 'bottom bottom', scrub: .35 } });
   // The words are worked out from the time alone, so scrolling up shows exactly what scrolling down did.
   const words = t => steps.forEach((li, i) => {
-    const at = i * 2 - 1, a = i ? clamp((t - at - .25) / .4, 0, 1) : 1, z = i < steps.length - 1 ? clamp((t - at - 1.9) / .33, 0, 1) : 0;
+    const at = i * 2 - 1 + OFF, a = i ? clamp((t - at - .25) / .4, 0, 1) : stacked.matches ? 1 : clamp((t - .75) / .35, 0, 1), z = i < steps.length - 1 ? clamp((t - at - 1.9) / .33, 0, 1) : 0;
     li.style.opacity = a * (1 - z); li.style.visibility = a * (1 - z) > .01 ? 'visible' : 'hidden'; li.style.transform = `translateY(${(1 - a) * 36 - z * 36}px)`;
   });
   // each step: one unit to change the picture, one to read it
   const to = { rows: { z: 1 }, full: { g: 1 }, ins: { n: 34 }, ask: { n: 40 }, fix: { b: 1 }, pro: { b: 0 } };
+  tl.to(st, { v: 0, duration: .8 }, .12).to(st, { s: 1, duration: .45 }, .82).to(st, { c: 1, duration: .5 }, 1.15);
   steps.forEach((li, i) => {
-    const at = i * 2 - 1;
+    const at = i * 2 - 1 + OFF;
     if (i) tl.to(st, { ...to[li.dataset.k], duration: 1 }, at);
     if (li.dataset.k === 'fix') tl.to(st, { p: 1, n: 29, n2: 60, duration: .2 }, at + 1.2); // swapped while the field is out of sight
-    if (li.dataset.k === 'full') tl.to(st, { m: 1, duration: .5 }, at + 1);
+    if (li.dataset.k === 'full') tl.to(st, { m: 1, duration: .5 }, at + 1).to(st, { f: 1, duration: .35 }, at + .75);
   });
   tl.to({}, { duration: .9 });
-  words(0); paint(); addEventListener('resize', paint); document.fonts.ready.then(paint);
+  const again = () => { lay(); paint(); }; words(0); again(); addEventListener('resize', again); document.fonts.ready.then(again);
 }
 
 /* ---------- 4: the console snaps together, then shows the result ---------- */
@@ -278,10 +368,10 @@ fetch('/data/clip.json').then(r => r.json()).then(d => {
 try_.classList.add('wait');
 fit(); if (still) { drawn.pause(); syncPause(); }
 addEventListener('resize', fit); document.fonts.ready.then(fit); new ResizeObserver(fit).observe(stage);
-if (lead) { // the glasses arrive once, stop on the first controller, then follow the work to the second
-  const at = (x, y) => () => aim(x * g.W - wide() / 2, y * g.H - tall() / 2);
-  g.tx = g.x = -g.W * .5; g.y = g.ty = g.H * .5; place();
-  lead.call(at(small ? .42 : .4, small ? .42 : .46), null, .5).call(at(small ? .6 : .62, small ? .4 : .4), null, 5).play();
-  gsap.timeline({ delay: .3 }).to('.lockup rect', { scaleX: .5, scaleY: 1.1, duration: .3, ease: 'power2.inOut' }).to('.lockup rect', { scaleX: 1, scaleY: 1, duration: .5, ease: 'back.out(2)', clearProps: 'transform' }, '+=.5');
+const opens = [...document.querySelectorAll('.lockup, .bigmark')];
+for (const m of opens) { const open = () => m.classList.add('open'); m.addEventListener('pointerenter', open); m.addEventListener('focus', open); m.addEventListener('animationend', () => m.classList.remove('open')); }
+if (!still) { // the glasses arrive once and settle over the work
+  setTimeout(() => { arriving = false; if (!g.moved) home(); }, 450);
+  setTimeout(() => opens[0].classList.add('open'), 500);
 }
 window.ego = { real, drawn, gd, gr, g, st };

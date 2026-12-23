@@ -35,9 +35,12 @@ Paths starting with `paper/`, `reports/` or `study/` are in https://github.com/h
 | Neither started a line while a part was going in | `hand_state` of every line. For the instructor this uses the times measured on the sound. By the dataset's `label_start`, lines 3 and 5 fall just before an insert ends (`label_hand_state` = `fine`) |
 | Label times differ by up to 1.45 s | `instructor[5]`: `label_start` 46.30, `start` 44.85 |
 | "handheld mode" in the caption | The dataset transcript reads "hand out mode" (`label_text`). The caption is our reading of the sound |
+| "A part was going in for about N of those seconds" (shown when the visitor stops early) | Worked out on the page: the part of the `fine` segments in `data/clip.json` that falls before the moment the visitor stopped, rounded to a second. At 12 s it is 1.72 + 0.19 = 1.91 |
 
 ## Pictures
 
-- `media/minute-*.mp4`, `media/hero-*.mp4`: HoloAssist (Wang et al., ICCV 2023), licence CDLA-Permissive-2.0, video `z179-sep-06-22-switch`, 59.23 to 119.22 s. The sound was cleaned and made louder. The drawn versions were computed from the same frames.
+- `media/minute-*.mp4`, `media/hero-*.mp4`: HoloAssist (Wang et al., ICCV 2023), licence CDLA-Permissive-2.0, video `z179-sep-06-22-switch`, 59.23 to 119.22 s. The sound was cleaned and made louder. The drawn versions were computed from the same frames. The phone files of the real footage (`hero-real-s.mp4`, `minute-real-s.mp4`) are the same frames and size, 896 x 504, at a lower bit rate. Nothing is upscaled. The page lays a light, fixed grain (`media/grain.webp`, generated noise) over the real footage in the glasses.
+- `media/minute-strip.webp`: six frames of `media/minute-drawn.mp4` at 5, 15, 25, 35, 41 and 55 s, one from each ten seconds, cropped, with the orange removed so that orange only means a part going in.
+- The example inside the glasses in the scroll scene is 38.8 to 43.95 s of the minute, which lies inside one `fine` segment (38.72 to 44.07 s). With reduced motion it is one frame at 34.9 s, inside another (34.76 to 37.91 s).
 - In the scroll scene only the marked row is real data. The other 24 rows are made up and the page labels the picture as a diagram. In the fields of 100 marks, the number of filled marks is the ratio; which marks are filled is arbitrary.
 - ProAssist lines: released evaluation outputs of ProAssist (Zhang et al., 2025).

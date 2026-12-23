@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ego-vision: when should your glasses talk?</title>
-<meta name="description" content="A study of when human instructors talk to someone whose hands are busy, seen through a camera on that person's head. Designed and led by Harshil Srivastav.">
+<meta name="description" content="A study of first-person (egocentric) video: when human instructors talk to someone whose hands are busy, seen through a camera on that person's head. Designed and led by Harshil Srivastav.">
 <link rel="canonical" href="https://ego.harshil-sri.in/">
 <meta name="theme-color" content="#fbfdfd">
 <meta property="og:type" content="website">
@@ -33,7 +33,7 @@
 
 <header class="top" id="top">
   <a class="lockup" href="#top" aria-label="ego-vision, back to top">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="wire" d="M0 11.5h4M28 11.5h4M13 14.5q3-4.5 6 0"/><rect class="l1" x="2" y="8.5" width="12" height="15" rx="4.6"/><rect class="l2" x="18" y="8.5" width="12" height="15" rx="4.6"/></svg>
+    <svg class="mark" viewBox="0 2 44 20" aria-hidden="true"><path class="wire" d="M.5 9.5h5M38.5 9.5h5M18.5 12q3.5-5 7 0"/><rect class="rim" x="4" y="5" width="15" height="14" rx="5"/><rect class="rim" x="25" y="5" width="15" height="14" rx="5"/><rect class="pb" x="9.7" y="7.6" width="3.6" height="8.8" rx="1.1"/><rect class="pb" x="30.7" y="7.6" width="3.6" height="8.8" rx="1.1"/></svg>
     <span>ego-vision</span>
   </a>
   <nav aria-label="Links"><a href="https://github.com/harshil-sri/ego-vision">Code</a><a href="https://harshil-sri.in">Harshil Srivastav</a></nav>
@@ -43,31 +43,32 @@
 <section class="hero" aria-labelledby="h1">
   <div class="intro">
     <h1 id="h1">Your hands are busy. <span>When should your glasses talk?</span></h1>
+    <p class="brief">A first-person video study, designed and led by <b>Harshil Srivastav</b>. Routine advice started while a part was going in, or a screw was turning, at about a third of the rate chance would give.</p>
     <div class="facts">
-      <p>ego-vision is a study of when a human instructor talks to someone who is working with their hands, seen through a camera on that person's head.</p>
+      <p>ego-vision is a study of first-person (egocentric) video: when does a human instructor talk to someone whose hands are busy?</p>
       <p class="hit">In 114 hours of recordings, routine advice started while a part was going in, or a screw was turning, at about a third of the rate chance would give.</p>
       <p><b>Designed and led by Harshil Srivastav.</b> Preprint submitted to SSRN, awaiting screening.</p>
     </div>
   </div>
   <div class="stage" id="stage">
     <video class="cover" id="drawn" muted playsinline preload="none" poster="/media/hero-drawn-poster.webp" aria-label="Line drawing of real first-person video: two hands slide the controllers onto a handheld game console"></video>
+    <p class="tag">First-person video, from a camera on the head</p>
     <div class="gl" id="gl">
-      <svg class="frame" viewBox="0 0 520 232" aria-hidden="true"><g class="halo"><path d="M-2 62h28M494 62h28M238 104q22-34 44 0" stroke-width="30"/><rect x="22" y="13" width="214" height="206" rx="70" stroke-width="26"/><rect x="284" y="13" width="214" height="206" rx="70" stroke-width="26"/></g></svg>
-      <div class="lens" id="lens"><div class="lin" id="lin"><video class="cover" id="real" muted playsinline preload="none" poster="/media/hero-poster.jpg" aria-hidden="true" tabindex="-1"></video></div></div>
-      <svg class="frame" viewBox="0 0 520 232" aria-hidden="true"><path d="M4 62h22M494 62h22M238 104q22-34 44 0" stroke-width="18"/><rect x="22" y="13" width="214" height="206" rx="70" stroke-width="14"/><rect x="284" y="13" width="214" height="206" rx="70" stroke-width="14"/></svg>
+      <svg class="frame" id="frame" aria-hidden="true"><g class="halo"><path/><rect/><rect/></g><g><path/><rect/><rect/></g></svg>
+      <div class="lens" id="lens"><video class="cover" id="real" muted playsinline preload="none" poster="/media/hero-poster.jpg" aria-hidden="true" tabindex="-1"></video><i class="grain"></i></div>
       <button class="grab" id="grab" type="button" aria-describedby="grabhelp"><span class="sr">Glasses showing the real footage</span></button>
       <span class="hint" id="hint"><b>1</b> Drag the glasses</span>
     </div>
     <span class="sr" id="grabhelp">Move them with the arrow keys. Press Enter to put them on or take them off.</span>
     <p class="cap" id="cap" hidden></p>
     <div class="bar" id="bar">
-      <button class="big" id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fillit" d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16.5 8.5q3 3.5 0 7M19.5 5.5q5.5 6.5 0 13"/></svg><span>Play with sound</span></button>
+      <button class="big" id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fillit" d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16.5 8.5q3 3.5 0 7M19.5 5.5q5.5 6.5 0 13"/><path class="slash" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg><span>Play with sound</span></button>
       <button class="btn" id="wear" type="button" aria-pressed="false">Put them on</button>
       <button class="btn sq" id="pause" type="button" aria-label="Pause the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5v14M17 5v14"/><path class="pl" d="M7 4.5v15l12-7.5z"/></svg></button>
     </div>
     <i class="prog" id="prog"></i>
   </div>
-  <p class="note">Real video from someone's own point of view, redrawn as line art. The glasses show the original. Voices were pitch-shifted by the dataset for privacy.</p>
+  <p class="note">The picture is real video redrawn as line art. The glasses show the original. Voices were pitch-shifted by the dataset for privacy.</p>
 </section>
 
 <section class="try" id="try" aria-labelledby="try-h">
@@ -76,11 +77,20 @@
     <h2 id="try-h">When would you speak?</h2>
     <p>You are the voice in the glasses. Watch this minute and press each time you would say something: the next step, a tip, a well done. The real instructor stays muted until you finish.</p>
   </div>
-  <div class="play">
-    <div class="screen" id="screen">
-      <video class="cover" id="gdrawn" muted playsinline preload="none" poster="/media/poster-drawn.webp" aria-label="The full minute as a line drawing"></video>
-      <video class="cover" id="greal" playsinline preload="none" poster="/media/poster.jpg" aria-label="The same minute as real video with sound" hidden></video>
-      <p class="cap" id="gcap" hidden></p>
+  <div class="play" id="play">
+    <div class="deck" id="deck">
+      <div class="screen" id="screen">
+        <video class="cover" id="gdrawn" muted playsinline preload="none" poster="/media/poster-drawn.webp" aria-label="The full minute as a line drawing"></video>
+        <video class="cover" id="greal" playsinline preload="none" poster="/media/poster.jpg" aria-label="The same minute as real video with sound" hidden></video>
+        <p class="cap" id="gcap" hidden></p>
+      </div>
+      <div class="rows" id="rows" role="img" aria-label="Timeline of the minute">
+        <div class="row you"><span>You</span><svg id="r-you" height="50"></svg></div>
+        <div class="row late"><span>The hands</span><svg id="r-hands" height="50"></svg></div>
+        <div class="row late"><span>Instructor</span><svg id="r-ins" height="50"></svg></div>
+        <div class="row late"><span>ProAssist</span><svg id="r-pro" height="50"></svg></div>
+        <i class="head-line" id="gline"></i>
+      </div>
     </div>
     <div class="side" id="side">
       <button class="speak" id="speak" type="button"><svg viewBox="0 0 220 220" aria-hidden="true"><path d="M52 14h116q38 0 38 38v76q0 38-38 38h-52l-38 40v-40H52q-38 0-38-38V52q0-38 38-38z"/></svg><span id="speakt">Start</span></button>
@@ -89,20 +99,19 @@
       <div class="result" id="result" tabindex="-1" hidden></div>
     </div>
   </div>
-  <div class="rows" id="rows" role="img" aria-label="Timeline of the minute">
-    <div class="row you"><span>You</span><svg id="r-you" height="40"></svg></div>
-    <div class="row late"><span>The hands</span><svg id="r-hands" height="40"></svg></div>
-    <div class="row late"><span>Instructor</span><svg id="r-ins" height="40"></svg></div>
-    <div class="row late"><span>ProAssist</span><svg id="r-pro" height="40"></svg></div>
-    <i class="head-line" id="gline"></i>
-  </div>
   <p class="key late"><i class="k1"></i>a part is being inserted <i class="k2"></i>any other action <i class="k3"></i>ProAssist, an AI assistant published in 2025. Its lines for this video exist as text only. Shown: the middle of its three released runs, by number of lines.</p>
-  <details class="lines"><summary>Read every line</summary><p class="fine">Instructor times were measured on the sound. The dataset's own label times differ by up to 1.45 s, and by those labels the first two “Nicely done” lines start just before an insert ends.</p><ol id="lines"></ol></details>
+  <details class="lines late"><summary>Read every line</summary><p class="fine">Instructor times were measured on the sound. The dataset's own label times differ by up to 1.45 s, and by those labels the first two “Nicely done” lines start just before an insert ends.</p><ol id="lines"></ol></details>
 </section>
 
 <section class="scene" id="study" aria-label="From one minute to the whole study">
-  <div class="pin">
+  <div class="pin" id="pin">
     <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="thread" id="thread"></div>
+    <figure class="slot" id="slot">
+      <div class="specs" id="specs"><svg viewBox="0 0 520 232" aria-hidden="true"><clipPath id="eyes"><rect x="29" y="20" width="200" height="192" rx="63"/><rect x="291" y="20" width="200" height="192" rx="63"/></clipPath><image class="stillpic" href="/media/hero-drawn-poster.webp" x="16" y="-18" width="488" height="274" clip-path="url(#eyes)"/><path d="M4 62h22M494 62h22M238 104q22-34 44 0" stroke-width="18"/><rect x="22" y="13" width="214" height="206" rx="70" stroke-width="14"/><rect x="284" y="13" width="214" height="206" rx="70" stroke-width="14"/></svg></div>
+      <figcaption>Example: a part going in, from the one minute above</figcaption>
+      <button class="btn sq" id="cpause" type="button" aria-label="Pause the example"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5v14M17 5v14"/><path class="pl" d="M7 4.5v15l12-7.5z"/></svg></button>
+    </figure>
     <ol class="steps">
       <li data-k="minute"><h2><b class="num" aria-hidden="true">3</b>That was one minute</h2><p>Orange is a part going in. The marks above it are the lines the instructor said.</p></li>
       <li data-k="rows"><h2>The study has 114 hours</h2><p>1,568 recordings of people assembling things and setting up devices, while an instructor watches through their camera and talks.</p><p class="fine">Diagram. Only the row with the arrow is real data.</p></li>
@@ -161,7 +170,7 @@
 </main>
 
 <footer class="foot">
-  <svg class="bigmark" viewBox="0 5 32 22" aria-hidden="true"><path class="wire" d="M0 11.5h4M28 11.5h4M13 14.5q3-4.5 6 0"/><rect class="l1" x="2" y="8.5" width="12" height="15" rx="4.6"/><rect class="l2" x="18" y="8.5" width="12" height="15" rx="4.6"/></svg>
+  <svg class="bigmark" viewBox="0 2 44 20" aria-hidden="true"><path class="wire" d="M.5 9.5h5M38.5 9.5h5M18.5 12q3.5-5 7 0"/><rect class="rim" x="4" y="5" width="15" height="14" rx="5"/><rect class="rim" x="25" y="5" width="15" height="14" rx="5"/><rect class="pb" x="9.7" y="7.6" width="3.6" height="8.8" rx="1.1"/><rect class="pb" x="30.7" y="7.6" width="3.6" height="8.8" rx="1.1"/></svg>
   <div>
     <p class="go"><a class="big" href="https://github.com/harshil-sri/ego-vision">Code and reports on GitHub</a><a class="btn" href="https://harshil-sri.in">More by Harshil Srivastav</a></p>
     <p>Video and labels: <a href="https://holoassist.github.io/">HoloAssist</a> (Wang et al., ICCV 2023), licence CDLA-Permissive-2.0. The clip is one minute of the video “setup switch” (59.2 to 119.2 s), cleaned up for sound and redrawn as line art for this page. Assistant lines: released outputs of ProAssist (Zhang et al., 2025). Neither group endorses this work. Typefaces: Zen Maru Gothic and Zen Kaku Gothic New.</p>
