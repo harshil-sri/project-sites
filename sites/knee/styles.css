@@ -90,7 +90,7 @@ html:not(.go.gl) .over,html:not(.go.gl) .tags{display:none}
 
 .tag{position:absolute;left:0;top:0;font:700 clamp(15px,1.25vw,18px)/1.1 var(--show);color:var(--bone);white-space:nowrap;padding:3px 6px;text-shadow:2px 0 1px var(--teal),-2px 0 1px var(--teal),0 2px 1px var(--teal),0 -2px 1px var(--teal),2px 2px 2px var(--teal),-2px 2px 2px var(--teal),2px -2px 2px var(--teal),-2px -2px 2px var(--teal),0 0 5px var(--teal);opacity:0;will-change:transform,opacity}
 #leads path{fill:none;stroke:var(--bone);stroke-width:1.4} #leads circle{fill:var(--coral);stroke:var(--teal);stroke-width:2}
-#blade{fill:none;stroke:var(--coral);stroke-width:3;stroke-linejoin:round}
+#blade{fill:none;stroke:var(--coral);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 
 /* the pile */
 .pile{background:var(--teal);color:var(--bone);position:relative;z-index:3}
@@ -117,6 +117,7 @@ html:not(.go.gl) .over,html:not(.go.gl) .tags{display:none}
 @media (hover:hover){.lines button:hover{background:var(--tint)}} .lines button[aria-pressed=true]{background:var(--teal);color:var(--bone)}
 .why{min-height:4.6em;max-width:32em}
 #host2{height:max(100svh,780px);min-width:0;touch-action:pan-y;user-select:none;-webkit-user-select:none} .gl #host2{cursor:grab} .gl #host2:active{cursor:grabbing} #host2 .still{width:100%;height:100%;object-fit:cover}
+@media (min-width:961px){.gl #host2{margin-inline:-28px}} /* the drawing may use the gaps beside the text */
 html:not(.gl) #host2 .still{object-position:50% 50%}
 .inks{padding-block:64px;position:relative;z-index:2}
 .inks ol{list-style:none;padding:0;margin:14px 0 16px}
@@ -181,7 +182,7 @@ html:not(.gl) #host2 .still{object-position:50% 50%}
   .cut{grid-template-columns:1fr;gap:20px}
   .go.gl .cut .txt,.go.gl .cut[data-cut=front] .txt{max-width:none;margin:0;align-content:end;padding-bottom:0;gap:0} .go.gl .cut .txt>*{background:var(--teal);margin:0 calc(var(--edge)*-1);padding:4px var(--edge)} .go.gl .cut .txt>:first-child{padding-top:16px} .go.gl .cut .txt>.n{padding-bottom:max(24px,4vh)} .go.gl .cut .plate{bottom:max(24px,4vh);left:auto;right:0;margin:0;padding:4px 0} .go.gl .cut h2{font-size:30px} .go.gl .cut h3{font-size:27px}
   .pile .pin{padding-top:52px;gap:16px} .pile .words{grid-template-columns:1fr;gap:10px} .pile h2{grid-row:auto}
-  .read{grid-template-columns:minmax(0,1fr);padding-bottom:32px} .desk{padding-top:56px;gap:12px} #host2{height:min(104vw,560px)} .inks{padding-block:8px 24px}
+  .read{grid-template-columns:minmax(0,1fr);padding-bottom:32px} .desk{padding-top:56px;gap:12px} #host2{height:min(120vw,656px)} .inks{padding-block:8px 24px}
   .lines{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);scrollbar-width:none} .lines button{flex:none;white-space:nowrap} .why{min-height:5.8em}
   .inks ol{display:grid;grid-template-columns:1fr 1fr;gap:0 18px} .ink{grid-template-columns:26px 1fr auto;gap:8px;font-size:15px;line-height:1.15;min-height:46px} .ink svg{width:26px;height:20px} .ink .v{font-size:15px} .ink:nth-last-child(2){border-bottom:1.5px solid color-mix(in srgb,var(--teal) 26%,transparent)}
   .gl .result{background:var(--bone);padding-bottom:10px} .top{padding-block:8px} .lockup{font-size:18px;gap:8px} .mark{width:28px;height:28px} .top nav a{font-size:16px}

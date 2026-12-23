@@ -18,7 +18,7 @@ in vec2 aQ; void main(){ gl_Position=vec4(aQ,0.,1.); }`;
 const QF = COMMON + `
 precision highp sampler3D;
 uniform sampler2D tA, dA, tB, dB; uniform sampler3D tV;
-uniform vec3 uLo, uSpan, cBg, cKey, cCor, cBoth; uniform float uAmt[24]; uniform float uPx, uMix, uBase; uniform vec2 uReg, uFade; uniform float uLeg, uInv; uniform vec3 iBg, iKey, iCor, iBoth;
+uniform vec3 uLo, uSpan, cBg, cKey, cCor, cBoth; uniform float uAmt[24]; uniform float uPx, uMix, uBase; uniform vec2 uReg, uFade; uniform float uLeg, uInv, uKeep; uniform vec3 iBg, iKey, iCor, iBoth;
 out vec4 o;
 vec3 P(vec2 f,float d){ vec2 v=(f-uCen)/uSc; return vec3(v.x,-v.y,-(d*2.-1.)*24.); }
 vec4 vol(vec3 p){ vec3 q=(p-uLo)/uSpan; if(any(lessThan(q,vec3(0.)))||any(greaterThan(q,vec3(1.)))) return vec4(1.);
@@ -83,9 +83,9 @@ void main(){
   vec2 gb=g+uReg*uPx; float b=idB(gb);
   if(!cap && b>.5){ float a=uAmt[int(b)]; float zb=texelFetch(dB,ivec2(gb),0).r, za=texelFetch(dA,ivec2(gb),0).r; bool hid=za<zb-.0011;
     vec2 nn=texelFetch(tB,ivec2(gb),0).xy*2.-1.; float hi=smoothstep(.80,.97,dot(vec3(nn,sqrt(max(0.,1.-dot(nn,nn)))),normalize(vec3(-.42,.45,.79))));
-    float cv=a*(hid?uBase:1.); cv*=1.-.42*hi; cv*=smoothstep(.02,.5,fade+.02); cor=cv>.93?1.:dots(f,cv,4.7*uPx);
+    float cv=a*(hid?uBase:1.); cv*=1.-.42*hi; float fc=max(fade,uKeep); cv*=smoothstep(.02,.5,fc+.02); cor=cv>.93?1.:dots(f,cv,4.7*uPx);
     float e=0.; for(int i=0;i<8;i++){ float an=float(i)*.7854; if(idB(gb+vec2(cos(an),sin(an))*1.3*uPx)!=b) e+=1.; }
-    if(a>.05 && (!hid||uBase>.05)) cor=max(cor,smoothstep(1.,3.,e)*smoothstep(.1,.4,fade)); }
+    if(a>.05 && (!hid||uBase>.05)) cor=max(cor,smoothstep(1.,3.,e)*smoothstep(.1,.4,fc)); }
   float grain=ns(f/uPx*.9)*.5+ns(f/uPx*.23)*.5; key*=.93+.1*grain; cor*=.90+.13*grain; key=clamp(key,0.,1.); cor=clamp(cor,0.,1.);
   bool iv=f.y>uInv; vec3 kB=iv?iBg:cBg; vec3 c=mix(mix(kB,iv?iCor:cCor,cor),mix(iv?iKey:cKey,iv?iBoth:cBoth,cor),key); float al=max(key,cor); if(cap&&uLeg>.5) al=1.;
   o=vec4(max(c-kB*(1.-al),0.),al); }`;
@@ -125,6 +125,7 @@ function Plate(canvas, D) {
   let R = [1, 0, 0, 0, 1, 0, 0, 0, 1], last = null;
   function rot(yaw, pitch) { const a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(pitch), d = Math.sin(pitch); return [a, d * b, -c * b, 0, c, d, b, -d * a, c * a]; } // column major
   function common(p, s) { gl.useProgram(p.p); gl.uniform2f(p.u.uRes, W, H); gl.uniform2f(p.u.uCen, s.x * s.q, s.y * s.q); gl.uniform1f(p.u.uSc, s.scale * s.q); gl.uniformMatrix3fv(p.u.uR, false, R); gl.uniform3fv(p.u.uFoc, s.focus); gl.uniform4fv(p.u.uCut, [...s.cut.n, s.cut.d]); gl.uniform1f(p.u.uCutOn, s.cut.on ? 1 : 0); }
+  // keep: the coral stays whole where the leg fades out
   // s: w,h (css px), q (pixels per css px), x,y (centre), scale, yaw, pitch, focus, cut, amt, base, reg, fade, ink
   function draw(s) {
     last = s; size(Math.round(s.w * s.q), Math.round(s.h * s.q)); R = rot(s.yaw, s.pitch); common(G, s); gl.bindVertexArray(vao); gl.viewport(0, 0, W, H); gl.disable(3042); gl.enable(2929); gl.depthFunc(513);
@@ -132,7 +133,7 @@ function Plate(canvas, D) {
     list.forEach((l, i) => { gl.bindFramebuffer(36160, tg[i].f); gl.clearColor(.5, .5, 0, 0); gl.clearDepth(1); gl.clear(16640); for (const p of l) { gl.uniform1f(G.u.uId, ids[p.name]); gl.drawElements(4, p.count, 5125, p.start * 4); } });
     gl.bindFramebuffer(36160, null); gl.disable(2929); common(Q, s); gl.bindVertexArray(qao); gl.clearColor(0, 0, 0, 0); gl.clear(16384); const u = Q.u;
     gl.uniform1i(u.tA, 0); gl.uniform1i(u.dA, 1); gl.uniform1i(u.tB, 2); gl.uniform1i(u.dB, 3); gl.uniform1i(u.tV, 4); gl.uniform3fv(u.uLo, V.lo); gl.uniform3fv(u.uSpan, V.size.map(n => (n - 1) * V.step));
-    gl.uniform3fv(u.cBg, s.ink.bg); gl.uniform3fv(u.cKey, s.ink.key); gl.uniform3fv(u.cCor, s.ink.cor); gl.uniform3fv(u.cBoth, s.ink.both); gl.uniform1f(u.uPx, s.q * (s.weight || 1)); gl.uniform1f(u.uBase, s.base == null ? .24 : s.base); gl.uniform2fv(u.uReg, s.reg || [1.2, -.8]); gl.uniform2fv(u.uFade, s.fade || [-13, 13]); gl.uniform1f(u.uLeg, s.leg ? 1 : 0); const v = s.ink2 || s.ink; gl.uniform1f(u.uInv, s.inv == null ? 1e6 : s.inv * s.q); gl.uniform3fv(u.iBg, v.bg); gl.uniform3fv(u.iKey, v.key); gl.uniform3fv(u.iCor, v.cor); gl.uniform3fv(u.iBoth, v.both);
+    gl.uniform3fv(u.cBg, s.ink.bg); gl.uniform3fv(u.cKey, s.ink.key); gl.uniform3fv(u.cCor, s.ink.cor); gl.uniform3fv(u.cBoth, s.ink.both); gl.uniform1f(u.uPx, s.q * (s.weight || 1)); gl.uniform1f(u.uBase, s.base == null ? .24 : s.base); gl.uniform2fv(u.uReg, s.reg || [1.2, -.8]); gl.uniform2fv(u.uFade, s.fade || [-13, 13]); gl.uniform1f(u.uLeg, s.leg ? 1 : 0); gl.uniform1f(u.uKeep, s.keep ? 1 : 0); const v = s.ink2 || s.ink; gl.uniform1f(u.uInv, s.inv == null ? 1e6 : s.inv * s.q); gl.uniform3fv(u.iBg, v.bg); gl.uniform3fv(u.iKey, v.key); gl.uniform3fv(u.iCor, v.cor); gl.uniform3fv(u.iBoth, v.both);
     const am = new Float32Array(24); for (const k in s.amt) if (ids[k]) am[ids[k]] = s.amt[k]; gl.uniform1fv(u.uAmt, am); gl.drawArrays(4, 0, 3);
   }
   function project(p, s = last) { const r = rot(s.yaw, s.pitch), a = p[0] - s.focus[0], b = p[1] - s.focus[1], c = p[2] - s.focus[2]; return [s.x + s.scale * (r[0] * a + r[3] * b + r[6] * c), s.y - s.scale * (r[1] * a + r[4] * b + r[7] * c), r[2] * a + r[5] * b + r[8] * c]; }

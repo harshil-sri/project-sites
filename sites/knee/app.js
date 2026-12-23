@@ -29,7 +29,7 @@ const host1 = $('#host1'), host2 = $('#host2'), over = $('#over'), blade = $('#b
 const canvas = document.createElement('canvas'); let plate = null, where = null, dirty = true, quality = 2;
 const HERO = { acl: 1, pcl: 1, mcl: 1, lcl: 1, mmen: 1, lmen: 1, ptendon: 1, qtendon: 1, moa: .34, loa: .34, pfoa: .34 };
 const cam = { yaw: -.36, pitch: .1, x: .5, y: .5, s: 1, fy: .6, ax: 0, d: 14, blade: 0, lab: 0, leg: 0, ink: go ? 0 : 1, off: go ? 1 : 0 };
-let user = 0, user2 = 0; const read = { yaw: -.42, pitch: .06, x: .5, y: .5 }, amt2 = {};
+let user = 0, user2 = 0; const read = { yaw: -.42, pitch: .06, y: .5, room: 0 }, amt2 = {};
 const AX = [[1, 0, 0], [0, 0, 1], [0, 1, 0]];
 const LABEL = [ // name, the point it marks, where the name sits, and where it sits on a phone: out at the edge, clear of the leg
   [['Kneecap', [.25, 4.2, 4.0], [-3.4, 1.6], [-20, 1.9]], ['Cartilage', [.25, 3.0, 3.2], [-4.6, -2.8], [-20, -2.8]], ['ACL', [.25, .1, -.2], [3.6, -4.2], [20, -4.4]], ['PCL', [.25, -.2, -2.3], [3.6, -1.6], [20, -1.3]]],
@@ -70,21 +70,39 @@ function drawKnee() {
     plate.draw({ w, h: H, q, x: cam.x * w, y: cy, scale: sc, yaw: cam.yaw + user * (1 - top), pitch: cam.pitch, focus: [0, cam.fy, 0], cut: { on: cam.d < 13.5, n: AX[cam.ax], d: cam.d }, leg: cam.leg > .5, amt: a, base: 0, reg: [1.2 + 26 * cam.off, -.8 - 12 * cam.off], fade, ink: PAPER, ink2: FLOOD, inv: cuts });
     marks(w, H);
   } else {
-    const k = Math.min(H / (sl ? 14.5 : 15.5), w / 9.6);
-    plate.draw({ w, h: H, q, x: w * read.x, y: H * read.y, scale: k, yaw: read.yaw + user2, pitch: read.pitch, focus: [0, .7, 0], cut: { on: false, n: AX[0], d: 0 }, amt: amt2, base: .54, fade: sl ? [-7.2, 8.2] : [-13.2, 13.2], ink: PAPER, ink2: FLOOD, inv: 1e6 });
+    // How far the drawing reaches left and right of its middle, in model units, at this turn. The bones never pass 4.85.
+    // The cyst hangs well behind the joint, so when it is printed the knee steps aside and back to keep all of it on the sheet.
+    const yaw = read.yaw + user2, a = Math.cos(yaw), b = Math.sin(yaw), mid = 1.75 * a - 4.72 * b, half = Math.hypot(1.15 * a, 1.33 * b), more = v => 4.85 + Math.max(0, v - 4.85) * read.room;
+    const left = more(half - mid), right = more(half + mid), k = Math.min(H / (sl ? 17 : 16), (w - 36) / (left + right));
+    plate.draw({ w, h: H, q, x: w / 2 + k * (left - right) / 2, y: H * read.y, scale: k, yaw, pitch: read.pitch, focus: [0, .7, 0], cut: { on: false, n: AX[0], d: 0 }, amt: amt2, base: .54, keep: true, fade: sl ? [-7.9, 9.3] : [-13.2, 13.2], ink: PAPER, ink2: FLOOD, inv: 1e6 });
   }
 }
 function marks(w, H) {
   const o = cam.blade, d = cam.d, sl = slim(); over.setAttribute('viewBox', `0 0 ${w} ${H}`);
   const R = cam.ax === 0 ? [[d, 9.4, -7], [d, 9.4, 7], [d, -8.2, 7], [d, -8.2, -7]] : cam.ax === 1 ? [[-7, 9.4, d], [7, 9.4, d], [7, -8.2, d], [-7, -8.2, d]] : [[-7, d, -7], [7, d, -7], [7, d, 7], [-7, d, 7]];
-  blade.style.opacity = o; if (o > .01) blade.setAttribute('d', 'M' + R.map(p => plate.project(p).slice(0, 2).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z');
+  const boxes = [];
   tagEls.forEach((set, i) => set.forEach(([e, g], j) => {
     const a = i === cam.ax ? clamp(cam.lab * (set.length + 1) - j, 0, 1) : 0; e.style.opacity = a; g.style.opacity = a; if (a < .01) return;
     const [, p, wideOff, slimOff] = LABEL[i][j], off = sl && slimOff || wideOff, s = plate.last.scale, [x, y] = plate.project(p); let tx = x + off[0] * s, ty = y - off[1] * s; const tw = e.offsetWidth; const left = off[0] < 0;
     let ex = left ? tx - tw - 8 : tx + 8; ex = sl ? clamp(ex, Math.max(4, cam.x * w - 7.6 * s - tw), Math.min(w - tw - 4, cam.x * w + 7.6 * s)) : clamp(ex, 14, w - tw - 14); tx = left ? ex + tw + 2 : ex - 2;
-    e.style.transform = `translate(${ex.toFixed(1)}px,${(ty - e.offsetHeight / 2).toFixed(1)}px)`; const px = mix(tx, x, a), py = mix(ty, y, a);
+    const th = e.offsetHeight; boxes.push([ex, ty - th / 2, ex + tw, ty + th / 2, Math.min(1, a * 3)]);
+    e.style.transform = `translate(${ex.toFixed(1)}px,${(ty - th / 2).toFixed(1)}px)`; const px = mix(tx, x, a), py = mix(ty, y, a);
     g.firstChild.setAttribute('d', `M${tx} ${ty}L${px} ${py}`); g.lastChild.setAttribute('cx', px); g.lastChild.setAttribute('cy', py);
   }));
+  blade.style.opacity = o; if (o > .01) blade.setAttribute('d', frame(R.map(p => plate.project(p)), boxes));
+}
+// The frame of the cut, open wherever a name sits on it. Each gap grows from its middle as the name appears.
+function frame(c, boxes) {
+  const at = v => v.toFixed(1); let d = '', pen = false;
+  c.forEach(([x0, y0], i) => {
+    const [x1, y1] = c[(i + 1) % 4], dx = x1 - x0, dy = y1 - y0, gaps = [];
+    for (const [l, t, r, b, a] of boxes) { const span = g => { let s = 0, e = 1; for (const [p, q, lo, hi] of [[x0, dx, l - g, r + g], [y0, dy, t - g, b + g]]) { if (Math.abs(q) < 1e-6) { if (p < lo || p > hi) e = -1; continue; } const m = (lo - p) / q, n = (hi - p) / q; s = Math.max(s, Math.min(m, n)); e = Math.min(e, Math.max(m, n)); } return e > s && [s, e]; };
+      if (span(0)) { const [s, e] = span(3), m = (s + e) / 2; gaps.push([mix(m, s, a), mix(m, e, a)]); } }
+    let u = 0; const line = (t, draw) => { d += (draw ? 'L' : 'M') + at(x0 + dx * t) + ' ' + at(y0 + dy * t); };
+    if (!pen) { line(0, false); pen = true; }
+    gaps.sort((p, q) => p[0] - q[0]).forEach(([s, e]) => { if (e <= u) return; if (s > u) line(s, true); line(e, false); u = e; }); if (u < 1) line(1, true);
+  });
+  return d;
 }
 let slow = 0, lastT = 0;
 gsap.ticker.add(t => { const was = dirty; drawKnee(); if (was && plate) { const dt = t - lastT; if (dt < .4) slow = slow * .9 + (dt > .034 ? 1 : 0) * .1; if (slow > .75 && quality > 1) { quality = Math.max(1, quality - .5); slow = 0; } } lastT = t; });
@@ -187,6 +205,7 @@ fetch('/data/rules.json').then(r => { if (!r.ok) throw new Error('rules ' + r.st
     const off = {}, tgt = {}; data.labels.forEach(l => { const v = res.labels[l]; (v < amt2[PART[l]] ? off : tgt)[PART[l]] = v; });
     tl.to(amt2, { ...off, duration: .25 * dur }, 0); const wind = () => { user2 = Math.atan2(Math.sin(user2), Math.cos(user2)); }; wind(); const u = { v: user2 };
     { const [yaw, pitch] = POSE[on[0] || 'ACL']; tl.to(read, { yaw, pitch, duration: .95 * dur, ease: 'power3.inOut' }, 0); } tl.to(u, { v: 0, duration: .8 * dur, ease: 'power3.inOut', onUpdate() { user2 = u.v; } }, 0);
+    { const cyst = res.labels["Baker's"] > 0; tl.to(read, { room: cyst ? 1 : 0, duration: .5 * dur, ease: 'power2.inOut' }, cyst ? 0 : .25 * dur); } // room first, then ink
     tl.to(amt2, { ...tgt, duration: .55 * dur, ease: 'power2.out' }, .5 * dur);
     data.labels.forEach(l => { const w = rows[l], v = res.labels[l]; w.li.classList.toggle('on', v > 0); w.v.textContent = v === 1 ? '1.0' : v; tl.to(w.o, { a: v, duration: .5 * dur, ease: 'power2.out', onUpdate() { swatch(w.g, w.o.a); }, onComplete() { swatch(w.g, v); } }, (v > 0 ? .55 : 0) * dur); });
     if (!dur) { tl.progress(1); poke(); }
