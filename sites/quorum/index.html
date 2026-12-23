@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quorum: the question never leaves the building</title>
+<meta name="description" content="Quorum answers on a phone first and wakes a laptop in the same office only when the phone's replies do not match. Harshil Srivastav built the backend and the dashboard, in a team of five. Top 5 of 65 teams, Qualcomm national hackathon, July 2026.">
+<link rel="canonical" href="https://quorum.harshil-sri.in/">
+<meta name="theme-color" content="#2c2047">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quorum.harshil-sri.in/">
+<meta property="og:title" content="Quorum: the question never leaves the building">
+<meta property="og:description" content="A phone answers first. A laptop upstairs wakes only when the phone's replies do not match. Ask it a recorded question and flip the switch.">
+<meta property="og:image" content="https://quorum.harshil-sri.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small office building cut open at dusk with the word Quorum on its roof. A phone glows downstairs and a laptop upstairs. Harshil Srivastav, in a team of five. Top 5 of 65 teams, Qualcomm national hackathon.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="boot.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#hill">Skip to the result</a>
+<header class="top">
+  <a class="brand" href="#top" aria-label="Quorum, back to the top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect class="up" x="2" y="2" width="28" height="12.500" rx="1.500"/><path class="down" d="M3.500 17.500H18.500V9.500a2.750 2.750 0 0 1 5.500 0v8h4.500A1.500 1.500 0 0 1 30 19v9.500a1.500 1.500 0 0 1-1.500 1.500h-25A1.500 1.500 0 0 1 2 28.500V19a1.500 1.500 0 0 1 1.500-1.500z"/></svg>
+    <span>Quorum</span>
+  </a>
+  <nav aria-label="Links"><a href="https://github.com/harshil-sri/Quorum-qualcomm-hack">Code</a><a href="https://harshil-sri.in">Harshil Srivastav</a></nav>
+</header>
+
+<main>
+<section class="scene" id="top">
+<div class="stage">
+
+  <div class="front">
+    <div class="sky" aria-hidden="true"><img class="clouds" src="img/clouds.webp" alt=""></div>
+    <div class="world" role="img" aria-label="A small two-floor office cut open at dusk. Downstairs a phone stands at the front desk with a visitor. Upstairs a laptop sits on a desk near a sleeping cat. A glass tube joins the two desks.">
+      <picture><source media="(max-width: 700px)" srcset="img/street-s.webp"><img class="wide" src="img/street.webp" alt="" width="2420" height="1408"></picture>
+      <img class="wide lit phone-light" src="img/street-phone.webp" alt=""><img class="wide lit laptop-light" src="img/street-laptop.webp" alt="">
+      <picture><source media="(max-width: 700px)" srcset="img/office-s.webp"><img class="bld" src="img/office.webp" alt="" width="2068" height="2090"></picture>
+      <picture><source media="(max-width: 700px)" srcset="img/office-phone-s.webp"><img class="bld lit phone-light" src="img/office-phone.webp" alt=""></picture>
+      <picture><source media="(max-width: 700px)" srcset="img/office-laptop-s.webp"><img class="bld lit laptop-light" src="img/office-laptop.webp" alt=""></picture>
+      <div class="tube tube-a" aria-hidden="true"><i class="capsule"></i><i class="capsule ride"></i></div>
+      <div class="tube tube-b" aria-hidden="true"><i class="capsule"></i><i class="capsule ride"></i></div>
+      <ol class="slips laptop-slips" aria-hidden="true"></ol>
+      <ol class="slips phone-slips" aria-hidden="true"></ol>
+      <p class="bubble" aria-hidden="true"></p>
+    </div>
+    <div class="veil" aria-hidden="true"></div>
+    <canvas class="rain" aria-hidden="true"></canvas>
+
+    <div class="hero-copy">
+      <h1>The question never leaves the building</h1>
+      <p class="lead">Quorum answers on a phone first. It wakes a laptop in the same office only when the phone's replies do not match.</p>
+      <p class="who"><b>Harshil Srivastav</b> built the backend and the dashboard, in a team of five. <b>Top 5 of 65 teams</b>, Qualcomm national hackathon<span class="more">, July 2026</span>.</p>
+    </div>
+    <form class="desk" aria-label="Ask a recorded question">
+      <div class="askrow">
+        <label for="q">Ask a recorded question</label>
+        <select id="q"><option value="0">What is the capital of France?</option></select>
+        <button class="ask" type="submit">Ask</button>
+      </div>
+      <div class="rule">
+        <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Compare the answers instead of the exact words" aria-describedby="rn"><i></i></button>
+        <div class="ways">
+          <p class="way w0"><b>Compare exact words</b> <span>the public code</span></p>
+          <p class="way w1"><b>Compare the answer</b> <span>what-if, not in the code</span></p>
+        </div>
+      </div>
+      <p class="verdict" role="status" aria-live="polite"><b>2 of 4 phone replies match word for word.</b> 0.50 is under the 0.85 bar, so the laptop woke and its reply won. Marked right.</p>
+      <p class="runnote" id="rn"><span class="long">Re-run on one RTX 4060 with Qwen3 models in December 2026, using the public version's rules. The laptop model is a stand-in. These are not the hackathon's Snapdragon results.</span><a class="short" href="#run">Recorded re-run on a desktop with a stand-in laptop model, not the hackathon hardware</a></p>
+    </form>
+    <button class="rainbtn" type="button" aria-pressed="false">Stop the rain</button>
+  </div>
+
+  <div class="reader">
+    <div class="beat b1">
+      <div class="plate"><div class="say s1"><h2>The phone answers four times</h2><p>Every reply says Paris.</p></div><div class="say s2"><h2>Quorum compares whole replies</h2><p>Only two are the same, word for word. 2 of 4 is 0.50 and the bar is 0.85, so the question goes upstairs.</p></div></div>
+      <ol class="cards four">
+        <li class="card ga"><b class="tag">A</b><p>The capital of France is **<mark>Paris</mark>**.</p></li>
+        <li class="card gb"><b class="tag">B</b><p>The capital of France is **<mark>Paris</mark>**. It is the largest city in France and a major cultural, economic, and political center. Paris is known for its iconic landmarks such as the Eiffel Tower, the Louvre Museum, and the Seine River. It is also the seat of the French government, home to the French Parliament, and the seat of the President of the French Republic.</p></li>
+        <li class="card gc"><b class="tag">C</b><p>The capital of France is **<mark>Paris</mark>**. This is a well-established fact, widely accepted in geography, politics, and daily life. There is no need for double-checking this information, as it is a basic and universally recognized fact. If you have any other questions, feel free to ask!</p></li>
+        <li class="card ga"><b class="tag">A</b><p>The capital of France is **<mark>Paris</mark>**.</p></li>
+      </ol>
+    </div>
+    <div class="beat b2">
+      <div class="plate"><div class="say"><h2>The laptop wakes and answers three times</h2><p>The same sentence each time: 3 of 3.</p></div></div>
+      <ol class="cards three">
+        <li class="card gd"><b class="tag">D</b><p>The capital of France is <mark>Paris</mark>.</p></li>
+        <li class="card gd"><b class="tag">D</b><p>The capital of France is <mark>Paris</mark>.</p></li>
+        <li class="card gd"><b class="tag">D</b><p>The capital of France is <mark>Paris</mark>.</p></li>
+      </ol>
+    </div>
+    <div class="beat b3">
+      <p class="strip up"><span>Laptop</span>The capital of France is Paris.</p>
+      <div class="plate"><div class="say"><h2>Still counted as two different replies</h2><p>Four asterisks, the marks for bold text, are the only difference. The vote is one each, and the laptop wins it because it agreed with itself more.</p></div></div>
+      <p class="strip dn"><span>Phone</span>The capital of France is <em>**</em>Paris<em>**</em>.</p>
+    </div>
+  </div>
+
+  <div class="hill" id="hill">
+    <div class="hillsky" aria-hidden="true"></div>
+    <div class="hillhead">
+      <div class="hilltext">
+        <h2><span class="x0">Word for word, all 20 questions woke the laptop</span><span class="x1">Compare the answers, and the laptop sleeps through 15</span></h2>
+        <p class="hillnote"><span class="x0">One recorded re-run. The phone's best agreement was 0.50 and the bar is 0.85.</span><span class="x1">A what-if, not in the code. 20 easy questions, one run, our reading: still 18 right, 1 wrong, 1 not marked.</span></p>
+      </div>
+      <div class="hillctl">
+        <button class="switch big" type="button" role="switch" aria-checked="false" aria-label="Compare the answers instead of the exact words, for all 20 questions"><i></i></button>
+        <div class="ways">
+          <p class="way w0"><b>Compare exact words</b> <span>the public code</span></p>
+          <p class="way w1"><b>Compare the answer</b> <span>what-if, not in the code</span></p>
+          <p class="nudge"><span class="n0">Flip the switch</span><span class="n1">Tap a building to read it</span></p>
+        </div>
+        <p class="count"><b>0</b><span>of 20 stayed on the phone</span></p>
+      </div>
+    </div>
+    <div class="hillmap">
+      <picture><source media="(max-width: 700px), (max-width: 900px) and (orientation: portrait)" srcset="img/hill-t.webp"><img class="hillbase" src="img/hill.webp" alt="Twenty small cut-open buildings on a hillside at dusk, one for each question. A phone is lit on every ground floor." width="3840" height="1512"></picture>
+      <div class="lights" aria-hidden="true"></div>
+      <ol class="houses"></ol>
+    </div>
+    <p class="hillhint out">One building is one question. Pick any to read the replies.</p>
+    <p class="tip" aria-hidden="true"></p>
+  </div>
+</div>
+</section>
+
+<section class="cases" aria-labelledby="ch">
+  <h2 id="ch">Two questions that still woke the laptop</h2>
+  <p class="sub">In our what-if, 15 of the 20 stay on the phone and five still go upstairs. In one of the five, the second opinion backs up a split phone. In another, it goes wrong.</p>
+  <article class="case">
+    <div class="house2"><img src="img/sheep.webp" loading="lazy" width="1196" height="811" alt="The two rooms again, with six sheep downstairs and three upstairs."><ol class="slips2 up" aria-label="Laptop replies"><li class="g0">9</li><li class="g0">9</li><li class="g0">9</li></ol><ol class="slips2 dn" aria-label="Phone replies"><li class="g0">9</li><li class="g1">8</li><li class="g0">9</li><li class="g1">8</li></ol></div>
+    <div class="told"><p class="asked">A farmer has 17 sheep, all but 9 die, how many are left?</p><h3>The phone was in two minds</h3><p>It said 9 twice and 8 twice. The laptop said 9 every time, and 9 is right. The phone's own pick was already 9, so the laptop confirmed it.</p></div>
+  </article>
+  <article class="case flip">
+    <div class="house2"><img src="img/race.webp" loading="lazy" width="1196" height="811" alt="The two rooms again. Downstairs a runner stands on step two of a podium. Upstairs there is a winner's cup."><ol class="slips2 up" aria-label="Laptop replies"><li class="g1">First place</li><li class="g1">First place</li><li class="g1">First place</li></ol><ol class="slips2 dn" aria-label="Phone replies"><li class="g0">Second place</li><li class="g2">Unclear</li><li class="g1">First place</li><li class="g0">Second place</li></ol></div>
+    <div class="told"><p class="asked">If you run a race and pass the person in second place, what place are you in?</p><h3>The laptop was sure, and wrong</h3><p>You take their place, so the answer is second. The phone said so in its first reply. The laptop said first place three times, and its answer won under both rules. A model can agree with itself and still be wrong.</p></div>
+  </article>
+</section>
+
+<section class="room" id="run">
+  <div class="inner">
+    <div class="col">
+      <h2>What runs in the building</h2>
+      <p>Some places, such as clinics and law firms, cannot send client data to a cloud service. Quorum is for that case: every device that sees the question is one the office owns.</p>
+      <dl>
+        <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3.500 2h25A1.500 1.500 0 0 1 30 3.500V13a1.500 1.500 0 0 1-1.500 1.500h-3V9.500a4.250 4.250 0 0 0-8.500 0v5H3.500A1.500 1.500 0 0 1 2 13V3.500A1.500 1.500 0 0 1 3.500 2z"/><path class="hot" d="M3.500 17.500H17V20h8.500v-2.500h3A1.500 1.500 0 0 1 30 19v9.500a1.500 1.500 0 0 1-1.500 1.500h-25A1.500 1.500 0 0 1 2 28.500V19a1.500 1.500 0 0 1 1.500-1.500z"/><path d="M18.500 18.500v-9a2.750 2.750 0 0 1 5.500 0v9z"/></svg>Phone</dt><dd>A small language model answers 4 times. Three of the four copies of the question carry a short extra line, such as "Double check your logic." If at least 85% of the replies match, the answer goes straight out.</dd></div>
+        <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path class="hot" d="M3.500 2h25A1.500 1.500 0 0 1 30 3.500V13a1.500 1.500 0 0 1-1.500 1.500h-3V9.500a4.250 4.250 0 0 0-8.500 0v5H3.500A1.500 1.500 0 0 1 2 13V3.500A1.500 1.500 0 0 1 3.500 2z"/><path d="M3.500 17.500H17V20h8.500v-2.500h3A1.500 1.500 0 0 1 30 19v9.500a1.500 1.500 0 0 1-1.500 1.500h-25A1.500 1.500 0 0 1 2 28.500V19a1.500 1.500 0 0 1 1.500-1.500z"/><path d="M18.500 18.500v-9a2.750 2.750 0 0 1 5.500 0v9z"/></svg>Laptop</dt><dd>Below that, a larger model upstairs is woken and answers 3 times. Then both devices vote. If they differ, the one whose own replies matched more often wins.</dd></div>
+        <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3.500 2h25A1.500 1.500 0 0 1 30 3.500V13a1.500 1.500 0 0 1-1.500 1.500h-3V9.500a4.250 4.250 0 0 0-8.500 0v5H3.500A1.500 1.500 0 0 1 2 13V3.500A1.500 1.500 0 0 1 3.500 2z"/><path d="M3.500 17.500H17V20h8.500v-2.500h3A1.500 1.500 0 0 1 30 19v9.500a1.500 1.500 0 0 1-1.500 1.500h-25A1.500 1.500 0 0 1 2 28.500V19a1.500 1.500 0 0 1 1.500-1.500z"/><path class="hot" d="M18.500 18.500v-9a2.750 2.750 0 0 1 5.500 0v9z"/></svg>Coordinator</dt><dd>The program between them. It counts the matches, decides when to wake the laptop and runs the vote. A dashboard shows each step live.</dd></div>
+      </dl>
+      <h2>Who built it</h2>
+      <p>A team of five, for Qualcomm's national hackathon in July 2026. It placed in the top 5 of 65 teams. Harshil Srivastav built the backend and the dashboard.</p>
+    </div>
+    <div class="col">
+      <h2>What this page does not show</h2>
+      <ul>
+        <li><b>Re-run on one RTX 4060 with Qwen3 models in December 2026, using the public version's rules. The laptop model is a stand-in. These are not the hackathon's Snapdragon results.</b></li>
+        <li>It is one run of 20 easy questions. That is enough to show a behaviour, too few to measure accuracy.</li>
+        <li>In 16 of the 20 questions, the race one included, no two replies matched word for word on either device. The laptop then won because 1 of 3 is more than 1 of 4, whatever the replies said.</li>
+        <li>The right and wrong marks, and the short answer read from each reply, were made for this page by an AI agent and checked by a second one. A few are judgement calls. For example, two phone replies about the Sun hedge before calling it a star, and we counted them as "a star".</li>
+        <li>The rule that compares answers is a what-if worked out from the recorded replies. Quorum does not do it today.</li>
+        <li>The building is a drawing of the idea. Only the phone and the laptop compute anything.</li>
+      </ul>
+      <p class="fine">Follows the public code at commit 192fc0c. Models: Qwen3-1.7B as the phone and Qwen3-4B as the laptop, by the Qwen team. Type: Young Serif and Albert Sans. Motion: GSAP and Lenis. The building was modelled and rendered for this page.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="door">
+  <img src="img/door.webp" loading="lazy" width="1936" height="715" alt="The front door of the building in the evening, with two bell plates beside it.">
+  <h2>Ring either bell</h2>
+  <a class="bell one" href="https://github.com/harshil-sri/Quorum-qualcomm-hack"><b>The code</b><span>on GitHub</span></a>
+  <a class="bell two" href="https://harshil-sri.in"><b>Harshil Srivastav</b><span>harshil-sri.in</span></a>
+</footer>
+
+<dialog class="sheet" aria-labelledby="sh"><div class="sheetin" data-lenis-prevent></div></dialog>
+</body>
+</html>

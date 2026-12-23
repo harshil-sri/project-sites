@@ -8,3 +8,4 @@ shots/
 *.log
 __pycache__/
 .venv/
+sites/quorum/data/run.json
