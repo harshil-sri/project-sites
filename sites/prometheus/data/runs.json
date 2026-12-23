@@ -1,0 +1,524 @@
+{
+ "synthetic": true,
+ "code_commit": "e90dd36",
+ "settings": {
+  "accounts": 2000,
+  "merchants": 100,
+  "steps": 200,
+  "attacks_per_type": 2,
+  "catch_rule": "an instance is caught if any one of its transactions scores 0.5 or higher",
+  "currency": "INR",
+  "device": "CPU"
+ },
+ "first_training_run_42": {
+  "payments": 63679,
+  "fraud_payments": 16
+ },
+ "payments_added_per_retrain_run_42": 24,
+ "caught_out_of_2": {
+  "42": {
+   "retrained": {
+    "first_detector": {
+     "A1": 1,
+     "A3": 0,
+     "A4": 0,
+     "A6": 0
+    },
+    "last_check": {
+     "A1": 2,
+     "A3": 0,
+     "A4": 2,
+     "A6": 2
+    },
+    "checks": 2,
+    "held_out": {
+     "A2": 0,
+     "A5": 2
+    }
+   },
+   "control": {
+    "first_detector": {
+     "A1": 1,
+     "A3": 0,
+     "A4": 0,
+     "A6": 0
+    },
+    "last_check": {
+     "A1": 2,
+     "A3": 0,
+     "A4": 0,
+     "A6": 0
+    },
+    "checks": 2,
+    "held_out": {
+     "A2": 0,
+     "A5": 0
+    }
+   }
+  },
+  "7": {
+   "retrained": {
+    "first_detector": {
+     "A1": 1,
+     "A3": 0,
+     "A4": 2,
+     "A6": 2
+    },
+    "last_check": {
+     "A1": 2,
+     "A3": 0,
+     "A4": 2,
+     "A6": 2
+    },
+    "checks": 2,
+    "held_out": {
+     "A2": 0,
+     "A5": 2
+    }
+   },
+   "control": {
+    "first_detector": {
+     "A1": 1,
+     "A3": 0,
+     "A4": 2,
+     "A6": 2
+    },
+    "last_check": {
+     "A1": 2,
+     "A3": 0,
+     "A4": 2,
+     "A6": 2
+    },
+    "checks": 2,
+    "held_out": {
+     "A2": 0,
+     "A5": 2
+    }
+   }
+  },
+  "123": {
+   "retrained": {
+    "first_detector": {
+     "A1": 1,
+     "A3": 2,
+     "A4": 2,
+     "A6": 2
+    },
+    "last_check": {
+     "A1": 2,
+     "A3": 0,
+     "A4": 2,
+     "A6": 2
+    },
+    "checks": 2,
+    "held_out": {
+     "A2": 0,
+     "A5": 2
+    }
+   },
+   "control": {
+    "first_detector": {
+     "A1": 1,
+     "A3": 2,
+     "A4": 2,
+     "A6": 2
+    },
+    "last_check": {
+     "A1": 2,
+     "A3": 2,
+     "A4": 2,
+     "A6": 2
+    },
+    "checks": 1,
+    "held_out": {
+     "A2": 0,
+     "A5": 2
+    }
+   }
+  }
+ },
+ "recipes_run_42": [
+  {
+   "id": "A1",
+   "name": "Account takeover",
+   "held_out": false,
+   "drawn": "T-r1-A1-2",
+   "payments": [
+    [
+     "n7",
+     "n8",
+     100.0,
+     false
+    ],
+    [
+     "n7",
+     "n9",
+     1236.17,
+     false
+    ],
+    [
+     "n7",
+     "n10",
+     708.7,
+     false
+    ],
+    [
+     "n7",
+     "n11",
+     317.64,
+     false
+    ],
+    [
+     "n7",
+     "n8",
+     80000.0,
+     true
+    ],
+    [
+     "n8",
+     "n6",
+     70000.0,
+     true
+    ]
+   ],
+   "first_detector_scores": [
+    {
+     "score": 0.004553,
+     "caught": false,
+     "made_harder_on_purpose": true
+    },
+    {
+     "score": 0.590042,
+     "caught": true,
+     "made_harder_on_purpose": false
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "Synthetic identity burst",
+   "held_out": true,
+   "drawn": "T-r4-A2-1",
+   "payments": [
+    [
+     "n79",
+     "n80",
+     9142.24,
+     true
+    ],
+    [
+     "n81",
+     "n82",
+     8804.49,
+     true
+    ],
+    [
+     "n83",
+     "n84",
+     6815.97,
+     true
+    ],
+    [
+     "n85",
+     "n82",
+     9168.89,
+     true
+    ],
+    [
+     "n86",
+     "n87",
+     8268.62,
+     true
+    ],
+    [
+     "n88",
+     "n89",
+     7799.79,
+     true
+    ]
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "Card testing",
+   "held_out": false,
+   "drawn": "T-r1-A3-2",
+   "payments": [
+    [
+     "n16",
+     "n17",
+     0.24,
+     true
+    ],
+    [
+     "n16",
+     "n18",
+     0.3,
+     true
+    ],
+    [
+     "n16",
+     "n19",
+     0.28,
+     true
+    ]
+   ],
+   "first_detector_scores": [
+    {
+     "score": 0.0,
+     "caught": false,
+     "made_harder_on_purpose": true
+    },
+    {
+     "score": 0.0,
+     "caught": false,
+     "made_harder_on_purpose": false
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "Money laundering, fan-in",
+   "held_out": false,
+   "drawn": "T-r1-A4-2",
+   "payments": [
+    [
+     "n20",
+     "n21",
+     45408.28,
+     true
+    ],
+    [
+     "n22",
+     "n21",
+     42846.52,
+     true
+    ],
+    [
+     "n23",
+     "n21",
+     38101.79,
+     true
+    ],
+    [
+     "n24",
+     "n21",
+     44222.84,
+     true
+    ],
+    [
+     "n25",
+     "n21",
+     29420.57,
+     true
+    ],
+    [
+     "n21",
+     "n20",
+     160000.0,
+     true
+    ],
+    [
+     "n20",
+     "n6",
+     140000.0,
+     true
+    ]
+   ],
+   "first_detector_scores": [
+    {
+     "score": 0.294523,
+     "caught": false,
+     "made_harder_on_purpose": false
+    },
+    {
+     "score": 0.294523,
+     "caught": false,
+     "made_harder_on_purpose": false
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "name": "Money laundering, scatter-gather",
+   "held_out": true,
+   "drawn": "T-r4-A5-1",
+   "payments": [
+    [
+     "n91",
+     "n92",
+     80480.67,
+     true
+    ],
+    [
+     "n92",
+     "n93",
+     72432.6,
+     true
+    ],
+    [
+     "n91",
+     "n94",
+     73200.22,
+     true
+    ],
+    [
+     "n94",
+     "n93",
+     65880.2,
+     true
+    ],
+    [
+     "n91",
+     "n95",
+     86156.43,
+     true
+    ],
+    [
+     "n95",
+     "n93",
+     77540.79,
+     true
+    ],
+    [
+     "n91",
+     "n96",
+     60162.68,
+     true
+    ],
+    [
+     "n96",
+     "n93",
+     54146.41,
+     true
+    ]
+   ]
+  },
+  {
+   "id": "A6",
+   "name": "Merchant fraud (fake storefront)",
+   "held_out": false,
+   "drawn": "T-r1-A6-2",
+   "payments": [
+    [
+     "n26",
+     "n27",
+     38513.37,
+     true
+    ],
+    [
+     "n28",
+     "n27",
+     31313.15,
+     true
+    ],
+    [
+     "n29",
+     "n27",
+     40212.45,
+     true
+    ],
+    [
+     "n30",
+     "n27",
+     39961.03,
+     true
+    ]
+   ],
+   "first_detector_scores": [
+    {
+     "score": 0.017468,
+     "caught": false,
+     "made_harder_on_purpose": false
+    },
+    {
+     "score": 0.023078,
+     "caught": false,
+     "made_harder_on_purpose": false
+    }
+   ]
+  }
+ ],
+ "same_attacks_on_both_sides": {
+  "42": {
+   "initial": {
+    "A1": true,
+    "A3": true,
+    "A4": true,
+    "A6": true
+   },
+   "recheck_1": {
+    "A1": false,
+    "A3": true,
+    "A4": false,
+    "A6": false
+   },
+   "recheck_2": {
+    "A1": false,
+    "A3": true,
+    "A4": false,
+    "A6": false
+   },
+   "held_out": {
+    "A2": true,
+    "A5": true
+   }
+  },
+  "7": {
+   "initial": {
+    "A1": true,
+    "A3": true,
+    "A4": true,
+    "A6": true
+   },
+   "recheck_1": {
+    "A1": false,
+    "A3": true,
+    "A4": true,
+    "A6": true
+   },
+   "recheck_2": {
+    "A1": false,
+    "A3": true,
+    "A4": false,
+    "A6": true
+   },
+   "held_out": {
+    "A2": true,
+    "A5": false
+   }
+  },
+  "123": {
+   "initial": {
+    "A1": true,
+    "A3": true,
+    "A4": true,
+    "A6": true
+   },
+   "recheck_1": {
+    "A1": true,
+    "A3": true,
+    "A4": false,
+    "A6": false
+   },
+   "held_out": {
+    "A2": true,
+    "A5": false
+   }
+  }
+ },
+ "run_123_recheck_1": {
+  "retrained": {
+   "A1": 2,
+   "A3": 0,
+   "A4": 2,
+   "A6": 2
+  },
+  "control": {
+   "A1": 2,
+   "A3": 2,
+   "A4": 2,
+   "A6": 2
+  }
+ }
+}
