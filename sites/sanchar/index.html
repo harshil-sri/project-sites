@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanchar Sanganaka: a threat detector behind a one-way link</title>
+<meta name="description" content="Sanchar Sanganaka watches a network for attacks from the far side of a one-way link. It is built only to listen. Led by Harshil Srivastav for Smart India Hackathon 2026.">
+<link rel="canonical" href="https://sanchar.harshil-sri.in/">
+<meta name="theme-color" content="#0a4aa3">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sanchar.harshil-sri.in/">
+<meta property="og:title" content="Sanchar Sanganaka: data goes in, nothing comes back">
+<meta property="og:description" content="A network threat detector that sits behind a one-way link. In recorded tests, all 24 traffic samples got through, each at least 98.7% complete. In a separate check of the link, 0 bytes came back. Led by Harshil Srivastav.">
+<meta property="og:image" content="https://sanchar.harshil-sri.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A large no-entry sign beside a one-way road with white arrows driving towards you. Sanchar Sanganaka, led by Harshil Srivastav.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hind-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/boot.js"></script>
+<script src="/vendor/gsap.min.js" defer></script>
+<script src="/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/vendor/lenis.min.js" defer></script>
+<script src="/vendor/three.road.min.js" defer></script>
+<script src="/scene.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#samples">Skip to the 24 samples</a>
+
+<header class="top" id="top">
+  <a class="lockup" href="#top" aria-label="Sanchar Sanganaka, back to top">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="rim" cx="16" cy="16" r="16"/><circle class="disc" cx="16" cy="16" r="14.4"/><g class="slot"><path class="bar" d="M5 11.4h17.6L27.4 16l-4.8 4.6H5L8.2 16z"/></g></svg>
+    <span class="word">Sanchar Sanganaka<span class="deva" lang="hi">संचार संगणक</span></span>
+  </a>
+  <nav aria-label="Links"><a href="https://github.com/harshil-sri/SIH-2026">Code</a><a href="https://harshil-sri.in" aria-label="Harshil Srivastav">Harshil<span class="last">&nbsp;Srivastav</span></a></nav>
+</header>
+
+<main>
+<section class="road" id="road" aria-labelledby="h1">
+  <div class="stage" id="stage">
+    <picture class="still hero-still"><source media="(max-aspect-ratio: 82/100)" srcset="/img/hero-s.webp"><img src="/img/hero.webp" alt="A one-way road seen from the wrong end. White arrows drive towards you, and a large no-entry sign faces you." width="1440" height="900"></picture>
+    <canvas id="view" aria-hidden="true"></canvas>
+
+    <div class="hero" id="hero">
+      <div class="say">
+        <div class="intro" id="intro">
+          <h1 id="h1">Data goes in. <br>Nothing comes&nbsp;back.</h1>
+          <p class="lead">Sanchar Sanganaka watches a network for attacks from the far side of a one-way link.<span class="more"> It is built only to listen.</span></p>
+          <p class="hit">In recorded tests, all 24 traffic samples got through, each at least 98.7% complete. In a separate check of the link, 0 bytes came back.</p>
+          <p class="who"><b>Led by Harshil Srivastav</b>, in a team of six.<span class="more"> Smart India Hackathon 2026, problem SIH26145, result pending.</span></p>
+        </div>
+        <div class="readout" id="readout" hidden>
+          <p class="r-name" id="rName"></p>
+          <p class="r-num" id="rNum"></p>
+          <p class="r-of" id="rOf"></p>
+          <p class="r-note" id="rNote"></p>
+          <p class="r-who">A threat detector behind a one-way link. <br><b>Led by Harshil Srivastav</b>, in a team of six.</p>
+        </div>
+      </div>
+      <div class="desk" id="desk">
+        <div class="pick">
+          <label for="sample">Pick a recorded traffic sample</label>
+          <span class="sel"><select id="sample"></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5 8 11l5-5.5"/></svg></span>
+        </div>
+        <button class="btn go-btn" id="send" type="button"><span>Send <span class="w">it </span>in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v10h5l-8 10L4 12h5z"/></svg></button>
+        <button class="throw" id="throw" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22h6V12h5L12 2 4 12h5z"/></svg><span>Send <span class="w">something </span>back</span></button>
+        <button class="pause" id="pause" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M8 5v14M16 5v14"/><path class="pl" d="M8 4.5v15l12-7.5z"/></svg><span class="sr">Pause the traffic</span></button>
+      </div>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <ol class="drive" id="drive">
+    <li class="cap" data-at="map">
+      <picture class="still"><source media="(max-width: 700px) and (orientation: portrait)" srcset="/img/map-s.webp"><img src="/img/map.webp" loading="lazy" alt="The road from above, with the words network, one way and detector painted on it." width="1440" height="900"></picture>
+      <div><h2>One road, one direction</h2><p>On one end is a network somebody needs to protect. On the other is the detector. The link between them is a data diode, a link built to carry data one way only.</p></div>
+    </li>
+    <li class="cap" data-at="gate">
+      <picture class="still"><source media="(max-width: 700px) and (orientation: portrait)" srcset="/img/gate-s.webp"><img src="/img/gate.webp" loading="lazy" alt="Driving with the traffic towards an overhead sign that says one way." width="1440" height="900"></picture>
+      <div><h2>The diode</h2><p>Real ones are hardware. Ours is emulated in software on Linux. The program on this side only sends, the program on the far side only receives, and a firewall rule drops the IPv4 packets the far side tries to send back over the link.</p></div>
+    </li>
+    <li class="cap" data-at="known">
+      <picture class="still"><source media="(max-width: 700px) and (orientation: portrait)" srcset="/img/known-s.webp"><img src="/img/known.webp" loading="lazy" alt="A second overhead sign on the same road. It says known attacks." width="1440" height="900"></picture>
+      <div><h2>Known attacks</h2><p>A classifier (XGBoost) compares the traffic with the kinds of attack it was trained on.</p></div>
+    </li>
+    <li class="cap" data-at="odd">
+      <picture class="still"><source media="(max-width: 700px) and (orientation: portrait)" srcset="/img/odd-s.webp"><img src="/img/odd.webp" loading="lazy" alt="The last overhead sign before the detector building. It says unusual traffic." width="1440" height="900"></picture>
+      <div><h2>Unusual traffic</h2><p>A small neural network (an LSTM autoencoder), trained only on ordinary traffic, looks for what does not fit. Rule-based checks look for specific patterns, such as port scans and floods. An alert needs a rule to fire. The two models add supporting evidence.</p></div>
+    </li>
+    <li class="cap" data-at="turn">
+      <picture class="still"><source media="(max-width: 700px) and (orientation: portrait)" srcset="/img/turn-s.webp"><img src="/img/turn.webp" loading="lazy" alt="Looking back up the road from the detector’s side. The only sign facing you says no entry." width="1440" height="900"></picture>
+      <div><h2>Now turn around</h2><p>From the detector’s side, every sign shows its back except one.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="proof" id="proof" aria-labelledby="h-proof">
+  <h2 id="h-proof"><span class="zero">0</span> bytes came back</h2>
+  <div class="facts">
+    <p><b>5 of 5</b> test frames sent forward arrived.</p>
+    <p><b>2 dropped</b> The test kept trying to send from the detector’s side. The firewall dropped and counted 2 packets, and the listener on the other side received 0 bytes.</p>
+    <p><b>A test of its own</b> It checked only the link. The traffic samples below went through in other runs.</p>
+  </div>
+</section>
+
+<section class="samples" id="samples" aria-labelledby="h-samples">
+  <div class="head">
+    <h2 id="h-samples">24 samples went&nbsp;in. <br>At least 98.7% of each&nbsp;arrived.</h2>
+    <p>The public dataset covers five working days of recorded network traffic. Each sample is a short slice of it, replayed through the link at its original speed. 14 were cut from attack windows, marked <span class="tri-inline"><svg class="tri" viewBox="0 0 20 18" aria-hidden="true"><path d="M10 1.6 18.6 16.4H1.4z"/></svg></span> here. The marks come from the dataset’s own labels, not from our detector.</p>
+    <p class="cue">Pick a row to see how many packets went in and how many arrived.</p>
+  </div>
+  <div class="week">
+  <div class="gantry">
+    <div class="truss" aria-hidden="true"></div>
+    <div class="boards" id="boards">
+      <section class="board" aria-labelledby="d-mon">
+        <h3 id="d-mon">Monday</h3>
+        <table>
+          <thead class="sr"><tr><th scope="col">Sample</th><th scope="col">Packets sent</th><th scope="col">Packets arrived</th><th scope="col">Delivered</th></tr></thead>
+          <tbody>
+            <tr data-n="5"><th scope="row">Ordinary traffic&nbsp;1</th><td class="sr">55,733</td><td class="sr">55,724</td><td>99.98%</td></tr>
+            <tr data-n="6"><th scope="row">Ordinary traffic&nbsp;2</th><td class="sr">95,984</td><td class="sr">95,982</td><td>99.99%</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="board" aria-labelledby="d-tue">
+        <h3 id="d-tue">Tuesday</h3>
+        <table>
+          <thead class="sr"><tr><th scope="col">Sample</th><th scope="col">Packets sent</th><th scope="col">Packets arrived</th><th scope="col">Delivered</th></tr></thead>
+          <tbody>
+            <tr data-n="13"><th scope="row">Ordinary traffic&nbsp;1</th><td class="sr">51,582</td><td class="sr">51,575</td><td>99.99%</td></tr>
+            <tr class="atk" data-n="14"><th scope="row">FTP password guessing</th><td class="sr">96,413</td><td class="sr">96,413</td><td>100%</td></tr>
+            <tr data-n="15"><th scope="row">Ordinary traffic&nbsp;2</th><td class="sr">67,365</td><td class="sr">67,359</td><td>99.99%</td></tr>
+            <tr class="atk" data-n="16"><th scope="row">SSH password guessing</th><td class="sr">84,967</td><td class="sr">84,964</td><td>99.99%</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="board" aria-labelledby="d-wed">
+        <h3 id="d-wed">Wednesday</h3>
+        <table>
+          <thead class="sr"><tr><th scope="col">Sample</th><th scope="col">Packets sent</th><th scope="col">Packets arrived</th><th scope="col">Delivered</th></tr></thead>
+          <tbody>
+            <tr data-n="17"><th scope="row">Ordinary traffic&nbsp;1</th><td class="sr">1,208,569</td><td class="sr">1,208,193</td><td>99.97%</td></tr>
+            <tr class="atk" data-n="18"><th scope="row">DoS Slowloris</th><td class="sr">86,352</td><td class="sr">86,345</td><td>99.99%</td></tr>
+            <tr class="atk" data-n="19"><th scope="row">DoS Slowhttptest</th><td class="sr">68,719</td><td class="sr">68,719</td><td>100%</td></tr>
+            <tr class="atk" data-n="20"><th scope="row">DoS Hulk</th><td class="sr">589,578</td><td class="sr">587,550</td><td>99.66%</td></tr>
+            <tr class="atk" data-n="21"><th scope="row">DoS GoldenEye</th><td class="sr">189,303</td><td class="sr">188,716</td><td>99.69%</td></tr>
+            <tr data-n="22"><th scope="row">Ordinary traffic&nbsp;2</th><td class="sr">59,296</td><td class="sr">59,296</td><td>100%</td></tr>
+            <tr class="atk" data-n="23"><th scope="row">Heartbleed</th><td class="sr">116,576</td><td class="sr">116,427</td><td>99.87%</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="board" aria-labelledby="d-thu">
+        <h3 id="d-thu">Thursday</h3>
+        <table>
+          <thead class="sr"><tr><th scope="col">Sample</th><th scope="col">Packets sent</th><th scope="col">Packets arrived</th><th scope="col">Delivered</th></tr></thead>
+          <tbody>
+            <tr class="atk" data-n="7"><th scope="row">Web attack, brute force</th><td class="sr">63,646</td><td class="sr">63,645</td><td>99.99%</td></tr>
+            <tr class="atk" data-n="8"><th scope="row">Web attack, XSS</th><td class="sr">48,619</td><td class="sr">48,619</td><td>100%</td></tr>
+            <tr class="atk" data-n="9"><th scope="row">Web attack, SQL injection</th><td class="sr">64,093</td><td class="sr">64,091</td><td>99.99%</td></tr>
+            <tr data-n="10"><th scope="row">Ordinary traffic&nbsp;1</th><td class="sr">47,590</td><td class="sr">47,590</td><td>100%</td></tr>
+            <tr data-n="11"><th scope="row">Ordinary traffic&nbsp;2</th><td class="sr">77,289</td><td class="sr">77,281</td><td>99.99%</td></tr>
+            <tr class="atk" data-n="12"><th scope="row">Infiltration</th><td class="sr">172,056</td><td class="sr">172,054</td><td>99.99%</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="board" aria-labelledby="d-fri">
+        <h3 id="d-fri">Friday</h3>
+        <table>
+          <thead class="sr"><tr><th scope="col">Sample</th><th scope="col">Packets sent</th><th scope="col">Packets arrived</th><th scope="col">Delivered</th></tr></thead>
+          <tbody>
+            <tr data-n="0"><th scope="row">Ordinary traffic&nbsp;1</th><td class="sr">144,195</td><td class="sr">144,195</td><td>100%</td></tr>
+            <tr class="atk" data-n="1"><th scope="row">Botnet</th><td class="sr">29,889</td><td class="sr">29,861</td><td>99.91%</td></tr>
+            <tr data-n="2"><th scope="row">Ordinary traffic&nbsp;2</th><td class="sr">25,350</td><td class="sr">25,350</td><td>100%</td></tr>
+            <tr class="atk" data-n="3"><th scope="row">Port scan</th><td class="sr">338,923</td><td class="sr">338,923</td><td>100%</td></tr>
+            <tr class="atk" data-n="4"><th scope="row">DDoS</th><td class="sr">390,516</td><td class="sr">385,463</td><td>98.71%</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+  <div class="strip" id="strip" hidden>
+    <div class="s-text" aria-live="polite"><p class="s-name" id="sName"></p><p id="sText"></p></div>
+    <div class="s-road" aria-hidden="true"><div class="s-lane" id="sLane"></div></div>
+    <p class="s-key">One arrow is 10,000 packets. <span class="s-more">What went missing is too small to draw at this scale, so it is counted in words.</span></p>
+  </div>
+  </div>
+</section>
+
+<section class="behind" id="behind" aria-labelledby="h-behind">
+  <div class="stone-wrap">
+    <img src="/img/stone.webp" alt="A roadside kilometre stone. It reads: detector, 4.5 ms average, 95% within 6.0 ms." width="960" height="1080" loading="lazy">
+  </div>
+  <div class="b-text">
+    <h2 id="h-behind">How quickly the two models answer</h2>
+    <p>In a benchmark of 500 runs on seven made-up test inputs, on an otherwise idle computer with a graphics card, the two models took 4.5&nbsp;ms on average. 95% of runs finished within 6.0&nbsp;ms.</p>
+    <p>That is the detector step alone, not the time from end to end. It leaves out the rule-based checks.</p>
+    <svg class="ruler" id="ruler" viewBox="10 0 460 172" aria-hidden="true">
+      <clipPath id="lane-clip"><rect x="10" y="44" width="460" height="72"/></clipPath>
+      <rect x="10" y="40" width="460" height="80" fill="#072a5e"/><path d="M10 42h460M10 118h460" stroke="#fff" stroke-width="4"/>
+      <path d="M80 46v68M150 46v68M220 46v68M290 46v68M360 46v68M430 46v68" stroke="#5f86bd" stroke-width="2"/>
+      <g clip-path="url(#lane-clip)"><path class="run" d="M10 62h271V50l44 30-44 30V98H10l14-18z" fill="#fff"/></g>
+      <path d="M428 36v92" stroke="#ffb400" stroke-width="6"/>
+      <text x="327" y="26" text-anchor="end">Average 4.5 ms</text><text x="470" y="152" text-anchor="end">95% of runs by 6.0 ms</text><text x="10" y="152">0 ms</text>
+    </svg>
+  </div>
+</section>
+
+<section class="limits" id="limits" aria-labelledby="h-limits">
+  <svg class="works" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="16" fill="#0a4da3"/><rect x="7" y="7" width="186" height="186" rx="11" fill="none" stroke="#fff" stroke-width="5"/><path d="M84 176V72h32v104z" fill="#fff"/><path d="M42 34h116v38H42z" fill="#d5162b"/></svg>
+  <div>
+    <h2 id="h-limits">What this does not show</h2>
+    <ul>
+      <li>The one-way link is emulated in software. Its firewall rule covers IPv4 packets only. It does not cover IPv6 or low-level address replies (ARP), which real diode hardware would also stop.</li>
+      <li>The demo setup also has a separate two-way link from the detector’s side to the host computer, where the models and the operator’s screen run. It was added after the recorded tests.</li>
+      <li>Arriving is not the same as being caught. This page counts delivery. The models miss attacks and raise false alarms. The <a href="https://github.com/harshil-sri/SIH-2026/blob/main/evaluation/REPORT.md">evaluation report</a> gives the measurements.</li>
+      <li>The traffic is a public research dataset from 2017, recorded in a lab network. It is not live traffic from a real site.</li>
+      <li>The road, the sign and the arrows are drawings. The counts beside them come from recorded tests.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <nav class="dest" aria-label="Where to go next">
+    <a href="https://github.com/harshil-sri/SIH-2026"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 46V20H8L24 2l16 18H30v26z"/></svg><span><b>Code on GitHub</b><i>harshil-sri/SIH-2026</i></span></a>
+    <a href="https://harshil-sri.in"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 46V26q0-10 10-10h12V6l18 15-18 15V26H18q-2 0-2 2v18z"/></svg><span><b>Harshil Srivastav</b><i>harshil-sri.in</i></span></a>
+  </nav>
+  <div class="credits">
+    <p>Harshil led the team of six. His commits include the one-way link, the replay through it, the models and the live pipeline.</p>
+    <p>Traffic: CICIDS2017, Canadian Institute for Cybersecurity, University of New Brunswick. Typefaces: Overpass and Hind, both under the SIL Open Font License. Drawn with three.js, GSAP and Lenis.</p>
+  </div>
+</footer>
+</body>
+</html>
