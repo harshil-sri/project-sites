@@ -1,0 +1,12 @@
+{
+  "start": { "idea": "Train on the 58 alone", "score": 0.5073 },
+  "runs": [
+    { "idea": "Train on all 4,407 knees, using labels read from the reports.", "short": "All 4,407", "score": 0.5447, "kept": true, "say": "Better than guessing, just. The written reports carry a signal." },
+    { "idea": "Give the same model twice as many passes over the data.", "short": "Twice as long", "score": 0.5012, "kept": false, "say": "Back to guessing. The log says 42% of the knees in that mix had no usable images, so the model learned noise." },
+    { "idea": "Move to Kaggle and build on image features from the full set of scans.", "short": "Full scans", "score": 0.6347, "kept": true, "say": "The biggest gain of the seven." },
+    { "idea": "Fix the random seed and train for 8 passes, up from 3.", "short": "8 passes", "score": 0.6868, "kept": true, "say": "This time the longer training helped." },
+    { "idea": "Swap in a better label table, fused from more than one set of labels.", "short": "Better labels", "score": 0.7690, "kept": true, "say": "The best score in the log for our own models. Only the labels and the data split changed." },
+    { "idea": "Add the table of label weights to the training.", "short": "Label weights", "score": 0.7503, "kept": false, "say": "It scored lower, so the log marks it rejected." },
+    { "idea": "Train for 12 passes, up from 8.", "short": "12 passes", "score": 0.7649, "kept": false, "say": "No gain. The log calls the small difference noise." }
+  ]
+}

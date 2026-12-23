@@ -1,0 +1,68 @@
+# Written for this site and its tests, not copied from any report. Some are stock phrases that also occur in real reports.
+Complete tear of the anterior cruciate ligament, ACL fibres not seen.
+ACL is torn at its femoral end.
+The ACL is intact.
+ACL intact, but the MCL shows a partial tear.
+Grade 2 sprain of the medial collateral ligament.
+MCL is normal.
+Horizontal tear of the posterior horn of the medial meniscus.
+Bucket-handle tear of the lateral meniscus.
+Meniscal tear, side not stated.
+Complex tears of both the medial and lateral menisci.
+No meniscal tear.
+Medial meniscus is torn, lateral meniscus is intact.
+Full-thickness cartilage loss in the medial compartment.
+Chondral thinning of the lateral tibial plateau.
+Patellofemoral chondromalacia.
+Tricompartmental osteoarthritis.
+Osteophytes are present.
+Cartilage is normal in all compartments.
+Large joint effusion.
+Small joint effusion.
+Joint effusion.
+No joint effusion.
+Trace fluid in the joint.
+Synovitis with synovial thickening.
+Fluid in the suprapatellar bursa.
+No synovitis.
+Large Baker's cyst behind the knee.
+Small popliteal cyst.
+No Baker cyst.
+Bone bruise in the lateral femoral condyle.
+Bone marrow edema of the lateral tibial plateau.
+No bone marrow edema.
+Fracture of the lateral tibial plateau.
+No fracture.
+Impaction injury of the lateral condyle; moderate effusion.
+Rotura del menisco medial. Derrame articular moderado.
+Rotura completa del ligamento cruzado anterior.
+Sin derrame. Sin fractura.
+Quiste poplíteo pequeño.
+Riss des Innenmeniskus. Geringer Gelenkerguss.
+Ruptur des VKB mit ausgeprägtem Erguss.
+Kein Gelenkerguss. Keine Fraktur.
+Vorderes Kreuzband regelmäßig dargestellt.
+Déchirure du ménisque latéral avec épanchement.
+Pas d'épanchement.
+Kyste poplité et œdème.
+Scheur van de voorste kruisband.
+Geen hydrops, geen fractuur.
+Ön çapraz bağda rüptür. Hafif efüzyon.
+İç menisküste yırtık izlenmedi.
+Kırık saptanmadı.
+Lezija medijalnog meniska. Manji izljev.
+Nema izljeva.
+Prednji križni ligament je uredan.
+Ρήξη στον πρόσθιο χιαστό σύνδεσμο μετά από πτώση.
+Χωρίς συλλογή υγρού.
+Οστεοαρθρίτιδα στο έσω διαμέρισμα.
+Руптура на медиалния мениск.
+Няма излив. Няма фрактура.
+Разрыв латерального мениска, выпот.
+Перелом латерального мыщелка.
+ACL_tear noted, pf cartilage loss
+Grade 3 signal in the meniscus\nModerate effusion\nBaker cyst
+MCL edema and thickening • ACL sprain • fracture line
+The knee looks fine.
+A quiet knee with nothing to report
+Diz ekleminde sivi mevcut.

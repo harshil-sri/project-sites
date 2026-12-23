@@ -8,6 +8,7 @@ Interactive showcase pages for my projects. Each folder in `sites/` is a self-co
 | DocForge, with MVSS-Net Lite | https://docforge.harshil-sri.in | [Code and reports](https://github.com/harshil-sri/mvss-net-lite) |
 | BackDown | https://backdown.harshil-sri.in | [Code and data](https://github.com/harshil-sri/BackDown) |
 | Sanchar Sanganaka | https://sanchar.harshil-sri.in | [Code and evaluation](https://github.com/harshil-sri/SIH-2026) |
+| RSNA Knee | https://knee.harshil-sri.in | [Code](https://github.com/harshil-sri/rsna-knee) |
 
 More are on the way.
 
