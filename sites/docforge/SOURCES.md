@@ -23,7 +23,7 @@ Paths are in https://github.com/harshil-sri/mvss-net-lite unless another reposit
 | How those runs were trained and tested | 2,000 further steps from a checkpoint of a later training run (Run 4, `stage2run4_mvss_lite_ep8_bestval.pt`), an added image-level output, test split of the same two collections | `src/diagnostics/detection_head_experiment.py`, lines 1-52 (checkpoint on line 38) and 73-95 |
 | "Later training run" | The maps come from epoch 5 of Stage 2 Run 1. Run 4 was started separately, from Stage 1 epoch 45 | `docs/research_paper_notes.md`, section 3.2 (Run 1, epoch 5, train loss 3.628, the loss stored in the epoch 5 file); `scripts/launch/launch_run4.sh` |
 | Collections credited in the footer | Stage 1 on CASIAv2 and DEFACTO, Stage 2 on RTM and MIDV-500 | `docs/research_paper_notes.md:55-57` and `:175`; `scripts/launch/launch_run4.sh` |
-| 2.8% and 83.0% of genuine images with a pixel above 0.5 | MIDV-500 and CASIAv2 | Study manuscript (under review), firing table. Not the epoch 5 checkpoint shown on the page. Run 4 is inferred from a probe in the repo with the same rule, `src/diagnostics/action0_shortcut_probe.py` (checkpoint on line 32, rule on line 105); the manuscript table does not name the checkpoint |
+| 2.8% and 83.0% of genuine images with a pixel above 0.5 | MIDV-500 and CASIAv2 | Study manuscript (preprint https://doi.org/10.2139/ssrn.7661822, under review), firing table. Not the epoch 5 checkpoint shown on the page. Run 4 is inferred from a probe in the repo with the same rule, `src/diagnostics/action0_shortcut_probe.py` (checkpoint on line 32, rule on line 105); the manuscript table does not name the checkpoint |
 
 ## MVSS-Net facts
 
