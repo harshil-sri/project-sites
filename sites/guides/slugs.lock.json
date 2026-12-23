@@ -1,0 +1,24 @@
+{
+ "slugs": [
+  "python",
+  "ai-roadmap",
+  "deep-learning",
+  "ml-projects",
+  "read-papers",
+  "claude-academy",
+  "internships",
+  "kaust-vsrp"
+ ],
+ "pictures": {
+  "og.png": "ff5aead1b98f",
+  "og/python.png": "d859f087721b",
+  "og/ai-roadmap.png": "658353773ba6",
+  "og/deep-learning.png": "5b113e612734",
+  "og/ml-projects.png": "032e37250c94",
+  "og/read-papers.png": "633e105994ab",
+  "og/claude-academy.png": "e8402269f1ed",
+  "og/internships.png": "86b6b99dd7a8",
+  "og/kaust-vsrp.png": "86496c7061a4",
+  "apple-touch-icon.png": "f7e199424cef"
+ }
+}

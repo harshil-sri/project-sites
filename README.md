@@ -10,6 +10,7 @@ Interactive showcase pages for my projects. Each folder in `sites/` is a self-co
 | Sanchar Sanganaka | https://sanchar.harshil-sri.in | [Code and evaluation](https://github.com/harshil-sri/SIH-2026) |
 | Quorum | https://quorum.harshil-sri.in | [Code](https://github.com/harshil-sri/Quorum-qualcomm-hack) |
 | Prometheus | https://prometheus.harshil-sri.in | [Code](https://github.com/harshil-sri/prometheus) |
+| Guides hub | https://guides.harshil-sri.in | Free guides, each opening in Notion |
 | RSNA Knee | https://knee.harshil-sri.in | [Code](https://github.com/harshil-sri/rsna-knee) |
 
 More are on the way.
