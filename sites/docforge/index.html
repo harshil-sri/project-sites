@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocForge and MVSS-Net Lite: finding edits in scanned documents</title>
+<meta name="description" content="Move a UV lamp over a receipt to find the edit, then follow the same page through MVSS-Net Lite, a 45.7 million parameter network designed and trained by Harshil Srivastav.">
+<link rel="canonical" href="https://docforge.harshil-sri.in/">
+<meta name="theme-color" content="#1a0d3a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://docforge.harshil-sri.in/">
+<meta property="og:title" content="DocForge and MVSS-Net Lite: finding edits in scanned documents">
+<meta property="og:description" content="Find the edit on a receipt with a UV lamp, then watch the page pass through a network under a third the size of the published MVSS-Net code.">
+<meta property="og:image" content="https://docforge.harshil-sri.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A UV lamp over a made-up rent receipt, with the edited figure glowing green. DocForge by Harshil Srivastav.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/courier-prime-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/boot.js"></script>
+<script src="/vendor/gsap.min.js" defer></script>
+<script src="/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/vendor/lenis.min.js" defer></script>
+<script src="/net.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#model">Skip to the model</a>
+
+<div class="desk" id="top">
+  <header class="top">
+    <a class="lockup" href="#top" aria-label="DocForge, back to top">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="m1" d="M6.4 16.5A27 27 0 0 1 50.6 16.5ZM4.1 20.5H52.9A27 27 0 0 1 55.5 31H1.5A27 27 0 0 1 4.1 20.5ZM1.7 35H22V45.5H5.1A27 27 0 0 1 1.7 35ZM7.9 49.5H49.1A27 27 0 0 1 7.9 49.5Z"/><path class="m2" d="M26 35H55.3A27 27 0 0 1 51.9 45.5H26Z"/></svg>
+      <span class="word">DocForge</span>
+    </a>
+    <nav aria-label="Links">
+      <a href="#model">The model</a>
+      <a href="https://github.com/harshil-sri/mvss-net-lite">Code</a>
+      <a href="https://harshil-sri.in">Harshil Srivastav</a>
+    </nav>
+  </header>
+
+  <main id="main">
+  <section class="find" aria-labelledby="h1">
+    <h1 id="h1">Which part of this <span id="noun">receipt</span> was changed?</h1>
+    <div class="about">
+      <p>DocForge is a project on finding edits in scanned documents. Its model is <span class="nb">MVSS-Net</span> Lite.</p>
+      <p>Harshil Srivastav designed, built and trained the model during an internship at C-DAC Noida.</p>
+      <p class="result"><strong>45.7 million parameters</strong> Under a third of the published <span class="nb">MVSS-Net</span> code. Parameters are the numbers a network learns.</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="sheet" id="sheet"><img id="dark" src="/img/rent-dark.webp" width="1594" height="1014" alt="A made-up rent receipt from Mossgable House. The sum in words is twelve thousand five hundred. The sum in figures is 18,500."><img class="plain" src="/img/rent-uv.webp" width="1594" height="1014" alt="The same receipt under the lamp. The 8 in 18,500 glows green."></div>
+      <div class="lens js-only" id="lens" tabindex="0" role="group" aria-label="UV lamp. Move it with the arrow keys.">
+        <div class="glass"><img id="uv" src="/img/rent-uv.webp" alt=""><img id="was" src="/img/rent-was.webp" alt=""></div>
+        <img class="ring" src="/img/loupe.webp" width="960" height="960" alt="">
+      </div>
+    </div>
+    <div class="desk-foot">
+      <p class="status js-only" id="status" role="status">Move the lamp over the page. The edit glows.</p>
+      <div class="acts js-only">
+        <button type="button" class="key" id="hint">Hint</button>
+        <button type="button" class="key" id="reveal">Show edit</button>
+        <button type="button" class="key" id="next">Next page</button>
+      </div>
+      <p class="fine">All six documents are made up. The green glow is drawn from the true edit, not by the model.</p>
+    </div>
+  </section>
+
+  <section class="model" id="model" aria-labelledby="h-model" tabindex="-1">
+    <div class="pin">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <img class="still" src="/img/net-still.webp" width="1600" height="760" loading="lazy" alt="The network drawn as stacks of glowing sheets. A receipt splits into a picture path and a noise path. Both shrink through four sizes, join at each one, then grow back into two output maps.">
+      <div class="tags" id="tags" aria-hidden="true"></div>
+      <div class="steps">
+        <h2 id="h-model">MVSS-Net Lite</h2>
+        <p class="say">Harshil’s own design for finding edits. Follow the receipt through it, one sheet of signal at a time.</p>
+        <ol id="steps">
+          <li><h3>One page, read twice</h3><p>The page is shrunk to 256 by 256 pixels. One copy stays a picture. The other passes a filter that takes away from each pixel what its neighbours predict. What is left is mostly noise and edges, where an edit can leave a trace the eye misses.</p></li>
+          <li><h3>Four passes, each coarser</h3><p>Each copy gets its own ResNet-34, a well-known image network. The grid shrinks from 64 squares wide to 32, 16 and 8. The stack grows from 64 sheets to 512. Each sheet shows where one learned pattern turned up.</p></li>
+          <li><h3>The two readings meet four times</h3><p>At every size, a small attention block weighs which sheets and which places matter in each reading. Then it joins the two. The published <span class="nb">MVSS-Net</span> joins them once, at the deepest level.</p></li>
+          <li><h3>Back up to full size</h3><p>A decoder enlarges the 8 by 8 summary in steps. At each step it takes back the finer detail saved on the way down.</p></li>
+          <li><h3>Two answers</h3><p>One map scores every pixel for having been edited. The other traces the outline of the edited area. These two come from an early checkpoint. They mostly follow the ink, and nothing here was flagged.</p></li>
+          <li class="last"><h3>Take it apart</h3><p class="js-only">Drag to turn it. Pick a stack, then pull out any of its sheets. There are 3,328 in all.</p>
+            <div class="parts js-only" id="parts">
+              <div class="pick" role="group" aria-label="Path"><button type="button" data-g="e">Picture</button><button type="button" data-g="n">Noise</button><button type="button" data-g="f">Joined</button><button type="button" data-g="d">Decoder</button></div>
+              <div class="pick" role="group" aria-label="Grid size"><button type="button" data-z="1">64</button><button type="button" data-z="2">32</button><button type="button" data-z="3">16</button><button type="button" data-z="4">8</button></div>
+              <label class="pull"><span id="pull-l">Pull a sheet</span><input type="range" id="pull" min="1" max="64" value="1"></label>
+              <p class="read" id="read" aria-live="polite"></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <p class="rec">Recorded from an early checkpoint: a copy of the network saved partway through training (epoch 5).</p>
+    </div>
+  </section>
+
+  <div class="report">
+  <section class="size" aria-labelledby="h-size">
+    <h2 id="h-size">Under a third of the size</h2>
+    <p class="lead">Each x is one million parameters.</p>
+    <div class="xs">
+      <div class="xrow lite"><p class="xl"><b>45.7</b> <span class="nb">MVSS-Net</span> Lite</p><p class="x" data-x="46" aria-hidden="true">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p></div>
+      <div class="xrow"><p class="xl"><b>142.8</b> Published <span class="nb">MVSS-Net</span> code</p><p class="x" data-x="143" aria-hidden="true">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p></div>
+    </div>
+    <p class="note">Both counted as used at inference, which means when the network is reading a page and no longer learning.</p>
+  </section>
+
+  <section class="diff" aria-labelledby="h-diff">
+    <h2 id="h-diff">What is different</h2>
+    <div class="diff-b">
+      <p class="lead">MVSS-Net is published work by Chen, Dong, Ji, Cao and Li (<a href="https://arxiv.org/abs/2104.06832">ICCV 2021</a>). <span class="nb">MVSS-Net</span> Lite is Harshil’s own lighter design built on that idea.</p>
+      <table>
+        <thead><tr><th scope="col">Part</th><th scope="col">MVSS-Net</th><th scope="col">MVSS-Net Lite</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Main networks</th><td data-l="MVSS-Net">Two ResNet-50s</td><td data-l="Lite"><mark>Two ResNet-34s</mark></td></tr>
+          <tr><th scope="row">Page size</th><td data-l="MVSS-Net">512 by 512</td><td data-l="Lite"><mark>256 by 256</mark></td></tr>
+          <tr><th scope="row">Noise view</th><td data-l="MVSS-Net">From a grey copy</td><td data-l="Lite"><mark>From all three colour channels</mark></td></tr>
+          <tr><th scope="row">Joining</th><td data-l="MVSS-Net">Once, at the deepest level</td><td data-l="Lite"><mark>At all four levels, with attention on each path</mark></td></tr>
+          <tr><th scope="row">Decoder</th><td data-l="MVSS-Net">Enlarges the deepest result</td><td data-l="Lite"><mark>Grows in steps, reusing detail from each level</mark></td></tr>
+          <tr><th scope="row">Edge map</th><td data-l="MVSS-Net">Its own branch with Sobel filters</td><td data-l="Lite"><mark>A second learned output on the shared decoder</mark></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="auc" aria-labelledby="h-auc">
+    <h2 id="h-auc">Telling forged from genuine</h2>
+    <p class="lead">Take one forged image and one genuine image at random. How many times in 100 does the forged one score higher?</p>
+    <div class="scale" id="scale">
+      <div class="stop" data-v="84"><b>84</b><span>CASIAv2, edited photographs</span></div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="stop under" data-v="81"><b>81</b><span>RTM, scanned documents</span></div>
+      <p class="ends"><span>50, a coin toss</span><span>100, always</span></p>
+    </div>
+    <p class="note">This measure is called AUC, 0.84 and 0.81 here. Each is the mean of three training runs, tested on held-out images from the same two collections. The runs took a checkpoint from a later training run, trained it further and added a small yes or no output. They score whole images. They do not measure finding the edited area, and they are not from the checkpoint shown on this page.</p>
+  </section>
+
+  <section class="twin" aria-labelledby="h-twin">
+    <div class="twin-t">
+      <h2 id="h-twin">What an early checkpoint looks at</h2>
+      <p class="lead">A checkpoint is a copy of the network saved partway through training. <span class="js-only">Drag the line: the page changes from edited to untouched, and the map barely moves.</span></p>
+    </div>
+    <div class="twin-c js-only">
+      <label class="cut"><span>Edited</span><input type="range" id="cut" min="0" max="100" value="55" aria-label="Wipe between the edited page and the untouched page"><span>Untouched</span></label>
+      <div class="tray" id="tray" role="group" aria-label="Choose a document"></div>
+    </div>
+    <div class="twin-b" id="twin-b">
+    <div class="pair" id="pair">
+      <figure class="pane" id="pane-page"><div class="wipe"><img id="t-e" src="/img/certificate-dark.webp" width="1694" height="1194" loading="lazy" alt="A made-up certificate after the edit, made out to Maren Kestrel-Iyer."><img id="t-a" class="over" src="/img/certificate-wasd.webp" loading="lazy" alt="The name before the edit, Tavin Oberoi-Quell."><i class="spot"></i><i class="bar"></i></div><figcaption>The page</figcaption></figure>
+      <figure class="pane" id="pane-map"><div class="wipe"><img id="m-e" src="/img/certificate-map-e.webp" width="560" height="395" loading="lazy" alt="The checkpoint's map for the edited page. It glows over the heading, the name, the lines of text, the seal and both signatures."><img id="m-a" class="full" src="/img/certificate-map-a.webp" width="560" height="395" loading="lazy" alt="The map for the untouched page. It looks almost the same."><i class="spot"></i><i class="bar"></i></div><figcaption>What the checkpoint responds to</figcaption></figure>
+    </div>
+    <p class="note">This is the epoch 5 checkpoint. It responds mainly to ink: print, handwriting and stamps, more on some pages than others. On our six documents it answered about the same to each edited page and its untouched twin, and it flagged none of them at the 0.97 cut-off the project’s app uses. Read it as a look inside, not as a detection. The green box marks the true edit.</p>
+    </div>
+  </section>
+
+  <section class="limit" aria-labelledby="h-limit">
+    <h2 id="h-limit">Where it falls short</h2>
+    <div class="limit-b">
+      <p class="lead">Genuine images can set it off, and how often depends on where they come from. A different version of the network from the one shown above was run on images nobody had edited. An image counts as flagged if even one pixel scores above 0.5.</p>
+      <div class="strokes">
+        <p class="st" data-p="2.8"><span class="hl"></span><b>2.8%</b> <span>of genuine MIDV-500 images flagged. These are identity documents.</span></p>
+        <p class="st" data-p="83"><span class="hl"></span><b>83.0%</b> <span>of genuine CASIAv2 images flagged. These are photographs.</span></p>
+      </div>
+      <p>So part of the score reflects which collection an image came from, and not whether it was edited. This is known as shortcut learning, and it is the subject of a separate study now under review.</p>
+      <p>The six documents on this page are far too few to judge the model by. They are here to show how it works.</p>
+    </div>
+  </section>
+
+  <footer class="end">
+    <div class="end-a">
+      <a class="lockup" href="#top" aria-label="DocForge, back to top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="m1" d="M6.4 16.5A27 27 0 0 1 50.6 16.5ZM4.1 20.5H52.9A27 27 0 0 1 55.5 31H1.5A27 27 0 0 1 4.1 20.5ZM1.7 35H22V45.5H5.1A27 27 0 0 1 1.7 35ZM7.9 49.5H49.1A27 27 0 0 1 7.9 49.5Z"/><path class="m2" d="M26 35H55.3A27 27 0 0 1 51.9 45.5H26Z"/></svg><span class="word">DocForge</span></a>
+      <p class="links"><a href="https://github.com/harshil-sri/mvss-net-lite">Read the code</a><a href="https://harshil-sri.in">More by Harshil Srivastav</a></p>
+    </div>
+    <p class="cred">MVSS-Net by Chen, Dong, Ji, Cao and Li. ResNet-34 starting weights from torchvision, trained on ImageNet. Attention after CBAM by Woo and others. Trained and tested with images from CASIAv2, DEFACTO, RTM and MIDV-500; none are shown here. Set in Courier Prime and Libre Franklin. Motion by GSAP and Lenis.</p>
+  </footer>
+  </div>
+  </main>
+</div>
+</body>
+</html>
