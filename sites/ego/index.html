@@ -75,14 +75,12 @@
   <div class="head">
     <b class="num" aria-hidden="true">2</b>
     <h2 id="try-h">When would you speak?</h2>
-    <p>You are the voice in the glasses. Watch this minute and press each time you would say something: the next step, a tip, a well done. The real instructor stays muted until you finish.</p>
+    <p>You are the voice in the glasses. Watch this minute and press each time you would say something: the next step, a tip, a well done. You can hear the real instructor afterwards.</p>
   </div>
   <div class="play" id="play">
     <div class="deck" id="deck">
       <div class="screen" id="screen">
         <video class="cover" id="gdrawn" muted playsinline preload="none" poster="/media/poster-drawn.webp" aria-label="The full minute as a line drawing"></video>
-        <video class="cover" id="greal" playsinline preload="none" poster="/media/poster.jpg" aria-label="The same minute as real video with sound" hidden></video>
-        <p class="cap" id="gcap" hidden></p>
       </div>
       <div class="rows" id="rows" role="img" aria-label="Timeline of the minute">
         <div class="row you"><span>You</span><svg id="r-you" height="50"></svg></div>
@@ -99,8 +97,38 @@
       <div class="result" id="result" tabindex="-1" hidden></div>
     </div>
   </div>
-  <p class="key late"><i class="k1"></i>a part is being inserted <i class="k2"></i>any other action <i class="k3"></i>ProAssist, an AI assistant published in 2025. Its lines for this video exist as text only. Shown: the middle of its three released runs, by number of lines.</p>
+  <p class="key late"><i class="k1"></i>a part is being inserted <i class="k2"></i>any other action <i class="k3"></i>ProAssist, an AI assistant published in 2025. It writes its lines as text. Shown: the middle of its three released runs, by number of lines.</p>
   <details class="lines late"><summary>Read every line</summary><p class="fine">Instructor times were measured on the sound. The dataset's own label times differ by up to 1.45 s, and by those labels the first two “Nicely done” lines start just before an insert ends.</p><ol id="lines"></ol></details>
+</section>
+
+<section class="try hear pause-on" id="hear" aria-labelledby="hear-h">
+  <div class="head">
+    <b class="num" aria-hidden="true">3</b>
+    <h2 id="hear-h">Now hear two helpers</h2>
+    <p>The same minute, twice. The instructor is the real recording. ProAssist is a published AI assistant that watches the video and writes advice as text, so I gave its lines a voice. Switch at any moment.</p>
+  </div>
+  <div class="play">
+    <div class="deck">
+      <div class="screen" id="hscreen">
+        <video class="cover" id="hreal" playsinline preload="none" poster="/media/poster.jpg" aria-label="The minute as real first-person video"></video>
+        <p class="hcap" id="hcap" aria-hidden="true" hidden></p>
+        <button class="btn sq hplay" id="hplay" type="button" aria-label="Play the instructor"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5v14M17 5v14"/><path class="pl" d="M7 4.5v15l12-7.5z"/></svg></button>
+      </div>
+      <div class="rows" id="hrows" role="img" aria-label="Timeline of the minute">
+        <div class="row"><span>The hands</span><svg id="h-hands" height="50"></svg></div>
+        <div class="row" data-who="ins"><span>Instructor</span><svg id="h-ins" height="50"></svg></div>
+        <div class="row" data-who="pro"><span>ProAssist</span><svg id="h-pro" height="50"></svg></div>
+        <i class="head-line" id="hline"></i>
+      </div>
+    </div>
+    <div class="side who" role="group" aria-label="Who is talking">
+      <button class="voice ins" id="v-ins" type="button" aria-pressed="false"><svg viewBox="0 0 320 132" preserveAspectRatio="none" aria-hidden="true"><path d="M34 6h252q28 0 28 28v50q0 28-28 28H70L38 128v-16h-4Q6 112 6 84V34Q6 6 34 6z"/></svg><span><strong>Instructor</strong><small>8 lines, 48 words</small></span><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
+      <button class="voice pro" id="v-pro" type="button" aria-pressed="false"><svg viewBox="0 0 320 132" preserveAspectRatio="none" aria-hidden="true"><path d="M34 6h252q28 0 28 28v50q0 28-28 28H70L38 128v-16h-4Q6 112 6 84V34Q6 6 34 6z"/></svg><span><strong>ProAssist</strong><small>6 lines, 113 words</small></span><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
+      <p class="keys" id="hkeys">Pick a voice to play, with sound</p>
+    </div>
+  </div>
+  <p class="key"><i class="k1"></i>a part is being inserted <i class="k2"></i>any other action</p>
+  <p class="key">ProAssist’s words and start times are its released output for this video. The voice is generated, so how long each line lasts is ours. When a new line arrives, it cuts off the last one.</p>
 </section>
 
 <section class="scene" id="study" aria-label="From one minute to the whole study">
@@ -113,7 +141,7 @@
       <button class="btn sq" id="cpause" type="button" aria-label="Pause the example"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5v14M17 5v14"/><path class="pl" d="M7 4.5v15l12-7.5z"/></svg></button>
     </figure>
     <ol class="steps">
-      <li data-k="minute"><h2><b class="num" aria-hidden="true">3</b>That was one minute</h2><p>Orange is a part going in. The marks above it are the lines the instructor said.</p></li>
+      <li data-k="minute"><h2><b class="num" aria-hidden="true">4</b>That was one minute</h2><p>Orange is a part going in. The marks above it are the lines the instructor said.</p></li>
       <li data-k="rows"><h2>The study has 114 hours</h2><p>1,568 recordings of people assembling things and setting up devices, while an instructor watches through their camera and talks.</p><p class="fine">Diagram. Only the row with the arrow is real data.</p></li>
       <li data-k="full"><h2>Keep only the orange</h2><p>Screwing, unscrewing and inserting. Suppose instructors paid no attention to the hands, and call the lines that would start here by chance 100.</p></li>
       <li data-k="ins"><h2><strong>34</strong> of 100</h2><p>That is how much routine advice really started here: 0.34 times chance. In counts, 910 lines where chance gives about 2,700. Routine means the next step, a follow-up or a confirmation.</p></li>
@@ -126,7 +154,7 @@
 
 <section class="ask" id="ask" aria-labelledby="ask-h">
   <div class="head">
-    <b class="num" aria-hidden="true">4</b>
+    <b class="num" aria-hidden="true">5</b>
     <h2 id="ask-h">So should an assistant wait? People did not clearly reward it</h2>
     <p>I built 20 short clips in which a voice speaks either while the hands are busy or a few seconds later, once they are free. 16 people rated the timing from 1 to 5. For the 12 clips of routine advice, the held version scored 0.11 lower.</p>
   </div>
@@ -148,7 +176,7 @@
 
 <section class="rest" aria-labelledby="rest-h">
   <div>
-    <b class="num" aria-hidden="true">5</b>
+    <b class="num" aria-hidden="true">6</b>
     <h2 id="rest-h">Other checks</h2>
     <dl>
       <dt>Furniture assembly</dt><dd>Counting talk from both the expert and the learner, with hands labelled by eye: 0.60 times chance (0.36 to 1.03). It points the same way, but the interval just includes no effect.</dd>
@@ -173,7 +201,7 @@
   <svg class="bigmark" viewBox="0 2 44 20" aria-hidden="true"><path class="wire" d="M.5 9.5h5M38.5 9.5h5M18.5 12q3.5-5 7 0"/><rect class="rim" x="4" y="5" width="15" height="14" rx="5"/><rect class="rim" x="25" y="5" width="15" height="14" rx="5"/><rect class="pb" x="9.7" y="7.6" width="3.6" height="8.8" rx="1.1"/><rect class="pb" x="30.7" y="7.6" width="3.6" height="8.8" rx="1.1"/></svg>
   <div>
     <p class="go"><a class="big" href="https://github.com/harshil-sri/ego-vision">Code and reports on GitHub</a><a class="btn" href="https://harshil-sri.in">More by Harshil Srivastav</a></p>
-    <p>Video and labels: <a href="https://holoassist.github.io/">HoloAssist</a> (Wang et al., ICCV 2023), licence CDLA-Permissive-2.0. The clip is one minute of the video “setup switch” (59.2 to 119.2 s), cleaned up for sound and redrawn as line art for this page. Assistant lines: released outputs of ProAssist (Zhang et al., 2025). Neither group endorses this work. Typefaces: Zen Maru Gothic and Zen Kaku Gothic New.</p>
+    <p>Video and labels: <a href="https://holoassist.github.io/">HoloAssist</a> (Wang et al., ICCV 2023), licence CDLA-Permissive-2.0. The clip is one minute of the video “setup switch” (59.2 to 119.2 s), cleaned up for sound and redrawn as line art for this page. Assistant lines: released outputs of ProAssist (Zhang et al., 2025), spoken by a voice generated with <a href="https://elevenlabs.io">ElevenLabs</a>. Neither group endorses this work. Typefaces: Zen Maru Gothic and Zen Kaku Gothic New.</p>
   </div>
 </footer>
 </body>

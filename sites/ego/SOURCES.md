@@ -44,3 +44,12 @@ Paths starting with `paper/`, `reports/` or `study/` are in https://github.com/h
 - The example inside the glasses in the scroll scene is 38.8 to 43.95 s of the minute, which lies inside one `fine` segment (38.72 to 44.07 s). With reduced motion it is one frame at 34.9 s, inside another (34.76 to 37.91 s).
 - In the scroll scene only the marked row is real data. The other 24 rows are made up and the page labels the picture as a diagram. In the fields of 100 marks, the number of filled marks is the ratio; which marks are filled is arbitrary.
 - ProAssist lines: released evaluation outputs of ProAssist (Zhang et al., 2025).
+
+## Two helpers (section 3)
+
+| On the page | Source |
+|---|---|
+| ProAssist's words and start times | `data/clip.json`, `proassist`: its released output for this video, the middle of three runs by number of lines |
+| ProAssist's voice | Generated for this page with ElevenLabs (premade voice Matilda, model `eleven_multilingual_v2`) on 24 December 2026. Free plan, so ElevenLabs is credited with a link in the footer. Where a new line starts before the last one ends, the last one is cut |
+| Instructor's voice | The dataset's own recording, pitch-shifted by the dataset |
+| 8 lines and 48 words, 6 lines and 113 words | Counted from the text in `data/clip.json`. They do not depend on the generated voice |

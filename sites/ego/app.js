@@ -155,7 +155,7 @@ sound.onclick = () => {
     setSrc(real, SRC.real, '/media/poster.jpg', false); setSrc(drawn, SRC.drawn, '/media/poster-drawn.webp', false);
     real.muted = false; real.volume = 1;
     go(real); go(drawn); holding = performance.now(); // sound is unlocked here, then both wait for the drawing to load
-    label('Mute'); stopGame(); if (!g.moved) home();
+    label('Mute'); stopGame(); hush(); if (!g.moved) home();
   } else { real.muted = !real.muted; label(real.muted ? 'Unmute' : 'Mute'); }
 };
 pause.onclick = () => { wants = real.paused; paused = !wants; if (wants) { if (!real.src) loopMode(true); else if (seen) go(real); } else real.pause(); };
@@ -181,7 +181,7 @@ new IntersectionObserver(l => {
 }, { threshold: .15 }).observe(stage);
 
 /* ---------- 2: when would you speak? ---------- */
-const gd = $('gdrawn'), gr = $('greal'), speak = $('speak'), speakt = $('speakt'), rows = $('rows'), try_ = $('try'), gcap = $('gcap'), result = $('result'), keys = $('keys'), skip = $('skip'), gline = $('gline');
+const gd = $('gdrawn'), speak = $('speak'), speakt = $('speakt'), rows = $('rows'), try_ = $('try'), result = $('result'), keys = $('keys'), skip = $('skip'), gline = $('gline');
 let game = 'idle', mine = [];
 const NS = 'http://www.w3.org/2000/svg', LEN = 60;
 const pc = t => (t / LEN * 100).toFixed(3) + '%';
@@ -202,11 +202,11 @@ function buildRows() {
   const all = [...data.instructor.map(l => [l.start, 'Instructor', l.text]), ...data.proassist.map(l => [l.start, 'ProAssist', l.text])].sort((a, b) => a[0] - b[0]);
   for (const r of all) { const li = document.createElement('li'); r.forEach((v, i) => { const s = document.createElement('span'); s.textContent = i ? v : v.toFixed(1) + ' s'; li.append(s); }); $('lines').append(li); }
 }
-function stopGame() { gd.pause(); gr.pause(); if (game === 'on') { game = 'held'; speakt.textContent = 'Resume'; } }
+function stopGame() { gd.pause(); if (game === 'on') { game = 'held'; speakt.textContent = 'Resume'; } }
 function start() {
-  real.pause(); if (mode === 'minute') wants = false;
+  real.pause(); if (mode === 'minute') wants = false; hush();
   if (game !== 'held') { mine = []; $('r-you').replaceChildren(); if (!gd.src) { gd.src = SRC.drawn; } gd.currentTime = 0; }
-  gr.pause(); gr.hidden = true; setCap(gcap, ''); try_.classList.add('wait'); rows.setAttribute('aria-label', 'Timeline of the minute, filling with your marks');
+  try_.classList.add('wait'); rows.setAttribute('aria-label', 'Timeline of the minute, filling with your marks');
   game = 'on'; go(gd); speakt.textContent = 'Speak'; skip.textContent = 'Stop and compare';
   keys.innerHTML = 'or press <kbd>Space</kbd>'; gline.style.opacity = 1; remeasure(); frame();
 }
@@ -241,8 +241,8 @@ function reveal() {
   const busy = Math.round(data.segments.reduce((n, s) => n + (s.state === 'fine' ? Math.max(0, Math.min(s.end, watched) - s.start) : 0), 0)); // seconds with a part going in, out of what was watched
   const h = early ? `${mine.length ? `You spoke ${word(mine.length, 'time', 'times')} in` : 'You stayed quiet for'} ${word(secs, 'second', 'seconds')}. A part was going in for about ${busy} of those seconds.` : mine.length ? `You spoke ${word(mine.length, 'time', 'times')}, ${fine ? word(fine, 'time', 'times') + ' while a part was going in' : 'never while a part was going in'}` : 'The instructor spoke 8 times';
   const p = early ? `${fine ? `${word(fine, 'mark', 'marks')} landed in that time. ` : ''}Watch the whole minute to compare. The instructor spoke 8 times in it and ProAssist 6.` : mine.length ? `${near ? word(near, 'mark', 'marks') + ' landed within a second and a half of the instructor.' : 'None of your marks landed within a second and a half of the instructor.'} The instructor spoke 8 times and ProAssist 6.` : 'ProAssist, the AI assistant, spoke 6 times.';
-  result.innerHTML = `<h3></h3><p></p><p>Going by the sound, neither the instructor nor the ProAssist run shown started a line while a part was going in. That is about 16 of these 60 seconds, so one minute proves little. The next part uses all the recordings.</p><p class="go">${early ? '<button class="big" id="redo" type="button">Keep going</button><button class="btn" id="again" type="button">Watch it with the voice</button>' : `<button class="big" id="again" type="button">Watch it with the voice</button><button class="btn" id="redo" type="button">${mine.length ? 'Try again' : 'Try it yourself'}</button>`}</p>`;
-  result.children[0].textContent = h; result.children[1].textContent = p; $('again').onclick = replay; $('redo').onclick = () => { result.hidden = true; speak.hidden = keys.hidden = skip.hidden = false; game = early ? 'held' : 'idle'; start(); };
+  result.innerHTML = `<h3></h3><p></p><p>Going by the sound, neither the instructor nor the ProAssist run shown started a line while a part was going in. That is about 16 of these 60 seconds, so one minute proves little. The study further down uses all the recordings.</p><p class="go">${early ? '<button class="big" id="redo" type="button">Keep going</button><button class="btn" id="again" type="button">Hear the two helpers</button>' : `<button class="big" id="again" type="button">Hear the two helpers</button><button class="btn" id="redo" type="button">${mine.length ? 'Try again' : 'Try it yourself'}</button>`}</p>`;
+  result.children[0].textContent = h; result.children[1].textContent = p; $('again').onclick = () => { talk('ins'); toHear(); }; $('redo').onclick = () => { result.hidden = true; speak.hidden = keys.hidden = skip.hidden = false; game = early ? 'held' : 'idle'; start(); };
   rows.setAttribute('aria-label', `Timeline of the minute. ${h}. Every instructor and ProAssist line is listed below.`); result.focus({ preventScroll: true });
   remeasure();
   const low = rows.getBoundingClientRect().bottom + 16 - innerHeight; // bring all four rows into view before they fill
@@ -250,32 +250,71 @@ function reveal() {
   if (!still) gsap.timeline({ delay: low > 0 ? .4 : 0 }).from('#r-hands rect', { scaleX: 0, transformOrigin: '0% 50%', duration: .35, stagger: .03, ease: 'power2.out' }).from('#r-ins g', { scale: 0, y: 12, transformOrigin: '0% 100%', duration: .4, stagger: .06, ease: 'back.out(2.4)' }, '-=.2').from('#r-pro g', { scale: 0, y: 12, transformOrigin: '0% 100%', duration: .4, stagger: .06, ease: 'back.out(2.4)' }, '-=.2');
 }
 skip.onclick = reveal; gd.addEventListener('ended', reveal);
-function replay() {
-  const b = $('again');
-  if (game === 'replay' && !gr.paused) { gr.pause(); b.textContent = 'Keep watching'; return; }
-  real.pause(); if (mode === 'minute') wants = false; if (!gr.src) gr.src = SRC.real; gr.hidden = false; gr.muted = false; gr.volume = 1; if (game !== 'replay' || gr.ended) gr.currentTime = 0;
-  const deck = $('deck').getBoundingClientRect(); if (deck.top < 0 && $('screen').getBoundingClientRect().bottom < innerHeight * .6) glide(scrollY + deck.top - 16);
-  game = 'replay'; go(gr); b.textContent = 'Pause'; gline.style.opacity = 1;
-}
-gr.addEventListener('ended', () => { const b = $('again'); if (b) b.textContent = 'Watch it again'; gline.style.opacity = 0; setCap(gcap, ''); });
-const lit = new Set();
-frames.add(() => {
-  if (game !== 'on' && game !== 'replay') return;
-  const v = game === 'on' ? gd : gr; gline.style.transform = `translateX(${v.currentTime / LEN * 100}%)`;
-  if (game === 'replay' && !gr.paused) {
-    const t = gr.currentTime, l = lineAt(t), a = data.proassist.find(p => t >= p.start && t < p.start + 3.4);
-    setCap(gcap, l ? l.text : a ? 'ProAssist, text only: ' + a.text : '', !l);
-    if (!still) document.querySelectorAll('#r-ins g').forEach((p, i) => { const on = Math.abs(t - data.instructor[i].start) < .2; if (on && !lit.has(i)) { lit.add(i); gsap.fromTo(p, { y: -10 }, { y: 0, duration: .5, ease: 'bounce.out', onComplete: () => lit.delete(i) }); } });
-  }
-});
+frames.add(() => { if (game === 'on') gline.style.transform = `translateX(${gd.currentTime / LEN * 100}%)`; });
 let shown = false;
 function away() { // nothing plays once the picture has left the screen. A scroll that the page makes itself is checked when it ends.
   const wait = gliding - performance.now(); if (shown) return; if (wait > 0) { setTimeout(away, wait + 50); return; }
-  stopGame(); if (game === 'replay') { const b = $('again'); if (b && !gr.ended) b.textContent = 'Keep watching'; }
+  stopGame();
 }
 new IntersectionObserver(l => { shown = l.at(-1).isIntersecting; away(); }).observe($('screen'));
 
-/* ---------- 3: from one minute to the whole study ---------- */
+/* ---------- 3: the same minute with either voice ---------- */
+// The picture is the clock. The assistant's voice is one minute-long track that runs next to it, silent while the instructor talks.
+const hv = $('hreal'), hcap = $('hcap'), hplay = $('hplay'), hline = $('hline'), hrows = $('hrows'), VO = new Audio(), voices = { ins: $('v-ins'), pro: $('v-pro') }, bars = { ins: [], pro: [] };
+VO.preload = 'none'; VO.src = '/media/minute-proassist.m4a';
+let who = '', voSeek = 0;
+function buildHear() {
+  for (const s of data.segments) if (s.state !== 'idle') rect($('h-hands'), s.start, s.end, 'sg' + (s.state === 'fine' ? ' fine' : ''), 12, 26, 5);
+  bars.ins = data.instructor.map(l => rect($('h-ins'), l.start, l.end, 'talk', 12, 26, 6));
+  bars.pro = data.proassist.map(l => rect($('h-pro'), l.start, l.voice_end - .12, 'talk ai', 13, 24, 6));
+}
+function hush() { hv.pause(); VO.pause(); }
+function setWho(w) {
+  who = w; hv.muted = w !== 'ins'; VO.muted = w !== 'pro'; hrows.dataset.on = w;
+  for (const k in voices) voices[k].setAttribute('aria-pressed', k === w);
+}
+function talk(w) {
+  if (!data) return;
+  if (w === who && !hv.paused) { hush(); return; } // the voice you hear also pauses
+  real.pause(); if (mode === 'minute') wants = false; stopGame();
+  if (!hv.src) hv.src = SRC.real; if (hv.ended) { hv.currentTime = 0; VO.currentTime = 0; }
+  setWho(w); go(hv); go(VO); // both start inside the tap, so a phone lets both make sound
+}
+function toHear() { const h = $('hear-h').getBoundingClientRect(), r = hrows.getBoundingClientRect(); glide(scrollY + (r.bottom - h.top < innerHeight - 48 ? h.top - 24 : r.bottom + 16 - innerHeight)); }
+voices.ins.onclick = () => talk('ins'); voices.pro.onclick = () => talk('pro');
+$('hscreen').onclick = () => talk(who || 'ins'); // the picture and its button do the same
+hrows.addEventListener('click', e => { // jump along the minute
+  const b = $('h-ins').getBoundingClientRect(), t = (e.clientX - b.left) / b.width * LEN; if (!data || t < 0 || t > LEN) return;
+  if (!who || hv.paused) talk(who || (e.target.closest('.row')?.dataset.who ?? 'ins')); hv.currentTime = Math.min(t, 59.5); VO.currentTime = hv.currentTime;
+});
+const hState = () => { const p = hv.paused; $('hear').classList.toggle('pause-on', p); hplay.setAttribute('aria-label', p ? 'Play' : 'Pause'); $('hkeys').textContent = hv.ended ? 'Now try the other one' : p ? 'Paused. Pick a voice to go on' : 'Tap the other voice to switch'; hline.style.opacity = who ? 1 : 0; };
+for (const e of ['play', 'pause', 'ended', 'loadedmetadata']) hv.addEventListener(e, hState);
+hv.addEventListener('pause', () => VO.pause());
+let capKey = '';
+function hearCap(l, t) {
+  const key = l ? who + l.start : '';
+  if (key !== capKey) {
+    capKey = key; hcap.hidden = !l; hcap.classList.toggle('ai', who === 'pro');
+    if (l) hcap.replaceChildren(...l.text.split(' ').flatMap((w, i) => { const s = document.createElement('span'); s.textContent = w; return i ? [' ', s] : [s]; }));
+    if (l && !still) gsap.fromTo(hcap, { scale: .86, y: 14 }, { scale: 1, y: 0, duration: .35, ease: 'back.out(2.2)' });
+  }
+  if (l) [...hcap.children].forEach((s, i, a) => s.classList.toggle('said', t >= l.start + (l.voice_words ? l.voice_words[i] : (l.end - l.start) * i / a.length)));
+}
+frames.add(() => {
+  if (!who || !data) return; const t = hv.currentTime; hline.style.transform = `translateX(${t / LEN * 100}%)`;
+  if (!hv.paused && VO.readyState > 1) { // keep the voice on the picture
+    if (hv.readyState < 3) { if (!VO.paused) VO.pause(); }
+    else { if (VO.paused && !VO.ended && t < 59.5) go(VO); const now = performance.now(); if (Math.abs(VO.currentTime - t) > .18 && !VO.seeking && now - voSeek > 700) { voSeek = now; VO.currentTime = t; } }
+  }
+  const all = data[who === 'ins' ? 'instructor' : 'proassist'], i = all.findLastIndex(l => t >= l.start && t < (l.voice_end ?? l.end) + .25), on = i >= 0 && !hv.ended;
+  hearCap(on ? all[i] : null, t);
+  const loud = on && !hv.paused && t < (all[i].voice_end ?? all[i].end);
+  for (const k in voices) voices[k].classList.toggle('talking', k === who && loud);
+  bars[who].forEach((b, j) => b.classList.toggle('on', on && j === i));
+});
+new IntersectionObserver(l => { if (!l.at(-1).isIntersecting) hush(); }).observe($('hscreen'));
+
+/* ---------- 4: from one minute to the whole study ---------- */
 const cv = $('cv'), steps = [...document.querySelectorAll('.steps li')], st = { ...scene.START }, pin = $('pin'), thread = $('thread'), slot = $('slot'), specs = $('specs');
 const stacked = matchMedia('(max-width: 1000px)');
 let area = null, room = null; // where the picture and the example glasses go
@@ -361,7 +400,7 @@ function consoleScene() {
 
 /* ---------- start ---------- */
 fetch('/data/clip.json').then(r => r.json()).then(d => {
-  data = d; buildRows(); study(); consoleScene();
+  data = d; buildRows(); buildHear(); study(); consoleScene();
   if (!still) document.fonts.ready.then(() => ScrollTrigger.refresh());
   document.body.dataset.ready = '1';
 }).catch(() => { root.classList.remove('go'); });
@@ -374,4 +413,4 @@ if (!still) { // the glasses arrive once and settle over the work
   setTimeout(() => { arriving = false; if (!g.moved) home(); }, 450);
   setTimeout(() => opens[0].classList.add('open'), 500);
 }
-window.ego = { real, drawn, gd, gr, g, st };
+window.ego = { real, drawn, gd, hv, VO, g, st };
