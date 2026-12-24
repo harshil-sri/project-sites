@@ -56,7 +56,7 @@
       <h1 id="h1"><span class="a">58 knees came with <em>answers.</em></span> <span class="b">4,349 came with paperwork.</span></h1>
       <div class="intro">
         <p>A Kaggle team entry that looks for 12 problems in knee MRI scans. It had to learn from written reports, because radiologists had labelled only 58 of the 4,407 knees.</p>
-        <p>I’m <b>Harshil Srivastav</b>. In a team of three, I did the models, the blending and the submissions.</p>
+        <p>I’m <b>Harshil Srivastav</b>. In a team of three, I built our 2.5D model and did the blending and the submissions.</p>
         <p class="cta"><a class="btn" href="#read">Read a report yourself</a></p>
       </div>
       <p class="result"><b>0.956</b> <span data-score-note>macro-AUC on the public leaderboard, with a rank blend of strong public notebooks. 1.0 is perfect and 0.5 is guessing.</span></p>
@@ -156,8 +156,8 @@
     <p class="fine">Each tick is 0.001.</p>
   </div>
   <div class="notes">
-    <div><h3>What I did</h3><p>I trained and scored our own models, blended the predictions and sent in the entries. Two teammates worked on labels, validation, speed and GPU runs. This was October 2026.</p></div>
-    <div><h3>What to be careful about</h3><p>0.956 belongs to a blend of public work, not to a model of ours. On the 58, the best run in our log reached 0.769. Most of our runs had trained on some of those same knees, so read the scores as steps and not as a final mark.</p><p>The rules on this page were our first pass. The better label table came later. Nothing here is for medical use.</p></div>
+    <div><h3>What I did</h3><p>I built our 2.5D model, a ConvNeXt that reads neighbouring MRI slices together from three directions. I also trained and scored our other models, blended predictions and sent in the entries. Two teammates worked on labels, validation, speed and GPU runs. This was October 2026.</p></div>
+    <div><h3>What to be careful about</h3><p>0.956 is the score of the public-model blend. On the 58, the best run in our log reached 0.769. Most of our runs had trained on some of those same knees, so read the scores as steps and not as a final mark.</p><p>The rules on this page were our first pass. The better label table came later. Nothing here is for medical use.</p></div>
   </div>
 </section>
 </main>

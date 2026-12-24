@@ -13,6 +13,7 @@ The column headed `gold_auc` in `levers.csv` mixes two different tests, so the p
 | 0.956 macro-AUC, public leaderboard | `README.md`, "Result", and `levers.csv` line 16 |
 | "a rank blend of strong public notebooks" | `levers.csv` line 16 (a 50/50 rank blend of two public models). `kaggle/nb7_versia12.ipynb`, first cell: "Everything attached is public". `kaggle/versia12-metadata.json`, `dataset_sources`: only public weight sets. `tools/make_versia11.py` calls the R7 leg `ours` in its variable names, and its own comment names it as another author's public model |
 | 1.0 is perfect, 0.5 is guessing | Definition of ROC-AUC |
+| Our 2.5D ConvNeXt, built by Harshil | `kaggle/nb4_train25d.ipynb` (`convnext_tiny`, three neighbouring slices as channels; sagittal, coronal and axial series), `README.md`, "Approach" 3 and "Team", and the project owner |
 | Team of three; models, blending, submissions | `README.md`, "Team" ("models, fusion, submissions") |
 | October 2026 | `README.md` line 3 |
 
