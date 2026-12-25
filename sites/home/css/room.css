@@ -79,7 +79,7 @@ html:not([data-at=home]):not([data-at=talk]) #lamp{display:none}
 /* ---------- opening ---------- */
 .skip{position:fixed;right:var(--side);bottom:20px;z-index:7;color:var(--soft);font-size:15px;opacity:0;visibility:hidden}
 .playing .skip{visibility:visible;opacity:1}.playing .skip:focus{outline:0}.over .skip{visibility:hidden}
-.opening .stop,.opening .stops{visibility:hidden!important}
+.opening .stop,.opening .stops,.opening #music{visibility:hidden!important}
 .playing #doors{display:none}
 
 /* ---------- phones ---------- */
@@ -285,3 +285,8 @@ html:not(.js) .names.js-only{display:none}
 }
 /* small laptops: the whole menu, the mark and the CV must fit */
 @media (min-width:1181px) and (max-width:1390px){.js .stops{gap:20px;font-size:14px}.js .stops ul{gap:clamp(12px,1.25vw,17px)}}
+/* ---------- music: off until asked for ---------- */
+#music{position:fixed;top:16px;right:18px;z-index:5;display:flex;align-items:center;gap:8px;min-height:38px;padding:0 13px 0 10px;border-radius:19px;background:rgba(9,8,11,.72);color:var(--soft);font-size:14.5px;line-height:20px;transition:color .2s,top .3s}
+#music b{font-weight:400}#music span{display:inline-block;width:1.6em;text-align:left}#music svg{width:18px;height:18px;fill:currentColor}#music path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+#music:hover{color:var(--cream)}#music[aria-pressed=true] svg,#music[aria-pressed=true] span{color:var(--amber)}
+@media (max-width:759px),(max-aspect-ratio:95/100){#music{top:8px;right:8px;width:44px;min-height:44px;padding:0;justify-content:center;border-radius:22px}#music b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[data-at=make] #music{top:86px}.js #lift .print{right:60px}}

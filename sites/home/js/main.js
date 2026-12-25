@@ -7,6 +7,7 @@ import { createWalk } from './walk.js';
 import { createFilm, bend } from './film.js';
 import { createObjects } from './objects.js';
 import { createFace } from './face.js';
+import { createMusic } from './music.js';
 
 const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const giveUp = e => { if (e) console.warn('The still version is shown:', e.message || e); root.classList.remove('js', 'opening'); };
@@ -26,7 +27,7 @@ async function boot() {
   const objects = createObjects({ stage, root: $('#doors'), label: $('#label'), invalidate, act });
   function act(a) { live.get(walk.at().stop?.id)?.act?.(a); }
   const lampButton = $('#lamp'), tell = on => { lampButton.setAttribute('aria-pressed', on); $('span', lampButton).textContent = on ? 'on' : 'off'; }; lampButton.addEventListener('click', () => act('lamp'));
-  const room = { tell, stage, walk, surfaces, still, size, invalidate, objects, go, stops: live };
+  const room = { tell, stage, walk, surfaces, still, size, invalidate, objects, go, stops: live, music: createMusic($('#music')) };
 
   /* ---------- stops, loaded when the walk comes near ---------- */
   const loading = new Map();
