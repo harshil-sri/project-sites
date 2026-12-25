@@ -4,6 +4,7 @@ Interactive showcase pages for my projects. Each folder in `sites/` is a self-co
 
 | Site | Live | Project |
 |---|---|---|
+| Main site, a room to walk through | https://www.harshil-sri.in | About me, with links to everything below |
 | ego-vision | https://ego.harshil-sri.in | [Code and reports](https://github.com/harshil-sri/ego-vision) |
 | DocForge, with MVSS-Net Lite | https://docforge.harshil-sri.in | [Code and reports](https://github.com/harshil-sri/mvss-net-lite) |
 | BackDown | https://backdown.harshil-sri.in | [Code and data](https://github.com/harshil-sri/BackDown) |

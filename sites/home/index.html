@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Harshil Srivastav | AI, machine learning and first-person vision</title>
+<meta name="description" content="AI and machine learning student in New Delhi, working on first-person vision. Walk through my room to see my research, my projects and me.">
+<link rel="canonical" href="https://www.harshil-sri.in/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://www.harshil-sri.in/">
+<meta property="og:site_name" content="Harshil Srivastav">
+<meta property="og:title" content="Harshil Srivastav: AI, machine learning and first-person vision">
+<meta property="og:description" content="AI and machine learning student in New Delhi, working on first-person vision. Walk through my room to see my research, my projects and me.">
+<meta property="og:image" content="https://www.harshil-sri.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A room at night in 3D: a lit shelf of small objects above a desk, with the name Harshil Srivastav.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://www.harshil-sri.in/","mainEntity":{"@type":"Person","name":"Harshil Srivastav","alternateName":"ハーシル","url":"https://www.harshil-sri.in/","description":"AI and machine learning student in New Delhi, working on first-person vision. Walk through my room to see my research, my projects and me.","sameAs":["https://github.com/harshil-sri","https://linkedin.com/in/harshil-sri","https://instagram.com/harshil_ai"]}}</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/DelaGothicOne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ShipporiAntiqueB1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/room.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<canvas id="room" aria-hidden="true"></canvas>
+
+<main>
+  <section id="home" class="stop" aria-label="Home">
+    <img class="plate" src="media/home-all.webp" loading="lazy" width="2400" height="1500" alt="A desk at night, built in 3D: numbered sticky notes, a lit shelf with seven small objects, a lamp, a monitor, a notebook, a barbell and a volleyball.">
+    <div class="words">
+      <h1><span>Harshil</span> <span>Srivastav</span></h1>
+      <p>I study AI and machine learning in New Delhi, and work on first-person vision.</p>
+      <p class="how js-only">Welcome to my room. <span class="wide">Scroll to walk around it, or click anything with a label.</span><span class="tall">Swipe up to walk around it, or tap a label.</span></p>
+      <p class="links"><a href="#make">Projects</a><a href="#see">Research</a><a href="Harshil-Srivastav-Research-CV.pdf">Research CV</a><a href="mailto:thisisharshil@gmail.com">thisisharshil@gmail.com</a></p>
+    </div>
+    <div class="tags js-only"></div>
+    <button class="cue js-only" type="button" data-next><span class="wide">Scroll to walk through my room</span><span class="tall">Swipe up</span><i aria-hidden="true"></i></button>
+  </section>
+
+  <section id="see" class="stop" aria-labelledby="see-h">
+    <img class="plate" src="media/stop-screen.webp" width="2400" height="1500" loading="lazy" alt="The desk from the front: a glowing monitor, a lamp, books, a notebook, a pair of glasses and a keyboard.">
+    <div class="words">
+      <h2 id="see-h"><span lang="ja">研究</span> Research</h2>
+      <div class="turns">
+        <article class="beat" id="me" data-n="0">
+          <h3>I work on computer vision, mostly first-person video.</h3>
+          <p>I am studying for a B.Tech in AI and ML at VIPS-TC, GGSIPU, in New Delhi, from 2024 to 2028.</p>
+          <p class="soft"><span lang="ja">見</span> means to see. It is an eye, <span lang="ja">目</span>, over a person’s legs, <span lang="ja">儿</span>. I read it as an eye that walks.</p>
+        </article>
+        <article class="beat" id="question" data-n="1">
+          <h3>What I am trying to find out</h3>
+          <p>A camera on your head sees your hands. I want to know what an assistant can understand from that, and when it should speak.</p>
+        </article>
+        <article class="beat" id="finding" data-n="2">
+          <h3>What I found</h3>
+          <p>In 114 hours of recordings, routine advice from instructors started while a part was going in, or a screw was turning, at about a third of the rate chance would give.</p>
+        </article>
+        <article class="beat" id="glasses-paper" data-n="3">
+          <h3>When should your glasses talk?</h3>
+          <p>A first-person video study. I designed and led it. Preprint submitted to SSRN, awaiting screening.</p>
+          <p class="links"><a href="https://ego.harshil-sri.in" target="_blank" rel="noopener">See the study</a><a href="https://github.com/harshil-sri/ego-vision" target="_blank" rel="noopener" aria-label="Code of the study">Code</a></p>
+        </article>
+        <article class="beat" id="forgery-paper" data-n="4">
+          <h3>Shortcut learning in forgery detection</h3>
+          <p>A detector can learn which collection an image came from instead of whether it was edited. Preprint on SSRN, under review.</p>
+          <p class="links"><a href="https://doi.org/10.2139/ssrn.7661822" target="_blank" rel="noopener">Read the preprint</a></p>
+        </article>
+        <article class="beat" id="work" data-n="5">
+          <h3>ML Research Intern, C-DAC Noida</h3>
+          <p>15 June to 31 July 2026. I worked on finding edits in documents.</p>
+          <p>I also have merged pull requests in OpenCV, OpenVINO, OpenCLIP and OpenReply.</p>
+        </article>
+      </div>
+    </div>
+    <ul class="names js-only" aria-label="Research">
+      <li><a href="#see" data-beat="0" aria-label="Who I am"><i>1</i><span>Who I am</span></a></li>
+      <li><a href="#question" data-beat="1" aria-label="The question"><i>2</i><span>The question</span></a></li>
+      <li><a href="#finding" data-beat="2" aria-label="What I found"><i>3</i><span>What I found</span></a></li>
+      <li><a href="#glasses-paper" data-beat="3" aria-label="Paper: glasses"><i>4</i><span>Paper: glasses</span></a></li>
+      <li><a href="#forgery-paper" data-beat="4" aria-label="Paper: forgery"><i>5</i><span>Paper: forgery</span></a></li>
+      <li><a href="#work" data-beat="5" aria-label="Internship and open source"><i>6</i><span>Internship and open source</span></a></li>
+    </ul>
+  </section>
+
+  <section id="make" class="stop" aria-labelledby="make-h">
+    <img class="plate" src="media/stop-shelf.webp" width="2400" height="1500" loading="lazy" alt="The shelf: a receipt under a magnifying glass, a small building cut open, a row of bars, a no-entry sign, a model of a knee, and three matches.">
+    <ul class="names" aria-label="Projects">
+      <li><a href="#ego-vision" data-beat="1">Ego Vision</a></li>
+      <li><a href="#docforge" data-beat="2">DocForge</a></li>
+      <li><a href="#quorum" data-beat="3">Quorum</a></li>
+      <li><a href="#backdown" data-beat="4">BackDown</a></li>
+      <li><a href="#sanchar" data-beat="5">Sanchar</a></li>
+      <li><a href="#knee" data-beat="6">RSNA Knee</a></li>
+      <li><a href="#prometheus" data-beat="7">Prometheus</a></li>
+    </ul>
+    <div class="words">
+      <div class="beat first" data-n="0">
+        <h2 id="make-h"><span lang="ja">作品</span> Projects</h2>
+        <p>Some of the projects I made. Keep scrolling to see each one, or pick a name below.</p>
+      </div>
+      <article class="beat ego" id="ego-vision" data-n="1" aria-labelledby="ego-vision-h">
+        <h3 id="ego-vision-h">Ego Vision</h3>
+        <p class="line"><span>When</span> <span>should</span> <span>your</span> <span>glasses</span> <span>talk</span> <span>to</span> <span>someone</span> <span>whose</span> <span>hands</span> <span>are</span> <span>busy?</span></p>
+        <p class="mine"><b>My part</b> I designed and led the study.</p>
+        <p class="links"><a href="https://ego.harshil-sri.in" target="_blank" rel="noopener" aria-label="Open the site of Ego Vision">Open the site</a><a href="https://github.com/harshil-sri/ego-vision" target="_blank" rel="noopener" aria-label="Code of Ego Vision">Code</a></p>
+      </article>
+      <article class="beat" id="docforge" data-n="2" aria-labelledby="docforge-h">
+        <h3 id="docforge-h">DocForge</h3>
+        <p class="line">It finds which part of a scanned receipt or document was changed.</p>
+        <p class="mine"><b>My part</b> I designed, built and trained its model, MVSS-Net Lite, during my internship at C-DAC Noida. It builds on the published MVSS-Net.</p>
+        <p class="links"><a href="https://docforge.harshil-sri.in" target="_blank" rel="noopener" aria-label="Open the site of DocForge">Open the site</a><a href="https://github.com/harshil-sri/mvss-net-lite" target="_blank" rel="noopener" aria-label="Code of DocForge">Code</a></p>
+      </article>
+      <article class="beat" id="quorum" data-n="3" aria-labelledby="quorum-h">
+        <h3 id="quorum-h">Quorum</h3>
+        <p class="line">It answers on a phone first and wakes a laptop only when the phone’s replies do not match.</p>
+        <p class="mine"><b>My part</b> In a team of five, I built the backend and the dashboard. Top 5 of 65 teams, Qualcomm national hackathon, July 2026.</p>
+        <p class="links"><a href="https://quorum.harshil-sri.in" target="_blank" rel="noopener" aria-label="Open the site of Quorum">Open the site</a><a href="https://github.com/harshil-sri/Quorum-qualcomm-hack" target="_blank" rel="noopener" aria-label="Code of Quorum">Code</a></p>
+      </article>
+      <article class="beat" id="backdown" data-n="4" aria-labelledby="backdown-h">
+        <h3 id="backdown-h">BackDown</h3>
+        <p class="line">Do AI models keep a right answer when you push back?</p>
+        <p class="mine"><b>My part</b> In a team of three, I built the test harness, grading pipeline, medical question set and labelling site.</p>
+        <p class="links"><a href="https://backdown.harshil-sri.in" target="_blank" rel="noopener" aria-label="Open the site of BackDown">Open the site</a><a href="https://github.com/harshil-sri/BackDown" target="_blank" rel="noopener" aria-label="Code of BackDown">Code</a></p>
+      </article>
+      <article class="beat" id="sanchar" data-n="5" aria-labelledby="sanchar-h">
+        <h3 id="sanchar-h">Sanchar Sanganaka</h3>
+        <p class="line">It watches a network for attacks from the far side of a one-way link.</p>
+        <p class="mine"><b>My part</b> I led a team of six. Smart India Hackathon 2026, result pending.</p>
+        <p class="links"><a href="https://sanchar.harshil-sri.in" target="_blank" rel="noopener" aria-label="Open the site of Sanchar Sanganaka">Open the site</a><a href="https://github.com/harshil-sri/SIH-2026" target="_blank" rel="noopener" aria-label="Code of Sanchar Sanganaka">Code</a></p>
+      </article>
+      <article class="beat" id="knee" data-n="6" aria-labelledby="knee-h">
+        <h3 id="knee-h">RSNA Knee</h3>
+        <p class="line">A Kaggle entry that looks for 12 problems in knee MRI scans.</p>
+        <p class="mine"><b>My part</b> In a team of three, I built our 2.5D model and did the blending and submissions. Our best public leaderboard score, 0.956 macro-AUC, came from a blend of public notebooks.</p>
+        <p class="links"><a href="https://knee.harshil-sri.in" target="_blank" rel="noopener" aria-label="Open the site of RSNA Knee">Open the site</a><a href="https://github.com/harshil-sri/rsna-knee" target="_blank" rel="noopener" aria-label="Code of RSNA Knee">Code</a></p>
+      </article>
+      <article class="beat" id="prometheus" data-n="7" aria-labelledby="prometheus-h">
+        <h3 id="prometheus-h">Prometheus</h3>
+        <p class="line">A lab that attacks its own fraud detector, retrains it, and checks if that helped.</p>
+        <p class="mine"><b>My part</b> I led a team of five, for the Mastercard Innovation Challenge.</p>
+        <p class="links"><a href="https://prometheus.harshil-sri.in" target="_blank" rel="noopener" aria-label="Open the site of Prometheus">Open the site</a><a href="https://github.com/harshil-sri/prometheus" target="_blank" rel="noopener" aria-label="Code of Prometheus">Code</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="every-day" class="stop big2" aria-labelledby="every-day-h">
+    <img class="plate" src="media/stop-notes.webp" width="2400" height="1500" loading="lazy" alt="A wall of a hundred sticky notes, numbered 1 to 100 in rows of ten.">
+    <div class="words">
+      <h2 id="every-day-h"><span lang="ja">毎日</span> 100 days</h2>
+      <p class="intro">My 100-day challenge, October to December.</p>
+    </div>
+    <img class="plate" src="media/days.webp" width="1920" height="1080" loading="lazy" alt="Me from behind, studying at my real desk, with numbered sticky notes on the wall beside me.">
+    <div class="words real">
+      <p class="intro">This is the real wall, with me in front of it.</p>
+    </div>
+  </section>
+
+  <section id="japanese" class="stop" aria-labelledby="japanese-h">
+    <img class="plate" src="media/stop-desk.webp" width="2400" height="1500" loading="lazy" alt="The desk from above. An open notebook: the left page is full of practice characters, the right page is empty.">
+    <div class="words">
+      <h2 id="japanese-h"><span lang="ja">日本語</span> Japanese</h2>
+      <p>I am learning Japanese. I sat JLPT N5 in December 2026, and the result is pending.</p>
+      <p>In katakana my name is <span lang="ja" data-kana>ハーシル</span>.</p>
+      <p class="js-only">The right page is yours.</p>
+      <p class="links js-only"><a href="#japanese" data-beat="1"><span lang="ja">書こう</span> Let’s write</a></p>
+    </div>
+    <div class="page js-only" role="img" aria-label="The empty page of the notebook. Draw on it with a mouse or a finger."></div>
+    <div class="write js-only" role="group" aria-label="Write a character">
+      <div class="now"><b class="char" lang="ja">日</b><p><span class="mean">nichi, day</span><span class="heard" aria-live="polite"></span></p></div>
+      <ul class="pick"></ul>
+      <div class="tools"><button type="button" data-b="show">Show me</button><button type="button" data-b="clear">Clear</button><button type="button" data-b="next">Next</button></div>
+      <p class="credit">Stroke data: <a href="https://kanjivg.tagaini.net">KanjiVG</a>, Ulrich Apel, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+    </div>
+  </section>
+
+  <section id="lift" class="stop big2" aria-labelledby="lift-h">
+    <img class="plate" src="media/stop-floor.webp" width="2400" height="1500" loading="lazy" alt="The floor under the desk: a loaded barbell and a volleyball.">
+    <div class="words">
+      <h2 id="lift-h"><span lang="ja">筋トレ</span> Gym</h2>
+      <p class="streak"><b>40 weeks</b> in a row, and counting</p>
+      <p class="bars" role="img" aria-label="One bar for each of the 40 weeks. The taller the bar, the more workouts that week."><i style="--n:4"></i><i style="--n:4"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:5"></i><i style="--n:4"></i><i style="--n:6"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:6"></i><i style="--n:5"></i><i style="--n:2"></i><i style="--n:6"></i><i style="--n:5"></i><i style="--n:4"></i><i style="--n:2"></i><i style="--n:5"></i><i style="--n:4"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:6"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:4"></i><i style="--n:3"></i><i style="--n:5"></i><i style="--n:5"></i><i style="--n:4"></i><i style="--n:1"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:3"></i><i style="--n:1"></i><i style="--n:4"></i><i style="--n:3"></i><i style="--n:3"></i></p>
+      <p class="links js-only"><button type="button" data-lift>Lift</button><button type="button" data-off>Take the plates off</button></p>
+      <p class="fact">I log every lift in <a href="https://opengym.ch" target="_blank" rel="noopener">openGym</a>, an open-source gym tracker. I host my own copy with Docker.</p>
+      <p class="fact">I run too. For my 20th birthday I ran 20 km on <a href="https://www.strava.com/athletes/97787348" target="_blank" rel="noopener">Strava</a>, then one more to make it a half marathon.</p>
+      <span class="unseen" data-said aria-live="polite"></span>
+    </div>
+    <img class="print" src="media/gym.webp" width="720" height="960" loading="lazy" alt="Harshil in a gym mirror, one arm flexed.">
+  </section>
+
+  <section id="read" class="stop big2" aria-labelledby="read-h">
+    <img class="plate" src="media/stop-board-real.webp" width="2400" height="1500" loading="lazy" alt="My framed board of nine manga panels from Jujutsu Kaisen and Haikyu!!.">
+    <div class="board js-only" aria-hidden="true"></div>
+    <div class="words">
+      <h2 id="read-h"><span lang="ja">漫画</span> Manga</h2>
+      <p>I love anime and manga.</p>
+      <p class="real">This is the actual board on my wall.</p>
+      <p class="soft">The panels are from Jujutsu Kaisen and Haikyu!!, and Haikyu!! explains the volleyball.</p>
+    </div>
+  </section>
+
+  <section id="teach" class="stop big2" aria-labelledby="teach-h">
+    <img class="plate" src="media/stop-phone.webp" width="2400" height="1500" loading="lazy" alt="A phone on a small stand on the desk, next to a pair of glasses.">
+    <button class="tap js-only" type="button"></button>
+    <div class="words">
+      <h2 id="teach-h"><span lang="ja">教える</span> Teaching</h2>
+      <div class="turns">
+        <div class="beat" data-n="0">
+          <p class="intro">I explain AI out loud. This is from one of my reels.</p>
+          <p class="say" aria-label="What I say in the clip"><span data-a=".3" data-b="2.55">“Are you a student and can’t afford to go abroad?</span> <span data-a="2.55" data-b="4.9">This internship sponsors you a flight,</span> <span data-a="4.9" data-b="7.6">a room and a thousand dollars every month.”</span></p>
+          <p class="links js-only"><button type="button" data-sound>Play with sound</button><button type="button" data-play>Pause</button></p>
+        </div>
+        <div class="beat" id="instagram" data-n="1">
+          <h3>@harshil_ai</h3>
+          <p class="intro">I teach AI and machine learning on Instagram, one idea at a time.</p>
+          <p class="links"><a href="https://instagram.com/harshil_ai" target="_blank" rel="noopener">Open my Instagram</a><button type="button" class="js-only" data-again>Watch the clip</button></p>
+          <div class="more">
+            <p>I also write free guides on Python, machine learning, research papers and internships at <a href="https://guides.harshil-sri.in" target="_blank" rel="noopener">guides.harshil-sri.in</a>.</p>
+            <p>I am Vice President of AARVAK VSE&amp;T, my college tech society, since December 2026.<span class="was"> I was Technical Head before that.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="talk" class="stop" aria-labelledby="talk-h">
+    <img class="plate" src="media/home-screen.webp" width="2400" height="1500" loading="lazy" alt="The same room with the lamp off. Only the monitor glows.">
+    <div class="words">
+      <h2 id="talk-h"><span lang="ja">連絡</span> Let’s talk</h2>
+      <p>Research, internships, Japanese or a manga you think I should read. Write to me.</p>
+      <p class="links post"><a class="mail" href="mailto:thisisharshil@gmail.com">thisisharshil@gmail.com</a><button type="button" class="js-only" data-copy="thisisharshil@gmail.com">Copy email</button></p>
+      <p class="links"><a href="Harshil-Srivastav-Research-CV.pdf">Research CV</a><a href="https://github.com/harshil-sri" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/harshil-sri" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/harshil_ai" target="_blank" rel="noopener">Instagram</a></p>
+      <p class="out js-only"><button type="button" data-lamp>Turn the lamp off</button></p>
+      <span class="unseen" data-said aria-live="polite"></span>
+    </div>
+    <div class="bye">
+      <p class="big"><span lang="ja">またね</span> See you.</p>
+      <p class="links js-only"><a href="#home">Back to the room</a><button type="button" data-lamp>Lamp on</button></p>
+    </div>
+  </section>
+</main>
+
+<nav class="stops" aria-label="Stops">
+  <ul>
+    <li><a href="#see"><b lang="ja">研究</b> Research</a></li>
+    <li><a href="#make"><b lang="ja">作品</b> Projects</a></li>
+    <li><a href="#every-day"><b lang="ja">毎日</b> 100 days</a></li>
+    <li><a href="#lift"><b lang="ja">筋トレ</b> Gym</a></li>
+    <li><a href="#read"><b lang="ja">漫画</b> Manga</a></li>
+    <li><a href="#teach"><b lang="ja">教える</b> Teaching</a></li>
+    <li><a href="#talk"><b lang="ja">連絡</b> Contact</a></li>
+  </ul>
+  <button class="next js-only" type="button" data-next></button>
+  <a class="me" href="#home" aria-label="Harshil Srivastav, back to the room">Harshil Srivastav</a>
+  <button id="lamp" class="js-only" type="button" aria-pressed="true">Lamp <span>on</span></button>
+  <a class="cv" href="Harshil-Srivastav-Research-CV.pdf">Research CV</a>
+</nav>
+
+<div id="doors" class="js-only"></div>
+<div id="label" class="js-only" aria-hidden="true"></div>
+<button class="skip js-only" type="button">Skip</button>
+<div id="track" aria-hidden="true"></div>
+
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
