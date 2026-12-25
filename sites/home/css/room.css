@@ -62,7 +62,7 @@ html:not(.js) .stops{padding:24px var(--side);display:flex;flex-wrap:wrap;gap:16
 .js .stops ul{margin-right:auto}.js .stops>*{line-height:20px}
 .stops li>*{padding:10px 0;display:block}.stops :focus-visible{outline-offset:1px}
 .stops [aria-current]{color:var(--amber)}
-.me{font-family:var(--big)}
+.me{font-family:var(--big)}.stops .me{display:flex;align-items:center;gap:10px}.me svg{width:27px;height:24px;flex:none;transition:transform .25s}.me:hover svg{transform:translateY(-2px)}
 [data-at=home] .me,[data-at=home] .cv,[data-at=talk] .cv,html:not([data-at]) .me,html:not([data-at]) .cv{display:none}
 html:not([data-at=home]):not([data-at=talk]) #lamp{display:none}
 .stops .cv{border-bottom:1.5px solid var(--amber);padding-bottom:3px}
@@ -248,7 +248,7 @@ html:not(.js) .names.js-only{display:none}
 .js #teach .turns{min-height:58vh}.js #teach .beat{inset:0 auto auto 0;width:100%;display:grid;gap:clamp(8px,1.7vh,20px);justify-items:start}
 #teach h3{font-size:clamp(30px,min(4vw,7vh),72px)}
 .js #teach .more{margin-top:.6em}
-@media (min-width:760px) and (max-width:1180px){.tags .less{display:none}.next,.js .stops .me{display:none}}
+@media (min-width:760px) and (max-width:1180px){.tags .less{display:none}.next{display:none}}
 @media (max-width:759px),(max-aspect-ratio:95/100){
   .wide{display:none}.tall{display:inline}.next{display:none}
   .tags a{font-size:12.5px;padding:3px 8px 4px 7px;gap:6px}.tags a::before{width:6px;height:6px}.tags a::after{inset:-11px -5px}
@@ -269,7 +269,7 @@ html:not(.js) .names.js-only{display:none}
 .js #lift .print{position:absolute;left:39%;top:clamp(90px,23vh,240px);width:clamp(104px,9.2vw,168px);transform:rotate(3deg);transition:opacity .25s;pointer-events:none}.js #lift.up .print{opacity:0}
 @media (max-width:759px),(max-aspect-ratio:95/100){.js #lift .print{left:auto;right:var(--side);top:14px;width:92px;padding:5px 5px 14px}}
 @media (max-width:759px),(max-aspect-ratio:95/100){.js .stops ul{font-size:clamp(9.5px,2.75vw,12px);letter-spacing:-.01em}.js .stops b{font-size:13px}#lamp{bottom:284px}#lift .links{text-shadow:0 0 3px #000,0 0 9px #000,0 0 16px #000}}
-@media (min-width:760px) and (max-width:1700px){.js .stops .me{display:none}}
+@media (min-width:760px) and (max-width:1700px){.me span{display:none}}
 @media (max-width:759px),(max-aspect-ratio:95/100){#teach .more{font-size:14px;line-height:1.34;gap:4px}#teach .beat .intro{font-size:16px;line-height:1.35}}
 @media (min-width:760px) and (max-width:1180px){.js #lift .print{left:43%}}
 /* short phones: what is left of the screen between the browser's own bars */
@@ -283,3 +283,5 @@ html:not(.js) .names.js-only{display:none}
   #teach .beat[data-n="0"] .intro,#teach .words>.intro{display:none}
   .js #talk h2+p{visibility:hidden}.js #talk .links{font-size:14.5px;gap:0 11px}#teach .say{font-size:16px;line-height:1.35}
 }
+/* small laptops: the whole menu, the mark and the CV must fit */
+@media (min-width:1181px) and (max-width:1390px){.js .stops{gap:20px;font-size:14px}.js .stops ul{gap:clamp(12px,1.25vw,17px)}}
