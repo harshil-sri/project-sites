@@ -58,12 +58,15 @@ export function createStage(canvas) {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.DYNAMIC_DRAW); };
   const common = (u, P) => { const v = P.view, D = canvas.width / size.W, end = size.tall ? Math.min(size.P, v.y + v.end * v.S / size.ratio) : size.P + 6 - (v.foot || 0); gl.uniform2f(u.win, size.W, size.H); gl.uniform4f(u.view, v.x, v.y, v.S, v.S / size.ratio); gl.uniform4f(u.edge, v.left, Math.min(v.S * .16, 300), end - (size.tall ? size.P * .15 : v.foot ? 46 : 74), end); gl.uniform1f(u.light, P.light ?? 1); gl.uniform1f(u.alpha, P.alpha ?? 1); return D; };
   const shot = texture(null, false);
+  let fine = 1;
   return {
+    /* how finely the canvas is drawn: 1 is every pixel, less only while the camera moves on a machine that cannot keep up */
+    get fine() { return fine; }, set fine(v) { if (v === fine) return; fine = v; this.resize(); },
     /* the picture on screen right now, kept for a crossfade: call snap() straight after draw() */
     snap() { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shot.t); gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGB, 0, 0, canvas.width, canvas.height, 0); },
     over(alpha, z = 1) { const u = snapped.u, w = size.W * z, h = size.H * z; gl.useProgram(snapped.p); gl.uniform2f(u.win, size.W, size.H); gl.uniform4f(u.view, (size.W - w) / 2, (size.H - h) / 2, w, h); gl.uniform1f(u.alpha, alpha); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shot.t); gl.uniform1i(u.tex, 0); put(QUAD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0); },
     gl, texture, load, none,
-    resize() { const D = Math.min(devicePixelRatio || 1, 2, 2560 / size.W), w = Math.round(size.W * D), h = Math.round(size.H * D); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } },
+    resize() { const D = Math.min(devicePixelRatio || 1, 2, 2560 / size.W) * fine, w = Math.round(size.W * D), h = Math.round(size.H * D); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } },
     draw(plates) {
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT);
       for (const P of plates) {

@@ -55,7 +55,7 @@ export async function createFace(room) {
     g.shadowBlur = 0; screen.tex.set(cv); room.invalidate(); };
   const full = () => { seen.w = 99; seen.frame = 1; draw(); };
   /* once a frame. at: where the walk is. Away from See the character puts itself together again. */
-  let again = 0, last = '';
+  let again = 0, last = '', drawn = 0;
   function tick(t, dt, at) {
     if (!rig) return; const s = Math.min(dt, 60) / 1000, here = at.stop?.id === 'see', next = at.leg && (at.leg.from.id === 'see' || at.leg.to.id === 'see'), home = next && (at.leg.from.id === 'home' || at.leg.to.id === 'home');
     if (here) { M.hold += s; } else M.hold = next && !home ? M.hold : 0;
@@ -64,7 +64,7 @@ export async function createFace(room) {
     if (room.still) M.out = want; else M.out = clamp(M.out + clamp(want - M.out, -s / .55, s / 1.5));
     if (here || next) { const d = M.to - M.u, v = room.still ? d / Math.max(s, .001) : clamp(d * 3.4, -2.1, 2.1); M.u = Math.abs(d) < .002 ? M.to : M.u + v * s; const g0 = room.still ? 0 : smooth(clamp(Math.abs(v) / .55)); M.go += (g0 - M.go) * Math.min(1, s * 12); if (M.go < .004) M.go = 0; }
     if (here && M.out === 1 && !room.still) { M.blink -= s; if (M.blink < -.24) M.blink = 2.6 + 2.2 * Math.abs(Math.sin(t)); const b = -M.blink; M.lid = b < 0 ? 1 : b < .06 ? .5 : b < .15 ? 0 : .5; for (const i of [0, 1]) { const d = M.aim[i] - M.look[i]; M.look[i] = Math.abs(d) < .004 ? M.aim[i] : M.look[i] + d * Math.min(1, s * 7); } } else M.lid = 1;
-    const k = [M.out, M.u, M.go, M.lid, ...M.look, seen.w, seen.frame].map(v => v.toFixed(3)).join(); if (k !== last) { last = k; draw(); }
+    const k = [M.out, M.u, M.go, M.lid, ...M.look, seen.w, seen.frame].map(v => v.toFixed(3)).join(); if (k !== last && t - drawn > .012) { last = k; drawn = t; draw(); }   // 60 a second is plenty, also on a 144 Hz monitor
   }
   return { seen, draw, full, tick, walk: M, rig: async () => { rig ??= await json('data/rig.json').then(r => { L = r.left.map(q => bind(q, r.spineL)); R = r.right.map(q => bind(q, r.spineR)); return r; }); },
     look(x, y) { M.aim = [clamp(x, -1, 1), clamp(y, -1, 1)]; }, blink() { if (M.out === 1) M.blink = 0; }, again() { if (!again && !room.still) { again = .001; seen.w = 0; seen.frame = 0; M.out = 0; } else M.blink = 0; }, still() { again = 0; seen.w = 99; seen.frame = 1; } };

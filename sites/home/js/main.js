@@ -112,16 +112,22 @@ async function boot() {
   room.face = await createFace(room); if (!play) room.face.full();
 
   let lastY = -1, was = null;
+  /* a slow machine draws the moving camera a little coarser, so it stays smooth; at every stop the picture is sharp again. */
+  const pace = { fine: 1, sum: 0, n: 0, busy: false };
+  function keepPace(dt, moving) {
+    if (!moving || !pace.busy || dt > 250) { pace.busy = moving; return; }
+    pace.sum += dt; if (++pace.n < 12) return; if (pace.sum / pace.n > 21) pace.fine = Math.max(.55, pace.fine - .225); pace.sum = pace.n = 0;
+  }
   gsap.ticker.lagSmoothing(0); gsap.ticker.add((t, dt) => {
     walk.lenis?.raf(t * 1000); if (scrollY !== lastY) { lastY = scrollY; dirty = true; arrive(); tellNext(); }
     const e = 1 - Math.exp(-dt / 160); for (const k of ['x', 'y']) { const d = drift['t' + k] - drift[k]; if (Math.abs(d) > .002) { drift[k] += d * e; dirty = true; } }
     if (still && Math.abs(fade.to - fade.k) > .001) { fade.k = fade.to > fade.k ? Math.min(1, fade.k + dt / 260) : Math.max(0, fade.k - dt / 260); dirty = true; }
     room.face.tick(t, dt, walk.at()); for (const S of live.values()) if (S.tick?.(t, dt)) dirty = true;
-    if (!dirty) return; dirty = false; const r = walk.resting(); if (r && r !== was) { was = r; prime(); } else if (!r) was = null; render(); });
+    if (!dirty) return; dirty = false; const r = walk.resting(); if (r && r !== was) { was = r; prime(); } else if (!r) was = null; keepPace(dt, !r); stage.fine = r ? 1 : pace.fine; render(); });
   if (matchMedia('(hover:hover)').matches && !still) addEventListener('pointermove', e => { drift.tx = -(e.clientX / size.W * 2 - 1); drift.ty = -(e.clientY / size.H * 2 - 1); }, { passive: true });
   const upright = size.tall, onsize = () => { measure(); if (size.tall !== upright) return location.reload();      // the other set of pictures
     stage.resize(); walk.layout(); for (const S of live.values()) S.resize?.(); invalidate(); }; addEventListener('resize', onsize); document.fonts.ready.then(onsize);
-  window.__room = { room, walk, films, drift, render, get state() { const a = walk.at(); return a.stop ? { stop: a.stop.id, q: a.q } : { leg: a.leg.leg, p: a.p, shown: films[a.leg.leg]?.shown }; } };
+  window.__room = { pace, room, walk, films, drift, render, get state() { const a = walk.at(); return a.stop ? { stop: a.stop.id, q: a.q } : { leg: a.leg.leg, p: a.p, shown: films[a.leg.leg]?.shown }; } };
 
   const first = await need(begin.stop); /* while the opening plays only the bytes are fetched; decoding would cost it frames */
   const ahead = () => { room.ahead = order.slice(0, 3).filter(s => s !== begin.stop).map(s => Object.assign(new Image(), { src: `media/${size.tall ? s.tall : s.still}.webp` })); if (!still && !size.tall && FILMS[walk.legs[0]]) film(walk.legs[0]).fetch().catch(() => {}); };
