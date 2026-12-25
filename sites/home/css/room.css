@@ -285,7 +285,7 @@ html:not(.js) .names.js-only{display:none}
 }
 /* small laptops: the whole menu, the mark and the CV must fit */
 @media (min-width:1181px) and (max-width:1390px){.js .stops{gap:20px;font-size:14px}.js .stops ul{gap:clamp(12px,1.25vw,17px)}}
-/* ---------- music: off until asked for ---------- */
+/* ---------- music ---------- */
 #music{position:fixed;top:16px;right:18px;z-index:5;display:flex;align-items:center;gap:8px;min-height:38px;padding:0 13px 0 10px;border-radius:19px;background:rgba(9,8,11,.72);color:var(--soft);font-size:14.5px;line-height:20px;transition:color .2s,top .3s}
 #music b{font-weight:400}#music span{display:inline-block;width:1.6em;text-align:left}#music svg{width:18px;height:18px;fill:currentColor}#music path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
 #music:hover{color:var(--cream)}#music[aria-pressed=true] svg,#music[aria-pressed=true] span{color:var(--amber)}
