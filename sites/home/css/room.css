@@ -145,7 +145,7 @@ html:not(.js) .beat{display:grid;gap:10px;margin-bottom:26px}html:not(.js) .beat
 .big2 p{color:#ded6ca}.big2 .links{color:var(--cream)}
 .links button{border-bottom:1.5px solid var(--amber);padding-bottom:3px;transition:color .2s}.links button:hover{color:var(--amber)}.links button[hidden]{display:none}
 #lift h2+p,#read h2+p,#teach .intro{color:var(--cream);font-size:1.1em}
-.js #lift .words{bottom:var(--low,34%);width:min(30vw,520px);display:grid;gap:clamp(6px,1.2vh,14px);opacity:var(--say,1)}
+.js #lift .words{bottom:var(--low,34%);width:min(30vw,520px);display:grid;gap:clamp(6px,1.2vh,14px)}
 #lift [data-lift]{color:var(--amber);font-size:1.15em;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#lift .links{align-items:baseline}#lift .soft{font-size:.92em;max-width:34ch}
 
 .js #every-day .words{top:clamp(40px,10.5vh,130px);width:min(24vw,470px);display:grid;gap:1.05em}#every-day .intro{color:var(--cream);font-size:1.1em;line-height:1.4}

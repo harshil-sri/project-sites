@@ -48,7 +48,6 @@ export default async function lift(room, { s, el, spots }) {
       if (k < 1) P.over = [{ base: pics[now], view, alpha: k }]; else P.base = pics[now];
       if (f > 0) { if (film) { film.seek(f); if (film.shown >= 0) { P.video = film.tex; P.k = { video: 1 }; } } else if (still) { const p = tall ? tops[11] : tops[0]; if (p) P.over = [{ base: p, view, alpha: f / TOP }]; } else { const p = tops[clamp(Math.round((f - 1) / 2), 0, 11)]; if (p && f >= .5) P.base = p; } }
       return P; },
-    beat(at, inn) { const a = inn < 1 ? 1 : clamp(1 - (Math.abs(at - mid) - .2) / .25); el.style.setProperty('--say', a.toFixed(3)); },
     tick(_, dt) { let go = false; if (k < 1) { k = Math.min(1, k + dt / (still ? 220 : 80)); go = true; } if (shake.t < .6) { shake.t += dt / 1000; go = true; } if (act) { move(Math.min(dt, 50)); go = true; } return go; }
   };
 }
