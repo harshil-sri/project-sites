@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deep Voice Defender: is this voice real?</title>
+<meta name="description" content="Play two voices, guess which one is AI, and see what the detector said. By Harshil Srivastav, lead developer in a team of two.">
+<meta name="theme-color" content="#04100f">
+<link rel="canonical" href="https://deepvoice.harshil-sri.in/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deepvoice.harshil-sri.in/">
+<meta property="og:title" content="Is this voice real?">
+<meta property="og:description" content="Deep Voice Defender listens to a voice note and says real, fake or uncertain. By Harshil Srivastav.">
+<meta property="og:image" content="https://deepvoice.harshil-sri.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A strip of sound film and a meter with three zones: real, uncertain, fake.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/boldonse.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="boot.js"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="data.js" defer></script>
+<script src="film.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#more">Skip to the 24 clips</a>
+<div class="hero" id="top">
+  <header>
+    <a class="lockup" href="#top" aria-label="Deep Voice Defender, back to top"><svg class="mark" aria-hidden="true" viewBox="0 0 64 64"><path fill="#eef3e6" fill-rule="evenodd" d="M7 3h50a4 4 0 0 1 4 4v50a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM10 8v6h8V8zm18 0v6h8V8zm18 0v6h8V8zM10 50v6h8v-6zm18 0v6h8v-6zm18 0v6h8v-6zM3 30.500v3c8 0 8 9 14 9s6-6 10-6 5 9 12 9 7-9 11-11 6-1 11-1v-3c-5 0-7 1-11-1s-4-11-11-11-8 9-12 9-4-6-10-6-6 9-14 9z"/><path class="ndl" fill="#ef4a2c" d="M29.500 61 45.200 15.500l4 1.400L36.500 61z"/></svg><span>Deep Voice Defender</span></a>
+    <nav aria-label="Links"><a href="https://github.com/harshil-sri/deep-voice-defender">Code</a><a class="long" href="https://harshil-sri.in">Harshil Srivastav</a></nav>
+  </header>
+  <main class="bench">
+    <div class="intro">
+      <h1>Is this voice real?</h1>
+      <p>Deep Voice Defender listens to a voice note and says real, fake or uncertain. <span>Harshil Srivastav, lead developer in a team of two.</span></p>
+    </div>
+    <noscript><div class="nojs"><p><b>This page needs JavaScript for the film and the needle.</b> You can still listen to the two voices.</p>
+      <p>Strip A <audio controls preload="none" src="audio/a-1.mp3"></audio></p><p>Strip B <audio controls preload="none" src="audio/b-1.mp3"></audio></p>
+      <p>The answer: A is an AI voice and B is a person. As recorded, the detector got both right.</p></div></noscript>
+    <div class="strips">
+      <section class="strip" data-s="a" aria-label="Strip A">
+        <button type="button" class="play" aria-label="Play strip A"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="i-play" d="M13 8.500v23L32 20z"/><path class="i-stop" d="M11 9h6.500v22H11zm11.500 0H29v22h-6.500z"/></svg></button>
+        <div class="film"><canvas aria-hidden="true"></canvas><p class="tape" hidden><b></b><span></span></p></div>
+        <div class="ask"><strong class="letter">A</strong><span class="q">Who is it?</span><button type="button" class="pick" data-g="real" aria-label="Strip A is a person">Person</button><button type="button" class="pick" data-g="fake" aria-label="Strip A is AI">AI</button><button type="button" class="show" aria-label="Show me the answer for strip A">Show me</button></div>
+        <p class="said" tabindex="-1" hidden></p>
+      </section>
+      <section class="strip" data-s="b" aria-label="Strip B">
+        <button type="button" class="play" aria-label="Play strip B"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="i-play" d="M13 8.500v23L32 20z"/><path class="i-stop" d="M11 9h6.500v22H11zm11.500 0H29v22h-6.500z"/></svg></button>
+        <div class="film"><canvas aria-hidden="true"></canvas><p class="tape" hidden><b></b><span></span></p></div>
+        <div class="ask"><strong class="letter">B</strong><span class="q">Who is it?</span><button type="button" class="pick" data-g="real" aria-label="Strip B is a person">Person</button><button type="button" class="pick" data-g="fake" aria-label="Strip B is AI">AI</button><button type="button" class="show" aria-label="Show me the answer for strip B">Show me</button></div>
+        <p class="said" tabindex="-1" hidden></p>
+      </section>
+    </div>
+    <div class="desk">
+      <div class="meter"><img src="img/meter.webp" width="1200" height="950" alt="A meter with three zones: real, uncertain, fake."><svg viewBox="0 0 960 760" aria-hidden="true"><defs><clipPath id="face"><polygon/></clipPath></defs><g clip-path="url(#face)"><polygon class="sh"/><polygon class="nd"/></g></svg></div>
+      <p class="read" role="status"><b>Play a strip, then pick.</b><span>The needle waits for your answer.</span></p>
+      <p class="lab" id="lab">Now rough up the sound</p>
+      <div class="switch hero-switch" role="group" aria-label="Sound condition for both strips"><button type="button" data-c="0" aria-pressed="true">As recorded</button><button type="button" data-c="1" aria-pressed="false">Compressed</button><button type="button" data-c="2" aria-pressed="false">Phone line</button><button type="button" data-c="3" aria-pressed="false">Noise</button><button type="button" data-c="4" aria-pressed="false">Compressed + noise</button></div>
+    </div>
+  </main>
+  <a class="cue" href="#more"><span class="score" role="status" hidden></span><span>All 24 clips below</span><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1v17M1.500 12.500 7 18l5.500-5.500"/></svg></a>
+</div>
+
+<div class="run" aria-hidden="true"><canvas></canvas></div>
+
+<section class="more wrap" id="more" aria-labelledby="h-more">
+  <div class="head"><h2 id="h-more">All 24 clips. Change them at once.</h2>
+  <p>Twelve real voices and twelve fake ones from ASVspoof 2019, drawn at random before any were scored. Strips A and B are clips 20 and 22. Each label is the detector's answer. This older test shares sources with some of the training data, so expect real life to be harder.</p></div>
+  <div class="switch all-switch" role="group" aria-label="Sound condition for all 24 clips"><button type="button" data-c="0" aria-pressed="true">As recorded</button><button type="button" data-c="1" aria-pressed="false">Compressed</button><button type="button" data-c="2" aria-pressed="false">Phone line</button><button type="button" data-c="3" aria-pressed="false">Noise</button><button type="button" data-c="4" aria-pressed="false">Compressed + noise</button></div>
+  <div class="racks">
+    <div class="rack" data-t="real"><h3>12 real voices</h3><p class="count"></p><ul></ul></div>
+    <div class="rack" data-t="fake"><h3>12 fake voices</h3><p class="count"></p><ul></ul></div>
+  </div>
+  <p class="sr" role="status" id="allsay"></p>
+  <p class="miss"></p>
+</section>
+
+<div class="run" aria-hidden="true"><canvas></canvas></div>
+
+<section class="wild wrap" aria-labelledby="h-wild">
+  <div class="head"><h2 id="h-wild">Then the open internet.</h2>
+  <p>In-the-Wild is a public test: real recordings of public figures, and fakes of them found online. The bar is the equal error rate, the point where it is wrong equally often on real and fake voices. 50% is guessing.</p></div>
+  <figure><ol class="bars"><li>As recorded: 3.4%</li><li>Compressed: 3.9%</li><li>Phone line: 3.8%</li><li>Noise: 4.3%</li><li>Compressed + noise: 6.3%</li></ol><div class="axis" aria-hidden="true"><span>0%</span><span>Shorter is better</span><span>50%, guessing</span></div>
+  <figcaption>As recorded, the likely range is 2.4 to 4.7%, counting whole speakers. Compressed means Opus at 16 kbps, like a voice note. All conditions are simulated. These rates use one 4-second piece per clip and force a choice. With its three answers it called 86% of the clean real clips real, and was uncertain about 13%.</figcaption></figure>
+  <p class="small">Other tests, as recorded: ASVspoof 2019 LA 2.5%, <a href="https://arxiv.org/abs/2109.00537">ASVspoof 2021</a> LA 4.7%, <a href="https://arxiv.org/abs/2409.08731">DFADD</a> 12.3%. Speakers in these may overlap with training.</p>
+</section>
+
+<div class="run" aria-hidden="true"><canvas></canvas></div>
+
+<section class="how wrap" aria-labelledby="h-how">
+  <h2 id="h-how">How it listens.</h2>
+  <div class="how-grid">
+    <div class="rig" aria-hidden="true"><div class="rig-in">
+      <p class="cap">A longer clip of a real person</p>
+      <div class="layers"></div>
+      <div class="wins"></div>
+      <div class="reel"><canvas></canvas><p class="tape" hidden><b></b></p></div>
+      <div class="scale"><i></i><i></i><i></i><b class="z1">real</b><b class="z2">uncertain</b><b class="z3">fake</b></div>
+    </div></div>
+    <ol class="steps"><li><h3>It trims the ends.</h3><p>Near-silent stretches at the start and end are dropped first.</p></li><li><h3>It listens in 4-second windows.</h3><p>They overlap. In a long recording, it samples 15 of them from the first two minutes.</p></li><li><h3>Half of a big speech model does the listening.</h3><p>XLS-R 300M learned speech from many languages. The detector uses its first 12 layers of 24, then a small classifier.</p></li><li><h3>It was trained on rough sound.</h3><p>Opus, MP3, phone codecs, noise and echo went on real and fake voices alike. Bad sound alone should not look fake.</p></li><li><h3>The middle score decides.</h3><p>Each window gets a score and the middle one counts, so one odd moment cannot flip a long recording. If it is not clear, the answer is uncertain.</p></li></ol>
+  </div>
+</section>
+
+<div class="run" aria-hidden="true"><canvas></canvas></div>
+
+<section class="fool wrap" aria-labelledby="h-fool">
+  <div class="head"><h2 id="h-fool">It can be fooled.</h2>
+  <p>ElevenLabs is its weakest common case. These are the answers for 173 clips. Each small meter stands for one percent.</p></div>
+  <figure class="sheet"><canvas role="img" aria-label="100 small meters on film. 41 needles point to fake, 35 to uncertain, 24 to real."></canvas><p><span class="s1"><b>41%</b>fake, right</span><span class="s2"><b>35%</b>uncertain</span><span class="s3"><b>24%</b>real, wrong</span></p><figcaption>These clips also helped set the uncertain range, so this is not a fully separate test.</figcaption></figure>
+  <ul class="limits">
+    <li><b>A "real" answer is not proof.</b> Call the person back.</li>
+    <li><b>It can doubt real people.</b> In the DFADD test it called only 61% of them real. With noise added to In-the-Wild, it was uncertain about half of the real voices.</li>
+    <li><b>It can miss a short edit.</b> A few faked words inside a real recording may not change the answer.</li>
+    <li><b>Compression, noise and phone sound were simulated.</b> It has not been tested on real WhatsApp messages.</li>
+    <li><b>Hindi is untested.</b> It learned mostly from English.</li>
+  </ul>
+</section>
+
+<footer class="wrap">
+  <div class="who"><svg class="mark" aria-hidden="true" viewBox="0 0 64 64"><path fill="#eef3e6" fill-rule="evenodd" d="M7 3h50a4 4 0 0 1 4 4v50a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM10 8v6h8V8zm18 0v6h8V8zm18 0v6h8V8zM10 50v6h8v-6zm18 0v6h8v-6zm18 0v6h8v-6zM3 30.500v3c8 0 8 9 14 9s6-6 10-6 5 9 12 9 7-9 11-11 6-1 11-1v-3c-5 0-7 1-11-1s-4-11-11-11-8 9-12 9-4-6-10-6-6 9-14 9z"/><path class="ndl" fill="#ef4a2c" d="M29.500 61 45.200 15.500l4 1.400L36.500 61z"/></svg><div><h2>Harshil Srivastav</h2><p>Lead developer in a team of two. We set out to tell AI speech from human voices. I kept working on it, and this is the new, improved version.</p>
+  <p class="links"><a class="btn" href="https://github.com/harshil-sri/deep-voice-defender">Code on GitHub</a><a class="btn" href="https://harshil-sri.in">harshil-sri.in</a></p></div></div>
+  <div class="cred">
+    <div><h3>What is recorded</h3><p>No detector runs on this page. Every answer was saved from a real run of the released model on 25 and 26 December 2026. The trained model is <a href="https://github.com/harshil-sri/deep-voice-defender/releases/tag/v3.0">on GitHub</a>, for non-commercial use. It says real only when the chance of fake is under 7.6%, so some real voices come back uncertain. The dial is not to scale.</p></div>
+    <div><h3>Voices</h3><p>Every voice here is from the ASVspoof 2019 test set. Strip A is LA_E_2494768, made by text-to-speech and voice conversion. Strip B is LA_E_7771133, a real speaker. "How it listens" shows LA_E_5897967. For playing, the volume was changed and quiet ends were left out. The detector heard the full clips.</p></div>
+    <div><h3>Data and model</h3><p>Contains information from the <a href="https://doi.org/10.7488/ds/2555">ASVspoof 2019 database</a> (Yamagishi and others), under the <a href="https://opendatacommons.org/licenses/by/1.0/">ODC Attribution License</a>. It derives from the VCTK corpus. <a href="https://arxiv.org/abs/2203.16263">In-the-Wild</a>: Müller and others, 2022. <a href="https://arxiv.org/abs/2111.09296">XLS-R</a>: Babu and others, 2021, Apache 2.0. Also trained on ASVspoof 5, CVoiceFake, ODSS and MLAAD-tiny, whose licence makes the model non-commercial. <a href="https://github.com/harshil-sri/deep-voice-defender#data-and-licences">All data and licences</a>.</p></div>
+  </div>
+</footer>
+</body>
+</html>
