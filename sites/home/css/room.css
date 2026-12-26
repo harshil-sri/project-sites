@@ -70,7 +70,7 @@ html:not([data-at=home]):not([data-at=talk]) #lamp{display:none}
 
 /* ---------- doors ---------- */
 .doors{position:fixed;display:none;z-index:3;overflow:visible;pointer-events:none}.doors.live{display:block}
-.doors polygon{pointer-events:auto;fill:#fff;fill-opacity:0;stroke:#fff;stroke-opacity:0;stroke-width:14;stroke-linejoin:round;vector-effect:non-scaling-stroke}.doors a,.doors [role=button]{cursor:pointer;outline:0}.doors g{outline:0}
+.doors polygon{pointer-events:auto;fill:#fff;fill-opacity:0;stroke:#fff;stroke-opacity:0;stroke-width:14;stroke-linejoin:round;vector-effect:non-scaling-stroke}.doors .key polygon{pointer-events:none}.doors a,.doors [role=button]{cursor:pointer;outline:0}.doors g{outline:0}
 .doors :focus-visible polygon{stroke:var(--amber);stroke-opacity:1;stroke-width:2}
 #label{position:fixed;left:0;top:0;z-index:6;pointer-events:none;background:rgba(9,8,11,.9);padding:9px 14px 10px;opacity:0;transition:opacity .16s;font-size:15px;line-height:1.35;white-space:nowrap}
 #label.on{opacity:1}
@@ -180,7 +180,7 @@ html:not(.js) .bye{padding:0 var(--side)}
 
 @media (max-width:759px),(max-aspect-ratio:95/100){
   .js .stops ul{grid-template-columns:none;grid-auto-flow:column;justify-content:space-evenly;font-size:13px}.stops b{font-size:15px}
-  .js #make .names{top:8px;bottom:auto;left:16px;right:10px;flex-wrap:wrap;gap:0 12px;font-size:15.5px}
+  .js #make .names{top:8px;bottom:auto;left:16px;right:10px;flex-wrap:wrap;gap:0 clamp(9px,3vw,12px);font-size:clamp(13.5px,3.9vw,15.5px)}
   .js #make .first{left:var(--side);top:112px;gap:.6em}#make h2{font-size:23px}#make h2 span{font-size:1.9em}
   .js #make .beat:not(.first),.js #make .ego:not(.first){left:var(--side);width:auto;right:var(--side);top:61.5%;gap:7px}
   .js #make h3{font-size:clamp(24px,6.8vw,44px)}.js #make .ego h3{font-size:clamp(28px,8.6vw,56px)}
