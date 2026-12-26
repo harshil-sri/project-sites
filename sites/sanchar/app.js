@@ -124,7 +124,7 @@
     if (!road) return; if (innerHeight < 500) return still(); track = measure();
     var d = Math.min(devicePixelRatio || 1, 1.6) * quality;
     if (innerWidth !== W0 || Math.abs(stage.clientHeight - H0) > 90 || !W0) { W0 = innerWidth; H0 = stage.clientHeight; }
-    road.resize(innerWidth, stage.clientHeight, d); road.setTrack(road.keys().map(function (k) { return track[k]; })); wake(); onScroll();
+    road.resize(innerWidth, stage.clientHeight, d); road.setTrack(road.keys().map(function (k) { return track[k]; })); wake(); onScroll(); road.frame(0, false);
   }
   var heroOff = false;
   function onScroll() {
