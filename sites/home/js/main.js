@@ -20,7 +20,6 @@ async function boot() {
   measure(); stage.resize();
   /* a stop whose last picture is not the one the next film starts from needs a little more track to get back to it */
   const order = STOPS.filter(s => s.built); order.forEach((s, i) => { if (s.tail && !still && !size.tall && FILMS[`${s.spots}-${order[i + 1]?.spots}`]) s.len += s.tail; });
-  for (const s of order) if (s.short && (still || size.tall)) Object.assign(s, s.short);
   const walk = createWalk({ still, track: $('#track') }), films = {}, live = new Map();
   /* things with a face of their own: whatever is drawn on the monitor and on the empty page is carried along by the camera */
   const surfaces = { screen: { mode: 'glow', alpha: 0, mesh: sheet(9, 9), tex: null }, page: { mode: 'ink', alpha: 0, mesh: sheet(9, 17), tex: null }, phone: { mode: 'glow', alpha: 0, mesh: sheet(9, 5), tex: null, shape: [.115, 2.2, .012, 0] } };

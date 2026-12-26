@@ -11,7 +11,6 @@ export const NAME_KANA = 'ハーシル';
  * len    length of the stop on the track, in screen heights
  * list   the item of the fixed list that stands for this stop, if it is not its own (the notes and the desk are both Every day)
  * off    the monitor shows nothing here; phone: the phone does
- * short  length and rests where the clip is a still picture (phones, reduced motion)
  * tail   extra track after the last rest, only when a film follows that starts from the stop's first picture
  * phones use upright pictures of their own: media/<tall>.webp with data/spots/p_<spots>.json */
 export const STOPS = [
@@ -21,7 +20,9 @@ export const STOPS = [
     view: { wide: { y: [0, .98], ay: .5, gap: .7 }, tall: { x: .6, ay: .5 } } },
   { id: 'make', jp: '作品', en: 'Projects', built: true, still: 'stop-shelf', tall: 'p-stop-shelf', spots: 'shelf', file: 'make', len: 6.5, tail: .5, rests: [0, 1, 2, 3, 3.7, 4.4, 5.1, 5.8, 6.5],
     view: { wide: { y: [.015, .865], ay: .6, foot: 44, gap: .8 }, tall: { x: .5, ay: 0 } } },
-  { id: 'every-day', jp: '毎日', en: '100 days', built: true, still: 'stop-notes', tall: 'p-stop-notes', spots: 'notes', file: 'notes', len: 4.95, rests: [0, 1.55, 2.6, 4], short: { len: 3.55, rests: [0, 1.55, 2.6] },
+  { id: 'teach', jp: '教える', en: 'Teaching', built: true, off: true, phone: true, still: 'stop-phone', tall: 'p-stop-phone', spots: 'phone', file: 'teach', len: 1.1, rests: [0, 1.1],
+    view: { wide: { y: [.02, .95], ay: .5 }, tall: { x: .51, ay: .6, end: .86 } } },
+  { id: 'every-day', jp: '毎日', en: '100 days', built: true, still: 'stop-notes', tall: 'p-stop-notes', spots: 'notes', file: 'notes', len: 1.5, rests: [0, 1],
     view: { wide: { y: [.06, .92], ay: .4 }, tall: { fit: .64, end: .94 } } },
   { id: 'japanese', list: 'every-day', jp: '日本語', en: 'Japanese', built: true, still: 'stop-desk', tall: 'p-stop-desk', spots: 'desk', file: 'desk', len: 1, rests: [0, 1],
     view: { wide: { y: [.03, .93], ay: .5 }, tall: { x: .54, ay: 0 } },
@@ -30,15 +31,13 @@ export const STOPS = [
     view: { wide: { y: [.02, .93], ay: .8 }, tall: { x: .5, ay: .5, end: .93 } } },
   { id: 'read', jp: '漫画', en: 'Manga', built: true, off: true, still: 'stop-board', tall: 'p-stop-board', spots: 'board', file: 'read', len: 1, rests: [0, .55],
     view: { wide: { y: [.17, .9], ay: .5, x: 1 }, tall: { x: .5, ay: .35, end: .93 } } },
-  { id: 'teach', jp: '教える', en: 'Teaching', built: true, off: true, phone: true, still: 'stop-phone', tall: 'p-stop-phone', spots: 'phone', file: 'teach', len: 1.1, rests: [0, 1.1],
-    view: { wide: { y: [.02, .95], ay: .5 }, tall: { x: .51, ay: .6, end: .86 } } },
   { id: 'talk', jp: '連絡', en: 'Contact', built: true, still: 'home-all', tall: 'p-stop-home', spots: 'home', file: 'talk', len: 0, rests: [0],
     view: { wide: { y: [.055, .975], ay: .6, gap: true }, tall: { x: .52, ay: .5, end: .87 } } }
 ];
 /* camera moves that exist as film: media/leg-<a>-<b>.mp4 with data/spots/leg-<a>-<b>.json. Any other pair of
  * neighbours is a crossfade with a small push. len is in screen heights of scrolling. */
 const F = { len: 1.7, fps: 24 };
-export const FILMS = { 'home-screen': F, 'screen-shelf': F, 'shelf-notes': F, 'notes-desk': F, 'desk-floor': F, 'floor-board': F, 'board-phone': { ...F, len: 1.1 }, 'phone-home': F };
+export const FILMS = { 'home-screen': F, 'screen-shelf': F, 'shelf-phone': F, 'phone-notes': F, 'notes-desk': F, 'desk-floor': F, 'floor-board': F, 'board-home': F };
 export const FADE_LEN = .8;
 
 /* What each object says and opens. `say` is the name on the label; the stop's name stands small under it (or `jp`, `en`).
