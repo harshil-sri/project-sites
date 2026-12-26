@@ -7,7 +7,8 @@
   "read-papers",
   "claude-academy",
   "internships",
-  "kaust-vsrp"
+  "kaust-vsrp",
+  "websites"
  ],
  "pictures": {
   "og.png": "ff5aead1b98f",
@@ -19,6 +20,7 @@
   "og/claude-academy.png": "e8402269f1ed",
   "og/internships.png": "86b6b99dd7a8",
   "og/kaust-vsrp.png": "86496c7061a4",
-  "apple-touch-icon.png": "f7e199424cef"
+  "apple-touch-icon.png": "f7e199424cef",
+  "og/websites.png": "8de4aad9ab61"
  }
 }

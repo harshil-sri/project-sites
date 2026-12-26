@@ -7,7 +7,8 @@
 .c-claude-academy{background:#0b7277;color:#fff4dd}.hang .c-claude-academy{view-transition-name:g-claude-academy}
 .c-internships{background:#cf2e19;color:#fff4dd}.hang .c-internships{view-transition-name:g-internships}
 .c-kaust-vsrp{background:#ffd9a8;color:#7a1f3d}.hang .c-kaust-vsrp{view-transition-name:g-kaust-vsrp}
-.pile{--n:8;--thin:1.000}
+.c-websites{background:#cf2e19;color:#fff4dd}.hang .c-websites{view-transition-name:g-websites}
+.pile{--n:9;--thin:1.000}
 .still i:nth-last-child(1){--i:0;--z:-30deg}
 .still i:nth-last-child(2){--i:1;--z:-26.5deg}
 .still i:nth-last-child(3){--i:2;--z:-32.5deg}
@@ -16,3 +17,4 @@
 .still i:nth-last-child(6){--i:5;--z:-27.5deg}
 .still i:nth-last-child(7){--i:6;--z:-31deg}
 .still i:nth-last-child(8){--i:7;--z:-30deg}
+.still i:nth-last-child(9){--i:8;--z:-26.5deg}
