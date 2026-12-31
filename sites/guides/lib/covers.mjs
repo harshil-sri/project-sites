@@ -101,6 +101,18 @@ const motifs = {
     });
     return o;
   },
+  // Three blocks, each standing on the one before: a row of nodes, a strip of letters, and a page that writes itself.
+  blocks(c) {
+    const H = 78, dx = 24, dy = 15, B = [[20, 236, c[2], c[5]], [48, 180, c[3], '#a82413'], [76, 124, c[4], '#dcc79c']]; let o = '';
+    B.forEach(([x, w, face, side], i) => {
+      const y = 402 - (i + 1) * H, r = x + w, m = y + H / 2;
+      o += poly([[r, y], [r + dx, y - dy], [r + dx, y + H - dy], [r, y + H]], side) + poly([[x, y], [x + dx, y - dy], [r + dx, y - dy], [r, y]], c[6]) + `<rect x="${x}" y="${y}" width="${w}" height="${H}" fill="${face}"/>`;
+      if (i === 0) { o += line(`M${x + 30} ${m}H${r - 30}`, c[6], 7); for (let k = 0; k < 4; k++) o += circle(x + 34 + k * 56, m, 21, c[6]) + circle(x + 34 + k * 56, m, 14, [c[4], c[0], c[4], c[3]][k]); }
+      if (i === 1) for (let k = 0; k < 5; k++) o += `<rect x="${x + 13 + k * 32}" y="${m - 22}" width="26" height="44" rx="4" fill="${k === 4 ? c[0] : c[4]}"/>` + (k === 4 ? '' : line(['M8 32 13 12 18 32M10 25h6', 'M9 12v20M9 12h5a5 5 0 0 1 0 10H9M14 22l4 10', 'M18 12H9v20h9M9 22h7', 'M8 12v20M8 12l10 20V12'][k], c[6], 3.4, ` transform="translate(${x + 13 + k * 32} ${m - 22})" stroke-linejoin="round" stroke-linecap="round"`));
+      if (i === 2) o += [[0, 86], [1, 64], [2, 92]].map(([k, l]) => line(`M${x + 16} ${y + 21 + k * 18}h${l}`, c[6], 6.5)).join('') + `<rect x="${x + 16 + 40}" y="${y + 47}" width="60" height="20" fill="${face}"/><rect x="${x + 60}" y="${y + 48}" width="11" height="18" fill="${c[3]}"/>`;
+    });
+    return o;
+  },
   // A table whose top is a table. One row's cell has been picked.
   table(c) {
     const cx = 150, cy = 168, a = 31, U = [a * .98, a * .5], V = [-a * .98, a * .5], N = 5, M = 4, top = c[4], P = (u, v, z = 0) => [cx - 15 + u * U[0] + v * V[0], cy + u * U[1] + v * V[1] - z];
@@ -139,7 +151,7 @@ const motifs = {
 // topic: [drawing, first palette, plain name]
 export const TOPICS = {
   python: ['python', 'leaf', 'Python'], roadmap: ['roadmap', 'sky', 'Roadmap'], 'deep-learning': ['levels', 'navy', 'Deep learning'], projects: ['board', 'marigold', 'Projects'],
-  papers: ['eye', 'cream', 'Research papers'], courses: ['badges', 'sea', 'Courses'], internships: ['table', 'tomato', 'Internships'], research: ['steps', 'peach', 'Research abroad'], other: ['arcs', 'sea', 'Guide'],
+  papers: ['eye', 'cream', 'Research papers'], courses: ['badges', 'sea', 'Courses'], builds: ['blocks', 'marigold', 'Builds'], internships: ['table', 'tomato', 'Internships'], research: ['steps', 'peach', 'Research abroad'], other: ['arcs', 'sea', 'Guide'],
 };
 
 // How big the title can be: 1 is the largest. Decided by the longest word and the total length.
@@ -152,6 +164,6 @@ export function drawCover(g, all) {
   if (!g.palette) while (before && before.palette === name) name = names[(names.indexOf(name) + 1) % names.length];
   const c = PALETTES[name], num = /\d+/.exec(g.short || g.title)?.[0], count = g.count || undefined;
   const art = motifs[motif](c, { rand, count, digit: num?.length === 1 ? num : undefined });
-  const flip = nth % 2 && !['board', 'badges', 'table'].includes(motif) ? ` transform="matrix(-1 0 0 1 300 0)"` : '';
+  const flip = nth % 2 && !['board', 'badges', 'table', 'blocks'].includes(motif) ? ` transform="matrix(-1 0 0 1 300 0)"` : '';
   return { palette: name, colours: { bg: c[0], text: c[1] }, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400"><rect width="300" height="400" fill="${c[0]}"/><g${flip}>${art}</g></svg>\n` };
 }

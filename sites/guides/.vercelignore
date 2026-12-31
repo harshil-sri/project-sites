@@ -6,3 +6,4 @@ slugs.lock.json
 SOURCES.md
 .env*
 .vercel
+highlight.json

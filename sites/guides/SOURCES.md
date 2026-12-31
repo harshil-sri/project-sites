@@ -1,11 +1,11 @@
 # Where every number and claim comes from
 
-Titles, one-line descriptions, "is this you" sentences and reasons are in `guides.json`. They describe the Notion pages as read on 23 December 2026 without signing in. That reading kept the first 1,500 characters of each page, so a line only says what appears in that part. The section headings quoted below are on the Notion pages, which are linked from `guides.json`, key `notion`.
+Titles, one-line descriptions, "is this you" sentences and reasons are in `guides.json`. They describe the Notion pages as read on 23 December 2026 without signing in. That reading kept the first 1,500 characters of each page, so a line only says what appears in that part. `/tiny-gpt` was added on 31 December 2026 and its page was read in full. The section headings quoted below are on the Notion pages, which are linked from `guides.json`, key `notion`.
 
 | On the site | Source |
 |---|---|
-| Nine guides | The number of entries in `guides.json`. `lib/pages.mjs`, `homePage`, writes the word from that count |
-| Free to read | All nine Notion pages opened in a browser that was not signed in to Notion. Each has `public` in `guides.json`, and `add.mjs` leaves the sentence out for a guide without it |
+| Ten guides | The number of entries in `guides.json`. `lib/pages.mjs`, `homePage`, writes the word from that count |
+| Free to read | All ten Notion pages opened in a browser that was not signed in to Notion. Each has `public` in `guides.json`, and `add.mjs` leaves the sentence out for a guide without it |
 | Notion may show a sign-up bar | The first line of the Notion pages when signed out: "sign up to start building in Notion today". The guide can be read below it |
 | `/python`: two free sites | Page introduction, "the two free sites" (CS50 Python and W3Schools Python) |
 | `/python`: 10-week Harvard course, plan for the first week | Headings "What the 10 weeks cover" and "Your first week" |
@@ -28,6 +28,9 @@ Titles, one-line descriptions, "is this you" sentences and reasons are in `guide
 | `/internships`: who maintains the list, and that it is on GitHub | "SimplifyJobs / Summer2027-Internships", "Maintained by Simplify and Pitt CSC", "Open the repo and scan the Age column" |
 | `/kaust-vsrp`: fully funded, three steps, any time, one application | "It's fully funded, and you can apply any time of the year. Here's how to do it in three steps. You can only send one application at a time" |
 | `/websites`: prompt, toolkit, galleries | The three numbered parts of the page: the screenshots and gallery list, the prompt in a code box, and the toolkit as a download |
+| `/tiny-gpt`: three builds, in order, by Andrej Karpathy | The three numbered parts of the page: micrograd, makemore, then a small GPT, each with its video and its repo |
+| `/tiny-gpt`: basic Python and some school calculus | What the page says you need before you start |
+| "From my latest reel" and its start time | `highlight.json`, written by `add.mjs --highlight`. `highlight.js` shows it from that moment |
 | Vercel Web Analytics uses no third-party cookies | https://vercel.com/docs/analytics/privacy-policy |
 
 No page shows a date, because none of the Notion pages gave one in the part that was read.
