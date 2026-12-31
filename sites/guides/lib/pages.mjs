@@ -74,18 +74,22 @@ ${foot}
 `;
 }
 
-export function homePage(all) {
+// The highlight: from its start time a guide lies on top of the bundle, hangs first on the line and has its own link in the first screen.
+// highlight.js does the swap in the visitor's browser, so it starts on time without a new deployment.
+const now = (all, hi) => { const g = hi && all.find(x => x.slug === hi.slug); return g ? `\n<a class="now" id="now" href="/${g.slug}" data-slug="${g.slug}" data-from="${esc(hi.from)}" hidden><span>From my latest reel</span> <b>${esc(g.short || g.title)}</b></a>` : ''; };
+
+export function homePage(all, hi) {
   const n = count(all.length), ask = all.filter(g => g.for);
   return `${head({ title: 'Free guides by Harshil Srivastav', desc: `${n} free guides on Python, machine learning, research papers and internships. Each one opens in Notion.`, path: '/', og: '/og.png', home: true })}
 <body class="home">
 ${top}
 <main>
 <section class="hero"><div class="say"><h1><span>Free guides.</span> <span>Take one.</span></h1>
-<p>${n} guides on Python, machine learning, research papers and internships. Harshil Srivastav writes them. Each one opens in Notion.</p></div>
+<p>${n} guides on Python, machine learning, research papers and internships. Harshil Srivastav writes them. Each one opens in Notion.</p>${now(all, hi)}</div>
 <div class="pile" id="pile"><a class="still" href="#shelf" tabindex="-1" aria-hidden="true">${all.map((g, i) => `<i class="c-${g.slug}">${i ? '' : cover(g, true)}</i>`).reverse().join('')}</a><svg class="twine" aria-hidden="true"></svg><a class="tag" href="#shelf">Open the bundle</a></div></section>
 <section class="shelf" id="shelf" aria-label="All guides">
 ${lines(all, 4)}</section>
-<section class="ask" aria-labelledby="ask"><div class="in"><h2 id="ask">Is this you?</h2>
+${now(all, hi) && '<script src="/highlight.js"></script>\n'}<section class="ask" aria-labelledby="ask"><div class="in"><h2 id="ask">Is this you?</h2>
 <div class="stage" aria-hidden="true"><div class="rope">${ROPE}</div><div class="slot"></div></div>
 <ol class="people">
 ${ask.map(g => `<li data-slug="${g.slug}"><p class="is">${esc(g.for)}</p><p class="why">${esc(g.why || g.line)}</p><a class="see" href="/${g.slug}"><b>Open the guide</b> <span>${esc(g.title)}</span></a></li>`).join('\n')}

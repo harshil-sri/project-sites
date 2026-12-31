@@ -5,6 +5,7 @@
 //   node add.mjs --edit my-guide [--title ..] [--line ..] [--notion ..] [--short ..] [--for ..] [--why ..] [--note ..] [--public]
 //   --public means: I opened this Notion page signed out and could read all of it. Only then does the page say "Free to read".
 //   node add.mjs --build        write every page again from guides.json
+//   node add.mjs --highlight my-guide --from 2027-01-01T17:00:00+05:30     put a guide on top of the home page from that moment
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url';
 import { TOPICS, drawCover } from './lib/covers.mjs';
 import { guidePage, homePage, missingPage, coverFiles, sitemap, ogPage } from './lib/pages.mjs';
@@ -13,7 +14,7 @@ import { pictures } from './lib/chrome.mjs';
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), at = (...p) => path.join(ROOT, ...p);
 const read = f => JSON.parse(fs.readFileSync(at(f), 'utf8')), stop = m => { console.error('Stopped. ' + m); process.exit(1); };
 const FIELDS = ['slug', 'title', 'short', 'topic', 'palette', 'count', 'line', 'for', 'why', 'note', 'date', 'public', 'notion'];
-const RESERVED = ['index', '404', 'api', 'og', 'covers', 'fonts', 'lib', 'vendor', 'build', 'data', 'home', 'boot', 'styles', 'logo', 'favicon', 'sitemap', 'robots', 'add', 'guides', 'sources'];
+const RESERVED = ['index', '404', 'api', 'og', 'covers', 'fonts', 'lib', 'vendor', 'build', 'data', 'home', 'boot', 'styles', 'highlight', 'logo', 'favicon', 'sitemap', 'robots', 'add', 'guides', 'sources'];
 
 export function notionUrl(s) {
   let u; try { u = new URL(s); } catch { stop(`"${s}" is not a web address.`); }
@@ -39,7 +40,7 @@ function check(all, lock) {
 }
 const args = process.argv.slice(2), words = [], flag = {};
 for (let i = 0; i < args.length; i++) if (args[i].startsWith('--')) { const k = args[i].slice(2); if (['build', 'no-pictures', 'public'].includes(k)) flag[k] = true; else { if (args[i + 1] === undefined) stop(`${args[i]} needs a value.`); flag[k] = args[++i]; } } else words.push(args[i]);
-const known = ['build', 'no-pictures', 'edit', ...FIELDS]; for (const k of Object.keys(flag)) if (!known.includes(k)) stop(`--${k} is not an option.`);
+const known = ['build', 'no-pictures', 'edit', 'highlight', 'from', ...FIELDS]; for (const k of Object.keys(flag)) if (!known.includes(k)) stop(`--${k} is not an option.`);
 
 const all = read('guides.json'), lock = fs.existsSync(at('slugs.lock.json')) ? read('slugs.lock.json') : { slugs: [], pictures: {} };
 check(all, lock);
@@ -48,6 +49,9 @@ if (flag.edit) {
   if (flag.slug) stop('A published address cannot change. Edit the title instead.');
   if (flag.notion && !flag.public) delete g.public; // a new page has to be checked again
   for (const k of FIELDS) if (flag[k] !== undefined) g[k] = k === 'count' ? +flag[k] : k === 'notion' ? notionUrl(flag[k]) : flag[k];
+} else if (flag.highlight) {
+  if (!all.some(g => g.slug === flag.highlight)) stop(`There is no guide at /${flag.highlight}.`);
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/.test(flag.from || '') || isNaN(Date.parse(flag.from))) stop('--from needs a moment with its time zone, like 2027-01-01T17:00:00+05:30.');
 } else if (!flag.build) {
   if (words.length !== 3 || !flag.topic || !flag.slug) stop('Use: node add.mjs "<notion url>" "<title>" "<one line>" --topic <topic> --slug <slug>\nTopics: ' + Object.keys(TOPICS).join(', '));
   if (lock.slugs.includes(flag.slug) || all.some(g => g.slug === flag.slug)) stop(`/${flag.slug} is already published. Published addresses are never changed or reused.`);
@@ -62,7 +66,9 @@ const put = (f, s) => { fs.mkdirSync(path.dirname(at(f)), { recursive: true }); 
 const { css, svg } = coverFiles(all);
 put('covers.css', css); for (const [s, x] of Object.entries(svg)) put(`covers/${s}.svg`, x);
 for (const g of all) put(`${g.slug}.html`, guidePage(g, all));
-put('index.html', homePage(all)); put('404.html', missingPage(all)); put('sitemap.xml', sitemap(all));
+const hi = flag.highlight ? { slug: flag.highlight, from: flag.from } : fs.existsSync(at('highlight.json')) ? read('highlight.json') : null;
+if (flag.highlight) put('highlight.json', JSON.stringify(hi) + '\n');
+put('index.html', homePage(all, hi)); put('404.html', missingPage(all)); put('sitemap.xml', sitemap(all));
 put('robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://guides.harshil-sri.in/sitemap.xml\n');
 put('guides.json', '[\n' + all.map(g => '  ' + JSON.stringify(g, FIELDS.filter(k => k in g))).join(',\n') + '\n]\n');
 lock.slugs = all.map(g => g.slug); const save = () => put('slugs.lock.json', JSON.stringify(lock, null, 1) + '\n'); save();
@@ -76,6 +82,6 @@ if (!flag['no-pictures']) {
   try { if (jobs.length) await pictures(jobs.map(j => ({ ...j, out: at(j.out) }))); for (const j of jobs) lock.pictures[j.out] = j.hash; save(); console.log(`${jobs.length} pictures drawn.`); }
   catch (e) { console.error('The pages are written, but the sharing pictures are not: ' + e.message); process.exitCode = 1; }
 }
-console.log(`${all.length} guides on the line.` + (flag.build || flag.edit ? '' : ` New address: https://guides.harshil-sri.in/${flag.slug}`));
+console.log(`${all.length} guides on the line.` + (flag.build || flag.edit || flag.highlight ? '' : ` New address: https://guides.harshil-sri.in/${flag.slug}`));
 const unseen = all.filter(g => !g.public).map(g => g.slug);
 if (unseen.length) console.log(`Not marked as public: ${unseen.join(', ')}. Open the Notion link in a private window. If you can read all of it, run: node add.mjs --edit ${unseen[0]} --public`);
